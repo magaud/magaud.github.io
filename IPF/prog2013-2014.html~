@@ -1,0 +1,436 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+  <head>
+    <title>Enseignement IPF - ENSIIE Strasbourg (Nicolas Magaud, Simon
+E.B. Thierry)</title>
+  </head>
+<body <body text="#0000FF" bgcolor="#FFFFFF" link="#009900" vlink="#FF6600" alink="#990000" background="../back-c.gif">
+    <center><h1>Introduction &agrave; la Programmation
+Fonctionnelle - ENSIIE Strasbourg 1A</h1></center>
+<h2>Ressources pour le cours IPF (2013/2014) </h2>
+
+<h3><a href="http://www.ensiie.fr/~dubois/pageIAP1.html">Page de
+r&eacute;f&eacute;rence de Catherine Dubois</a> (jusqu'&agrave;
+2010-2011)</h3>
+<h3><a href="http://www.ensiie.fr/~urbain/enseignement/ipf/priv/">Page de r&eacute;f&eacute;rence de Xavier Urbain</a>
+(depuis 2011)
+<h3><a href="http://www.ensiie.fr/~urbain/enseignement/ipf/pub/">Page publique du cours de Xavier Urbain (sujets de TDs/TPs d'Evry)</a>
+<h3>Planning du cours (<a href="https://www.google.com/calendar/embed?src=169u8pr5vrf296hmigiehltr8o%40group.calendar.google.com&ctz=Europe/Paris">lien
+officiel EDT</a>)</h3>
+
+9 s&eacute;ances de CM, 16 s&eacute;ances de TD/TP chacun.<p>
+<TABLE BORDER="1"> 
+  <CAPTION> </CAPTION> 
+  <TR> 
+ <TH> Jour </TH>
+ <TH> </TH>
+ <TH> Heures </TH> 
+ <TH> S&eacute;ances </TH> 
+ <TH> Contenu </TH> 
+  </TR> 
+  <TR> 
+ <TH> lun. 25 nov. 2013 </TH> 
+ <TD> CM1 </TD> 
+ <TD> 16:00 - 17:45 </TD> 
+ <TD> IPF CM - Nicolas Magaud - 1601</TD>
+ <TD> Introduction (<a href="myiap1.pdf">pages 8 - 32</a>) </TD>
+  </TR>
+
+    <TR> 
+ <TH> mer. 27 nov. 2013 </TH> 
+ <TD> TD1 </TD> 
+ <TD> 14:00 - 15:45 </TD> 
+ <TD> IPF TD Grp 1 - Magaud - 1601</TD>
+ <TD> <a href="tp1_et2-1-1.pdf">Exercices 1, 2, 3 et 4</a></TD>
+  </TR>
+
+  <TR> 
+ <TH> mer. 27 nov. 2013 </TH> 
+ <TD> TD1 </TD> 
+ <TD> 16:00 - 17:45 </TD> 
+ <TD> IPF TD Grp 2 - Thierry - 1604</TD>
+ <TD> <a href="tp1_et2-1-1.pdf">Exercices 1, 2, 3 et 4</a></TD> 
+  </TR>
+
+    <TR> 
+ <TH> jeu. 28 nov. 2013 </TH> 
+ <TD> CM2 </TD> 
+ <TD> 09:00 - 10:45 </TD> 
+ <TD> IPF CM - Nicolas Magaud - 1601</TD>
+ <TD> <a href="presentation_caml.pdf">Ocaml - Traits fonctionnels<a/> </TD>
+  </TR>
+
+      <TR> 
+ <TH> jeu. 28 nov. 2013 </TH> 
+ <TD> CM3 </TD> 
+ <TD> 11:00 - 12:45 </TD> 
+ <TD> IPF CM - Nicolas Magaud - 1601</TD>
+ <TD> <a href="presentation_caml.pdf">Ocaml - Traits fonctionnels<a/> </TD>
+  </TR>
+
+        <TR> 
+ <TH> ven. 29 nov. 2013 </TH> 
+ <TD> CM4 </TD> 
+ <TD> 14:00 - 15:45 </TD> 
+ <TD> IPF CM - Nicolas Magaud - 1601</TD>
+ <TD> <a href="recursivite.pdf">R&eacute;cursivit&eacute;</a></TD>
+  </TR>
+
+          <TR> 
+ <TH> ven. 29 nov. 2013 </TH> 
+ <TD> CM5 </TD> 
+ <TD> 16:00 - 17:45 </TD> 
+ <TD> IPF CM - Nicolas Magaud - 1601</TD>
+ <TD> <a href="recursivite.pdf">R&eacute;cursivit&eacute;</TD>
+  </TR>
+
+          <TR> 
+ <TH> mer. 4 dec. 2013 </TH> 
+ <TD> TD2 </TD> 
+ <TD> 09:00 - 10:45 </TD> 
+ <TD> IPF TD Grp 2 - Thierry - 1604  </TD>
+ <TD> <a href="tp1_et2-1-1.pdf">Exercices 5 et 6 (listes)</a> </TD>
+  </TR>
+
+            <TR> 
+ <TH> mer. 4 dec. 2013 </TH> 
+ <TD> TD3 </TD> 
+ <TD> 11:00 - 12:45 </TD> 
+ <TD> IPF TD Grp 2 - Thierry - 1604  </TD>
+<TD> Fin fiche 1 (exercices 1 &agrave; 6 - <a href="corr_TP1_et_2.pdf">corrig&eacute;</a>)</TD>
+  </TR>
+
+              <TR> 
+ <TH> mer. 4 dec. 2013 </TH> 
+ <TD> TD2 </TD> 
+ <TD> 14:00 - 15:45 </TD> 
+ <TD> IPF TD Grp 1 - Magaud - 1604  </TD>
+ <TD> <a href="tp1_et2-1-1.pdf">Exercices 5 et 6 (listes)</a> </TD>
+  </TR>
+
+              <TR> 
+ <TH> mer. 4 dec. 2013 </TH> 
+ <TD> TD3 </TD> 
+ <TD> 16:00 - 17:45 </TD> 
+ <TD> IPF TD Grp 1 - Magaud - 1604  </TD>
+ <TD> Fin fiche 1 (exercices 1 &agrave; 6 - <a
+ href="corr_TP1_et_2.pdf">corrig&eacute;</a>)</TD>
+ </TR>
+
+              <TR> 
+ <TH> ven. 6 dec. 2013 </TH> 
+ <TD> CM6 </TD> 
+ <TD> 14:00 - 15:45 </TD> 
+ <TD> IPF CM - Nicolas Magaud - 1601  </TD>
+ <TD> <a href="concrets.pdf">Concrets</a> et <a href="enregistrement.pdf">enregistrements</a> </TD>
+  </TR>
+
+
+  
+                <TR> 
+ <TH> jeu. 12 dec. 2013 </TH> 
+ <TD> TD4 </TD> 
+ <TD> 09:00 - 10:45 </TD> 
+ <TD> IPF TD Grp 2 - Thierry - 1604  </TD>
+ <TD> <a href="tp3.pdf">Polyn&ocirc;mes</a> </TD>
+  </TR>
+
+  
+                <TR> 
+ <TH> jeu. 12 dec. 2013 </TH> 
+ <TD> TD4 </TD> 
+ <TD> 09:00 - 10:45 </TD> 
+ <TD> IPF TP Grp 1 - Magaud - 1601  </TD>
+ <TD> <a href="tp3.pdf">Polyn&ocirc;mes</a> </TD>
+  </TR>
+
+   
+                <TR> 
+ <TH> jeu. 12 dec. 2013 </TH> 
+ <TD> TD5 </TD> 
+ <TD> 11:00 - 12:45 </TD> 
+ <TD> IPF TP Grp 1 - Magaud - 1601  </TD>
+ <TD> <a href="tp3.pdf">Polyn&ocirc;mes</a> (suite et <a href="tp3_corrige.pdf">corrig&eacute;</a>)</TD> 
+
+   </TR>
+
+   
+                <TR> 
+ <TH> jeu. 12 dec. 2013 </TH> 
+ <TD> TD5 </TD> 
+ <TD> 11:00 - 12:45 </TD> 
+ <TD> IPF TD Grp 2 - Thierry - 1604    </TD>
+ <TD> <a href="tp3.pdf">Polyn&ocirc;mes</a> (suite et <a href="tp3_corrige.pdf">corrig&eacute;</a>)</TD> 
+
+  </TR>
+
+                <TR> 
+ <TH> jeu. 12 dec. 2013 </TH> 
+ <TD> TD6 </TD> 
+ <TD> 14:00 - 15:45 </TD> 
+ <TD> IPF TD Grp 1 - Magaud - 1601  </TD>
+ <TD> <a href="td5_enonce.pdf">Types concrets</a> </TD>
+
+  </TR>
+
+
+                <TR> 
+ <TH> jeu. 12 dec. 2013 </TH> 
+ <TD> TD6 </TD> 
+ <TD> 14:00 - 15:45 </TD> 
+ <TD> IPF TD Grp 2 - Thierry - 1604  </TD>
+ <TD> <a href="td5_enonce.pdf">Types concrets</a> </TD>
+
+  </TR>
+
+                  <TR> 
+ <TH> ven. 13 dec. 2013 </TH> 
+ <TD> CM7 </TD> 
+ <TD> 11:00 - 12:45 </TD> 
+ <TD> IPF CM - Nicolas Magaud - 1601  </TD>
+ <TD> contr&ocirc;le et d&eacute;but <a href="ordresup.pdf">Ordre sup&eacute;rieur</a> </TD>
+  </TR>
+
+                    <TR> 
+ <TH> ven. 13 dec. 2013 </TH> 
+ <TD> TD7 </TD> 
+ <TD> 14:00 - 15:45 </TD> 
+ <TD> IPF TD Grp 2 - Thierry - 1604  </TD>
+ <TD> <a href="td5_enonce.pdf">Types concrets</a> (suite)</TD>
+  </TR>
+
+  
+                    <TR> 
+ <TH> ven. 13 dec. 2013 </TH> 
+ <TD> TD7 </TD> 
+ <TD> 14:00 - 15:45 </TD> 
+ <TD> IPF TD Grp 1 - Magaud - 1601   </TD>
+  <TD> <a href="td5_enonce.pdf">Types concrets</a> (suite)</TD>
+  
+  </TR>
+
+                    <TR> 
+ <TH> ven. 13 dec. 2013 </TH> 
+ <TD> TD8 </TD> 
+ <TD> 16:00 - 17:45 </TD> 
+ <TD> IPF TD Grp 2 - Thierry - 1604  </TD>
+<TD> <a href="td5_enonce.pdf">Types concrets</a> (suite et correction)</TD>
+</TR>
+
+  
+                    <TR> 
+ <TH> ven. 13 dec. 2013 </TH> 
+ <TD> TD8 </TD> 
+ <TD> 16:00 - 17:45 </TD> 
+ <TD> IPF TD Grp 1 - Magaud - 1601   </TD>
+<TD> <a href="td5_enonce.pdf">Types concrets</a> (suite et correction)</TD>
+</TR>
+
+                      <TR> 
+ <TH> ven. 20 dec. 2013 </TH> 
+ <TD> TD9 </TD> 
+ <TD> 14:00 - 15:45 </TD> 
+ <TD> IPF TD Grp 2 - Thierry - 1604  </TD>
+ <TD> <a href="expa_enonce.pdf">Manipulation d'expressions
+ arithm&eacute;tiques</a> (et <a href="tp5_corr.pdf">corrig&eacute;</a>)</TD>
+  </TR>
+
+  
+                    <TR> 
+ <TH> ven. 20 dec. 2013 </TH> 
+ <TD> TD9 </TD> 
+ <TD> 14:00 - 15:45 </TD> 
+ <TD> IPF TD Grp 1 - Magaud - 1601   </TD>
+ <TD> <a href="expa_enonce.pdf">Manipulation d'expressions
+ arithm&eacute;tiques</a> (et <a href="tp5_corr.pdf">corrig&eacute;</a>)</TD>
+  </TR>
+
+                    <TR> 
+ <TH> ven. 20 dec. 2013 </TH> 
+ <TD> TD10 </TD> 
+ <TD> 16:00 - 17:45 </TD> 
+ <TD> IPF TD Grp 2 - Thierry - 1604  </TD>
+ <TD> <a href="tp5_enonce.pdf">Ordre sup&eacute;rieur</a></TD>
+  </TR>
+
+  
+                    <TR> 
+ <TH> ven. 20 dec. 2013 </TH> 
+ <TD> TD10 </TD> 
+ <TD> 16:00 - 17:45 </TD> 
+ <TD> IPF TD Grp 1 - Magaud - 1601   </TD>
+  <TD> <a href="tp5_enonce.pdf">Ordre sup&eacute;rieur</a></TD>
+  </TR>
+
+                      <TR> 
+ <TH> ven. 10 janv. 2014 </TH> 
+ <TD> TD11 </TD> 
+ <TD> 14:00 - 15:45 </TD> 
+ <TD> IPF TD Grp 2 - Thierry - 1604  </TD>
+ <TD> <a href="tp5_enonce.pdf">Ordre sup&eacute;rieur</a> (et <a href="tp5_corrige.pdf">correction</a>)</TD>
+  </TR>
+
+  
+                    <TR> 
+ <TH> ven. 10 janv. 2014 </TH> 
+ <TD> TD11 </TD> 
+ <TD> 14:00 - 15:45 </TD> 
+ <TD> IPF TD Grp 1 - Magaud - 1601   </TD>
+ <TD> <a href="tp5_enonce.pdf">Ordre sup&eacute;rieur</a> (et <a href="tp5_corrige.pdf">correction</a>)</TD>
+  </TR>
+
+                    <TR> 
+ <TH> ven. 10 janv. 2014 </TH> 
+ <TD> TD12 </TD> 
+ <TD> 16:00 - 17:45 </TD> 
+ <TD> IPF TD Grp 2 - Thierry - 1604  </TD>
+ <TD> <a href="sujet_arbres_feuilles.pdf">arbres
+ &eacute;tiquet&eacute;s uniquement aux feuilles</a> </TD>
+  </TR>
+
+  
+                    <TR> 
+ <TH> ven. 10 janv. 2014 </TH> 
+ <TD> TD12 </TD> 
+ <TD> 09:00 - 10:45 </TD> 
+ <TD> IPF TD Grp 1 - Magaud - 1601   </TD>
+ <TD> <a href="sujet_arbres_feuilles.pdf">arbres
+ &eacute;tiquet&eacute;s uniquement aux feuilles</a> </TD>
+  </TR>
+
+                    <TR> 
+ <TH> lun. 13 janv. 2014 </TH> 
+ <TD> CM8 </TD> 
+ <TD> 09:00 - 10:45 </TD> 
+ <TD> IPF CM - Nicolas Magaud - 1601  </TD>
+ <TD> suite <a href="ordresup.pdf">Ordre sup&eacute;rieur</a> et
+ d&eacute;but <a href="exceptions.pdf">Exceptions</a> </TD>
+  </TR>
+
+  
+                    <TR> 
+ <TH> lun. 13 janv. 2014 </TH> 
+ <TD> CM9 </TD> 
+ <TD> 11:00 - 12:45 </TD> 
+ <TD> IPF CM - Nicolas Magaud - 1601  </TD>
+ <TD> <a href="exceptions.pdf">Exceptions</a> </TD>
+  </TR>
+
+                      <TR> 
+ <TH> mar. 14 janv. 2014 </TH> 
+ <TD> TD13 </TD> 
+ <TD> 09:00 - 10:45 </TD> 
+ <TD> IPF TD Grp 2 - Thierry - 1604  </TD>
+ <TD> R&eacute;vision en vue de l'&eacute;valuation </TD>
+  </TR>
+
+  
+                    <TR> 
+ <TH> mar. 14 janv. 2014 </TH> 
+ <TD> TD13 </TD> 
+ <TD> 09:00 - 10:45 </TD> 
+ <TD> IPF TD Grp 1 - Magaud - 1601   </TD>
+ <TD> R&eacute;vision en vue de l'&eacute;valuation </TD>
+  </TR>
+
+                    <TR> 
+ <TH> mar. 14 janv. 2014 </TH> 
+ <TD> TD14 </TD> 
+ <TD> 11:00 - 12:45 </TD> 
+ <TD> IPF TD Grp 2 - Thierry - 1604  </TD>
+ <TD> <a href="td6.pdf">Exceptions</a> (et <a href="td6_corrige.pdf">corrig&eacute;</a>)</TD>
+  </TR>
+
+  
+                    <TR> 
+ <TH> mar. 14 janv. 2014 </TH> 
+ <TD> TD14 </TD> 
+ <TD> 11:00 - 12:45 </TD> 
+ <TD> IPF TD Grp 1 - Magaud - 1601   </TD>
+ <TD> <a href="td6.pdf">Exceptions</a> (et <a href="td6_corrige.pdf">corrig&eacute;</a>)</TD>
+  </TR>
+                 <TR> 
+ <TH> jeu. 16 janv. 2014 </TH> 
+ <TD> CTRL </TD> 
+ <TD> 11:00 - 12:45 </TD> 
+ <TD> CTRL IPF - Boeing </TD>
+ <TD> Evaluation (1&egrave;re session)</TD>
+  </TR>
+
+
+                 <TR> 
+ <TH> jeu. 16 janv. 2014 </TH> 
+ <TD> TD15 </TD> 
+ <TD> 14:00 - 15:45 </TD> 
+ <TD> IPF TP Grp 1 - pr&eacute;sentation projets - Magaud - 1601  </TD>
+ <TD>  <a href="projet2014-huffman.pdf">Projet (codage de Huffman)</a></TD>
+  </TR>
+
+                <TR> 
+ <TH> jeu. 16 janv. 2014 </TH> 
+ <TD> TD15 </TD> 
+ <TD> 14:00 - 15:45 </TD> 
+ <TD> IPF TP Grp 2 - pr&eacute;sentation projets - Thierry - 1604 </TD>
+ <TD>  </TD>
+  </TR>
+
+                <TR> 
+ <TH> jeu. 16 janv. 2014 </TH> 
+ <TD> TD16 </TD> 
+ <TD> 16:00 - 17:45 </TD> 
+ <TD> IPF TP Grp 1 - pr&eacute;sentation projets - Magaud - 1601  </TD> 
+ <TD>  </TD>
+  </TR>
+
+                <TR> 
+ <TH> jeu. 16 janv. 2014 </TH> 
+ <TD> TD16 </TD> 
+ <TD> 16:00 - 17:45 </TD> 
+ <TD> IPF TP Grp 2 - pr&eacute;sentation projets - Thierry - 1604  </TD>
+ <TD>  </TD>
+  </TR>
+                 <TR> 
+ <TH> mer. 5 f&eacute;v. 2014</TH> 
+ <TD> CTRL </TD> 
+ <TD> 09:00 - 12:00 </TD> 
+ <TD> CTRL (2&egrave;me session) - Boeing ? </TD>
+ <TD> Evaluation (2&egrave;me session)</TD>
+  </TR>
+
+</TABLE>
+
+<h3>Petits sujets de contr&ocirc;le</h3>
+<ul>
+  <li><a href="CC-20092010.pdf">Contr&ocirc;le 2009-2010</a>
+  <li><a href="CC-20102011.pdf">Contr&ocirc;le 2010-2011</a>
+  <li><a href="CC-20112012.pdf">Contr&ocirc;le 2011-2012</a>
+  <li><a href="CC-20122013.pdf">Contr&ocirc;le 2012-2013</a>
+  <li><a href="CC-20132014.pdf">Contr&ocirc;le 2013-2014</a>
+  <li><a href="sujet_dm_ipf_ensiie">Ancien sujet de DM 2012/2013</a>
+</ul>
+<h3>Sujets d'examens des ann&eacute;es pass&eacute;es</h3>
+<ul>
+<li> <a href="controle09.pdf">1&egrave;re session 2009-2010 (02/11/2009)</a>
+<li>  <a href="ratt10.pdf">2&egrave;me session 2009-2010 (rattrapage -
+  sept. 2010)</a>
+  <li> <a href="examen_nov2010.pdf">1&egrave;re session 2010-2011 (novembre 2010)</a>
+<li> <a href="rattiap1_2011.pdf">2&egrave;me session 2010-2011
+  (07/02/2011)</a>
+  <li> <a href="">2&egrave;me session 2010-2011 (?)</a>
+  <li> <a href="exam11.pdf">1&egrave;re session 2011-2012 (18/11/2011)</a>
+  <li> <a href="">2&egrave;me session 2011-2012 (?)</a>
+<li> <a href="examen_jan2013.pdf">1&egrave;re session 2012-2013 (21/01/2013)</a>
+<li> <a href="exam_rattrapage_2012_2013.pdf">2&egrave;me session 2012-2013
+  (rattrapage 11/02/2013)</a>
+<li> <a href="">1&egrave;re session 2013-2014 (16/01/2014)</a>
+<li> <a href="">2&egrave;me session 2012-2013
+  (rattrapage 05/02/2014)</a>
+</ul>
+<hr>
+    <address><a href="mailto:magaud@unistra.fr">Nicolas Magaud</a></address>
+<!-- Created: Tue Feb  1 10:06:38 CET 2011 -->
+<!-- hhmts start -->Last modified: Thu Oct 31 15:12:33 CET 2013 <!-- hhmts end -->
+  </body>
+</html>
+
+
