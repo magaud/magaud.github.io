@@ -1,0 +1,42 @@
+\documentclass[fullpage]{article}
+\usepackage{graphicx}
+
+\begin{document}
+
+\begin{figure}[h]
+\includegraphics[height=3cm]{../ufaz_logo.pdf}
+\end{figure}
+
+\hfill {\Large\bf UFAZ - Bachelor of Computer Science}\\
+
+\hfill {\Large  System Programming}\\
+
+\hfill {\Large  \textbf{PW10} : pipes / signals}\\
+
+%\hfill {Janvier 2004}
+
+\parskip =5pt
+
+\vskip 0.5cm
+\input{../entete.tex}
+\section*{Exercice 1}
+Using V7 primitives, write a program which increments and displays a
+counter each time a \verb+SIGINT+ signal is received.  After 5 times,
+it must stop. Incrementing and printing must not be performed in the
+\verb+main+ function.
+\section*{Exercice 2}
+Enable the generation of \verb+core+ files (With \verb+bash+, use the
+command \verb+ulimit -c unlimited+). 
+Using the code from the previous exercice, use the signal
+\verb+SIGQUIT+ (obtained by \verb+^\+ in a shell) to interrupt the process
+and generate a \verb+core+ file. 
+Use \verb+gdb+ to figure out where the program stopped (commands
+\verb+where+, \verb+up/down+, \verb+list+) and the value of the
+counter (command \verb+print+).  
+\section*{Exercice 3}
+Using V7 primitives, write a program which expects a signal (any of
+them) and display its meaning (e.g. illegal instruction for
+\verb+SIGILL+) and then terminates.  You could use the library
+function \verb+psignal+ to display the meaning of the signal.  
+
+\end{document}

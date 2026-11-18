@@ -1,0 +1,57 @@
+\documentclass[fullpage]{article}
+\usepackage{graphicx}
+
+\begin{document}
+
+\begin{figure}[h]
+\includegraphics[height=3cm]{../ufaz_logo.pdf}
+\end{figure}
+
+\hfill {\Large\bf UFAZ - Bachelor of Computer Science}\\
+
+\hfill {\Large  System Programming}\\
+
+\hfill {\Large  \textbf{PW08} : processes}\\
+
+%\hfill {Janvier 2004}
+
+\parskip =5pt
+
+\vskip 0.5cm
+\input{../entete.tex}
+\section*{Exercice 1}
+Write a program which takes as argument the name of a directory and
+then:
+\begin{enumerate} 
+\item displays the system time, using seconds and micro-seconds (system
+  call: \verb+gettimeofday+) ;
+\item  runs (using one of the \verb+exec+ primitives) the \verb+ls+
+  command with the option \verb+-l+ on the directory provided as parameter;
+\item display the time (as before) and the time the command \verb+ls+
+  took to run.  
+\end{enumerate}
+\section*{Exercice 2}
+Write a program, with one argument, a directory name which:
+\begin{enumerate}
+\item launches the command \verb+ls+ with the option \verb+-R+ on the directory;
+
+\item redirects the standard output of \verb+ls+ to \verb+/dev/null+ ;
+\item displays the sum of each processor time used by the \verb+ls+
+  command in seconds (primitive \verb+times+). 
+\end{enumerate}
+
+\section*{Exercice 3}
+Write a C program equivalent to the following shell script, with one
+single argument, a user name:
+\begin{verbatim}
+ps eaux > foo ; grep "^$1 " < foo > /dev/null && echo "$1 is connected"
+\end{verbatim}
+Your program should:
+\begin{itemize}
+\item actually run the commands \verb+ps+ and \verb+grep+ using the
+  primitive \verb+execlp+;
+\item set up the required redirections of I/O using the primitive
+  \verb+dup+ (or \verb+dup2+);
+\item display the final result using the primitive \verb+write+.
+\end{itemize}
+\end{document}

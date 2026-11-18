@@ -1,0 +1,55 @@
+\documentclass[fullpage]{article}
+\usepackage{graphicx}
+
+\begin{document}
+
+\begin{figure}[h]
+\includegraphics[height=3cm]{../ufaz_logo.pdf}
+\end{figure}
+
+\hfill {\Large\bf UFAZ - Bachelor of Computer Science}\\
+
+\hfill {\Large  System Programming}\\
+
+\hfill {\Large  \textbf{PW09} : pipes}\\
+
+%\hfill {Janvier 2004}
+
+\parskip =5pt
+
+\vskip 0.5cm
+\input{../entete.tex}
+\section*{Exercice 1}
+Write a program made of 2 processes: the parent reads data from the
+standard input and transmit them to its child through a pipe, the
+child then prints them on the standard output.  The parent then waits
+for the termination of the child process.  
+
+To start with, we suggest that you write a function 
+\begin{verbatim}
+void copy(int fdsrc, int fddst)
+\end{verbatim}
+ which copies the contains of a file whose
+descriptor is \verb+fdsrc+ to a file whose descriptor is \verb+fddst+
+and then use this function in a simple (single-process) program to
+copy the standard input into the standard output.  
+You may test your function with: 
+\begin{verbatim}
+$ ./a.out < /bin/ls > toto
+$ cmp /bin/ls toto
+\end{verbatim}
+If \verb+cmp+ does not display any error, then the copy went fine.  
+\section*{Exercice 2}
+Write a program which create 2 child processes, redirect I/O and call
+the function \verb+execlp+ to do the same as the shell command : \verb+ps eaux | grep "ˆ<name>" | wc -l+.
+The name shall be given by the user as an argument of the program, otherwise
+it is the value of the environment variable \verb+USER+ by default.  
+\section*{Exercice 3}
+Generalize exercice 1 to $n$ processes: the first one passes data from
+the standard input to the second process, which then passes them on to
+the third and so on until the $(n-1)^{th}$ which passes them on to the
+$^{th}$ process (the parent) which displays it on the standard
+output.  There must be $n-1$ pipes and the $n-1$ children must be
+directly linked to the parent process which executes the \verb+main+
+function.  
+\end{document}

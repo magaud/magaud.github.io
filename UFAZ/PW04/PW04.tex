@@ -1,0 +1,42 @@
+\documentclass[fullpage]{article}
+\usepackage{graphicx}
+
+\begin{document}
+
+\begin{figure}[h]
+\includegraphics[height=3cm]{../ufaz_logo.pdf}
+\end{figure}
+
+\hfill {\Large\bf UFAZ - Bachelor of Computer Science}\\
+
+\hfill {\Large  System Programming}\\
+
+\hfill {\Large  \textbf{PW04} : Files}\\
+
+%\hfill {Janvier 2004}
+
+\parskip =5pt
+
+\vskip 0.5cm
+\input{../entete.tex}
+\section*{Exercice 1}
+
+We want to implement a new version of the standard library dealing
+with I/O using system calls.  
+\begin{enumerate}
+\item Define a new data-structure MYFILE. Do not forget to take into
+  account buffering of I/O. 
+\item Write a function \verb+my_open+, which works the same of
+  \verb+fopen+. To make things easier, we focus on the opening modes "r" and "w".
+\item Redo exercice 3 of PW03 to write a function \verb+my_getc+, which will be
+  similar to \verb+getc+.
+\item  Write a function \verb+my_putc+, similar to \verb+putc+ (which
+  bufferizes the output like \verb+getc+ bufferizes the input). 
+\item Write a function \verb+my_close+, similar to \verb+fclose+.
+\item To test all these functions, write a function \verb+main+ which
+  opens 2 files \verb+foo1+ and \verb+foo2+ in read-only mode, then
+  reads characters one by one in both files and outputs them to the
+  standard output. Your loop shall stop when it reaches the end of the
+  first file. 
+\end{enumerate}
+\end{document}

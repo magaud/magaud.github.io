@@ -1,0 +1,66 @@
+\documentclass[fullpage]{article}
+\usepackage{graphicx}
+
+\begin{document}
+
+\begin{figure}[h]
+\includegraphics[height=3cm]{../ufaz_logo.pdf}
+\end{figure}
+
+\hfill {\Large\bf UFAZ - Bachelor of Computer Science}\\
+
+\hfill {\Large  System Programming}\\
+
+\hfill {\Large  \textbf{PW01} : advanced C programming}\\
+
+%\hfill {Janvier 2004}
+
+\parskip =5pt
+
+\vskip 0.5cm
+\input{../entete.tex}
+
+\section*{Exercice 1}
+Write a program which reads a string from the standard input \textsl{stdin} using the function \texttt{fgets}, copies it (using \texttt{strncpy} into another string, and then displays the new string (using the function \texttt{puts}) together with its length (using \texttt{strlen} and \texttt{printf}). 
+\section*{Exercice 2}
+We want to write a program which reads the name of a month (from the
+standard input), then prints its number (1 to 12) as well as its
+number of days.  If the month is not valid, the program displays a
+error message.  
+
+To achieve that, we store the valid months as well as the
+corresponding numbers of days in a structure : 
+\begin{verbatim}
+struct month {
+    char name [9 + 1] ;/* name */
+    int days ; /* number of days in the month */
+};
+\end{verbatim}
+We assume february always has 28 days.
+
+Declare an (initialized) constant array of 12 structures to store the
+12 possible months and write the expected program. 
+\section*{Exercice 3} 
+Strings of characters and constants of type \texttt{char} may contain
+the following elements:
+\begin{itemize}
+\item regular characters, i.e. those which code is between 32 and 126;
+\item control characters (\verb+\n+, \verb+\r+, \verb+\t+, and \verb+\b+) ;
+\item non-printable characters such as (\verb+\\+, \verb+\’+ and \verb+\"+) ;
+\item other characters whose numerical value is between 0 and 31 or
+greater that 127. In this case, we represent it using a backslash (\verb+\+)
+followed by the octal code for this character. 
+\end{itemize}
+
+Write a program which reads a string of characters with possibly some
+special characters and writes in another string the C representation of
+the initial string (for example, the character \verb+\t+ is replaced by 2
+characters \verb+\+ et \verb+t+).
+\section*{Exercice 4}
+Write a C program which performs the converse of exercice 3. It
+transforms a string of characters, with some special characters as
+they are represented in C into a string which contains the translated
+characters (for example, the consecutive characters \verb+\+ and
+  \texttt{t} are replaced by the character \verb+\t+). 
+
+\end{document}

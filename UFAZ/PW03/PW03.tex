@@ -1,0 +1,42 @@
+\documentclass[fullpage]{article}
+\usepackage{graphicx}
+
+\begin{document}
+
+\begin{figure}[h]
+\includegraphics[height=3cm]{../ufaz_logo.pdf}
+\end{figure}
+
+\hfill {\Large\bf UFAZ - Bachelor of Computer Science}\\
+
+\hfill {\Large  System Programming}\\
+
+\hfill {\Large  \textbf{PW03} : Operations on Files}\\
+
+%\hfill {Janvier 2004}
+
+\parskip =5pt
+
+\vskip 0.5cm
+\input{../entete.tex}
+\section*{Exercice 1}
+Write a program which copies a file \texttt{foo} into a file
+\texttt{bar} (to be created if it does not exist), using only system
+calls.  You do not need to ensure the permissions of the created file
+are the same as the initial one.
+
+\section*{Exercice 2}
+Write a function \texttt{getchar} which returns the character read
+from the standard input \texttt{stdin} or the constant EOF at the end
+of the file.  
+What can be the numerical value of the constant EOF ?
+\section*{Exercice 3} 
+Write a bufferized version of \texttt{getchar}. To achieve that, the
+program must keep a buffer in memory. If the buffer is empty when
+calling \texttt{getchar}, the buffer should be filled and its first
+byte should be returned. If the buffer already has bytes, your
+function \texttt{getchar} should return the next byte.  
+
+
+
+\end{document}

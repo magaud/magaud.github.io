@@ -1,0 +1,73 @@
+\documentclass[fullpage]{article}
+\usepackage{graphicx}
+
+\begin{document}
+
+\begin{figure}[h]
+\includegraphics[height=3cm]{../ufaz_logo.pdf}
+\end{figure}
+
+\hfill {\Large\bf UFAZ - Bachelor of Computer Science}\\
+
+\hfill {\Large  System Programming}\\
+
+\hfill {\Large  \textbf{PW02} : advanced C programming}\\
+
+%\hfill {Janvier 2004}
+
+\parskip =5pt
+
+\vskip 0.5cm
+\input{../entete.tex}
+\section*{Exercice 1}
+Write a program which copies a file \verb+foo+ into a new file (which
+you need to create) \verb+bar+, using the functions \verb+fopen+, \verb+putc+, \verb+getc+ and \verb+fclose+.
+\section*{Exercice 2}
+The \verb+Unix+ command \verb+tail+ displays, by default, the 10 last
+lines of a text file. The option \verb+-n+ allows to change this number
+of lines. Write a program which performs the same job as \verb+tail+. 
+
+To analyse the arguments, we suggest you use the function
+\verb+getopt+. To find the $n$ last lines of the files, we suggest to
+read the $m$ last bytes of the file and to count the number of
+occurrences of \verb+\n+ starting from the end. If this number is not
+sufficient, we start over. When the correct number of \verb+\n+ is
+found, the program displays all the characters until the end of the file.
+\section*{Exercice 3}
+We aim at writing a program which reads several floating-point
+numbers, stores them in an array (we assume there is no more that 100
+values), sorts this array and then displays it on the standard
+output. 
+
+We propose to define 3 functions:
+\begin{enumerate}
+\item \verb+int read_array (double *a, int max_elem, int *nb_elem)+
+which receives as argument an array \verb+a+ with at most \verb+max_elem+qui reçoit un tableau en paramètre contenant au plus \verb+max_elem+ éléments, lit les valeurs et les range dans le tableau, puis renvoie le nombre d’élements lus dans \verb+nb_elem+. La valeur de retour de cette fonction doit être 0 si la lecture s’est bien passée, -1 sinon.
+\item \verb+void sort_array (double *a, int nb_elem)+
+which sorts the \verb+nb_elem+ elements of the array \verb+a+. 
+\item \verb+void display_array (double *a, int nb_elem)+
+which displays the \verb+nb_elem+ elements of the array \verb+a+. 
+\end{enumerate} 
+Write the code of the functions as well as the \verb+main+ function.
+
+\section*{Exercice 4}
+Write a program to compute the perimeter and the area of a circle from
+its radius. The program should be structured in several files :
+\verb+main.c+ (which contains the \verb+main+ function),
+\verb+perimeter.c+ (which contains the \verb+perimeter+ function),
+\verb+area.c+ (which contains the \verb+area+ function) and
+\verb+pi.h+ (which contains an approximate value of $\Pi$.
+\begin{enumerate}
+
+\item Write all the programs, and provide the smallest compilation
+  line to create an executable program.  
+\item Decompose this compilation command to have a single command for
+  each file, and then a link-editing command.  
+If you change something in the file \verb+area.c+, give the minimum
+commands required to recompile the whole program. What happens if you
+modifiy \verb+pi.h+ instead. 
+\item Write a makefile, which shall automate the compilation process.
+Add a new target which removes all intermediate files as well as the
+final runnable program.
+\end{enumerate}
+\end{document}

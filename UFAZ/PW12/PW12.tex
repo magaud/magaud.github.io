@@ -1,0 +1,66 @@
+\documentclass[fullpage]{article}
+\usepackage{graphicx}
+
+\begin{document}
+
+\begin{figure}[h]
+\includegraphics[height=3cm]{../ufaz_logo.pdf}
+\end{figure}
+
+\hfill {\Large\bf UFAZ - Bachelor of Computer Science}\\
+
+\hfill {\Large  System Programming}\\
+
+\hfill {\Large  \textbf{PW12} : malloc}\\
+
+%\hfill {Janvier 2004}
+
+\parskip =5pt
+
+\vskip 0.5cm
+\input{../entete.tex}
+\section*{Exercice 1}
+What is the size of the following types :
+\begin{itemize}
+\item int
+\item char
+\item char *
+\item struct { char c ; char *pc ; int i ; }
+\item struct { char c ; char *pc ; int i ; } *
+\end{itemize}
+Explain what you notice regarding the size of the structure.  
+
+\section*{Exercice 2} 
+Let us consider a variable $v$ of type \verb+struct s+ which contains,
+among others, a field $c$. 
+Display the relative address (as a number of bytes) of the field $c$
+with respect to the beginning of the variable $v$.  
+
+Give a definition of a macro \verb+RELATIVE_ADDRESS_OF(s,c)+, which
+allows to obtain the address of the field $c$ of a structure $s$ w.r.t
+the beginning of the structure.  The address should be return as a
+number of bytes. 
+Use this macro to display the relative addresses of all the fields of
+the structure of exercice 1. 
+
+\section*{Exercice 3} 
+To detect memory corruptions, we use a specific technique called the
+encapsulation approach:
+each time a memory area is allocated, \verb+malloc+ initializes some
+space before and after with some agreed-in-advance values. 
+When freeing the memory, \verb+free+ checks whether these values are
+still here. If not, it raises an error.  
+Write functions \verb+my_malloc+ and \verb+my_free+ which behave as
+presented above.  These functions shall call the actual \verb+malloc+
+and \verb+free+ functions to allocate and free the memory.  
+
+\section*{Exercice 4} 
+Using the system call \verb+mmap+, write a program which takes as
+argument a filename and displays its first and last lines.  
+
+
+
+
+
+
+\end{document}

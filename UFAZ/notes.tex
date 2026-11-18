@@ -1,0 +1,242 @@
+\documentclass[a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage{pdfpages}
+\usepackage{multicol}
+\usepackage{graphicx}
+\title{\textbf{System Programming} \\ \textbf{Lecture Notes and Exercices} \\ november 2018}
+\author{Nicolas Magaud}
+\date{\includegraphics[height=7cm]{ufaz_logo.pdf}}
+
+
+\begin{document}
+\maketitle
+\iffalse
+\begin{abstract}
+These are lecture notes related to the course \textsl{System
+  Programming} to be taught at UFAZ in late 2018. %summarizes the the basic principle of operating systems and focuses on the main aspects of operating systems administration.
+It reuses some material created by several lecturers of the computer science department of the University of Strasbourg. In addition to lecture notes, it includes numerous exercices as well as 2 examples of possible exams.  
+\end{abstract}
+\fi
+\tableofcontents
+\chapter{Synopsis}
+
+This course presents the main concepts of operating systems from a
+programming point of view.  It aims at making the students use
+properly system calls provided in C for files and directories,
+drivers, processes, permissions, pipes and signals. It focuses on
+builidng portable applications by using the POSIX norm.  Practical works
+consist in writing C programs in a Linux environment.  \\
+
+\section{Objectives of this course}
+At the end of the course, we expect students to be able to :
+\begin{itemize}
+
+\item use the main system calls properly, thus enabling communication
+between a program and the operating system;
+\item write programs handling system objects such as processes, files,
+directories, pipes and signals;
+\item optimize the use of system ressources;
+\item make programs interact with one another.
+\end{itemize}
+\section{Requirements}
+Before starting this course, we expect the students to be able to:
+
+
+\begin{itemize}
+\item write programs using advanced C features (dynamic data structures, pointers,
+  binary operators, etc.);
+\item translate algorithms into actual C programs;
+\item write simple assembly programs;
+\item read and write shell scripts (see OPA for details).
+\end{itemize}
+\chapter{Schedule and Outline}
+\section{Schedule}
+The course will be taught throughtout the fall semester. Most of it
+shall take place from Monday, November $26^{th}$ to Friday, November
+$30^{th}$ 2018. Lectures as well as practical works last one hour and
+half. Overall, we shall have 12 lectures: 18h (12 x 1.5h). There will
+be 12 practical works' slots: 18h (12 x 1.5h). I will take care of
+6 lectures and 9 practical works (in parallel with another group).    
+\begin{center}
+\begin{figure}[!h]
+\includegraphics[width=6cm]{planning_SP.pdf}\caption{Schedule}
+\end{figure}
+\end{center}
+
+\section{Bibliography}
+Here we provide some references for students looking for further reading.  
+\begin{itemize}
+
+\item [1] R.W. Stevens. Advanced Programming in the UNIX Environment. 2013. Addison-Wesley
+\item [2] A. Tenenbaum and H. Bos.  Modern Operating Systems: Global Edition. Fourth edition. 2014. Pearson Education. ISBN-13: 978-1292061429
+\end{itemize}
+
+
+\section{Outline}
+\begin{itemize}
+\item[\textbf{* CM01}] intro - operating system programming / argc-argv
+\item[\textbf{* CM02}] C advanced programming
+\item[\textbf{* CM03}] files - access
+\item[\textbf{* CM04}] files - permissions / directories
+\item[\textbf{* CM05}] directories/drivers/time 
+\item[\textbf{* CM06}] time  
+
+\item[\textbf{* CM07}] processes
+\item[\textbf{* CM08}] processes
+\item[\textbf{* CM09}] threads
+\item[\textbf{* CM10}] tubes
+\item[\textbf{* CM11}] tubes
+\item[\textbf{* CM12}] signals
+
+\item[\textbf{- PW01}] C advanced programming -fgets/months/
+  encoding of characters
+\item[\textbf{- PW02}] C advanced programming - file copy/tail/array of floating points/ separate compilation
+\item[\textbf{- PW03}] files - file copy using system calls/ own getchar /
+  bufferized own getchar
+
+\item[\textbf{- PW04}] files - my library fopen, fclose based on
+  system calls
+\item[\textbf{- PW05}] directories - type of files and permissions /
+  directory enumeration
+\item[\textbf{- PW06}] environment variables / drivers
+\item[\textbf{- PW07}] fork/exec 
+\item[\textbf{- PW08}] more fork/time
+\item[\textbf{- PW09}] pipes
+\item[\textbf{- PW10}] signals/pipes
+\item[\textbf{- PW11}] signals
+\item[\textbf{- PW12}] malloc
+
+\end{itemize}
+\newpage
+\chapter{Lectures}
+
+\section{CM01: intro - operating system programming / argc-argv}
+reference web page : {\bf https://dpt-info.u-strasbg.fr/\~{ }magaud/UFAZ/}
+
+\section{CM02: C advanced programming}
+\section{CM03: files - access}
+\section{CM04: files - permissions / directories}
+\section{CM05: directories/drivers/time}
+\section{CM06: time}
+
+\section{CM07: processes}
+\section{CM08: processes}
+\section{CM09 : threads}
+\section{CM10: tubes}
+\section{CM11: tubes}
+\section{CM12: signals}
+Processes can be observed using \verb+ps aux+ , \verb+top+. To deal  
+with a particular process, one need to  know its pid.  
+ 
+Signals are short messages transmitted from one process to another.  
+It notifies a process that a particular event happens. The process
+itself can adopt a specific reaction to a particular signal (through
+signal handlers). This mecanism is implemented by a general handler
+which scans for signal occurences permanently.  
+The system uses this feature to inform processes of memory violation,
+I/O error or transmit requests of the user (Ctrl-C, Ctrl-D, Ctrl-Z,
+etc.).  
+
+Processes may use in 2 different modes (user mode, or kernel mode). It
+runs in user mode when it accesses objects in its adressing space
+(text, heap, stack) and in kernel mode when it accesses outside
+objects (files, system libraries).  
+
+There are about 20 signals, they differ slightly depending on which
+system you use (Linux, BSD for macbook).
+
+They are summarized in the following array (the list of signals can be
+found in \verb+/usr/include/signal.h+):
+
+
+
+\begin{itemize}
+\item	    1	HUP	term (sent when the connection is severed or
+  when the process leading a session is terminated)
+\item	    2	INT	term  (Ctrl-C)
+\item	    3	QUIT	core (Ctrl-D)
+\item	    9	KILL	term (this signal can not be ignored or rerouted)
+\item	    10	BUS	core
+\item	    11	SEGV	core
+\item	    13	PIPE	term
+\item	    15	TERM	term (regular termination of the processes, as
+  done by shutdown, default one)
+\item	    18	TSTP	stop
+\item	    21	TTIN	stop
+\item	    22	TTOU	stop
+\item	    28	WINCH	ign
+\item	    30	USR1	term (user defined signal)
+\item	    31	USR2	term (user defined signal)
+\end{itemize}
+Sending a signal boils down to send the number to a process. Any
+process can emit signal, but it can only target its own processes or
+any processes in the case of \verb+root+.  
+
+In a shell, a signal is sent using the \verb+kill+ command.
+\verb+kill -signal pid+
+For example, \verb+kill -9 500+ terminates the processes $500$.
+If $500$ corresponds to running \verb+firefox+, the same can be
+achieved using \verb+killall firefox+. On systems based on X11, the
+command \verb+xkill+ is also provided.  
+
+A signal is deemed to be received by a process at the moment it takes
+it into account. This happens when switching from kernel mode to user
+mode (indeed, processes can not be interrupted when running in kernel mode).
+
+Signals are noted using a flag and the corresponding flag is set to
+1. Signals can not be used to synchronise processes. 2 signals sent at
+the same time can be received at 2 different times. Even worse,
+sending signal A and then signal B does not mean signals are received
+in this order. B may arrive before A.  
+
+In BSD and POSIX, signals delivery can be masqued or blocked.  
+A signal received by a sleeping process wakes it up. 
+
+It may be tempting to use signals (especially SIGUSR1 and SIGUSR2 to
+communicate). However, it is not reliable and you should favor using
+shared memory between processes.  \textbf{Synchronisation of processes can not
+be achieved using signal communication.  }
+
+When writing C programs, signals can be handled easily using a
+predefined data structure.  
+\paragraph{Sending signals}
+\verb+kill 0+ send the signal 15 (default) to all child processes (all
+the processes launched from this terminal).
+\verb+kill -9 36+ sends the signal 9 (SIGKILL) to the process whose
+number is 36.  
+The signal \texttt{SIGSEGV} (11 here) is sent to a process when
+illegal memory access is performed.  However we can send it manually
+\verb+kill -TERM pid+
+\verb+kill -l+ lets you know all the signals available (28 on my
+macbook). How many on your laptops ?
+
+The same command is available as a C function \verb+int kill (pid_t pid, int sig);+
+
+
+
+\appendix
+\chapter{Practical Works}
+There are 12 slots for practical works. Some of the subjects are designed to be used in 2 consecutive slots. Time schedule is indicative and can be adapted depending how the students perform. The pace can be slower or faster. If necessary, additionnal exercices will be added in part \ref{EXAMS} of this document. 
+
+\includepdf[pages=-]{PW01/PW01.pdf}
+\includepdf[pages=-]{PW02/PW02.pdf}
+\includepdf[pages=-]{PW03/PW03.pdf}
+\includepdf[pages=-]{PW04/PW04.pdf}
+\includepdf[pages=-]{PW05/PW05.pdf}
+\includepdf[pages=-]{PW06/PW06.pdf}
+\includepdf[pages=-]{PW07/PW07.pdf}
+\includepdf[pages=-]{PW08/PW08.pdf}
+\includepdf[pages=-]{PW09/PW09.pdf}
+\includepdf[pages=-]{PW10/PW10.pdf}
+\includepdf[pages=-]{PW11/PW11.pdf}
+\includepdf[pages=-]{PW12/PW12.pdf}
+
+\chapter{Additionnal exercices and some old exams}\label{EXAMS}
+To be added later.
+
+\end{document}
+- lundi 10 septembre 14h00-16h00
+- mercredi 12 septembre 08h30-10h30
+- mercredi 12 septembre 10h30-12h30
+- vendredi 14 septembre 13h30-15h30
+- vendredi 14 septembre 15h30-17h30

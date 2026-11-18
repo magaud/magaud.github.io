@@ -1,0 +1,55 @@
+\documentclass[fullpage]{article}
+\usepackage{graphicx}
+
+\begin{document}
+
+\begin{figure}[h]
+\includegraphics[height=3cm]{../ufaz_logo.pdf}
+\end{figure}
+
+\hfill {\Large\bf UFAZ - Bachelor of Computer Science}\\
+
+\hfill {\Large  System Programming}\\
+
+\hfill {\Large  \textbf{PW07} : processes}\\
+
+%\hfill {Janvier 2004}
+
+\parskip =5pt
+
+\vskip 0.5cm
+\input{../entete.tex}
+\section*{Exercice 1}
+Write a program which generate a child process using the system call
+\verb+fork+.
+\begin{itemize}
+\item the child process should display its number (pid) as well as the
+  number (pid) of its father using the system calls \verb+getpid+ and
+  \verb+getppid+, then exits  (system call \verb+exit+) with a return 
+  code equal to the last digit of its pid. 
+\item the father process should display the pid of its child, and wait
+  for the child process to terminate (using \verb+wait+) and display
+  the return code.  
+\end{itemize}
+\section*{Exercice 2} 
+Write a program which takes as parameter an integer $n$. This program
+should first launch $n$ child processes and then wait for their
+termination using the system call \verb+wait+.  Each time a process
+terminate, the parent should display its number (pid) and its return
+code.  
+
+
+\section*{Exercice 3}
+Write a program with one single argument: a file name, which 
+:
+\begin{enumerate}
+\item opens the file in read-only mode;
+\item create a child process
+\item then the 2 processes (parent and child) read characters one at a
+  time using \verb+read+ and display them on the screen
+
+\end{enumerate}
+Make some experiements with a big text file. Check whether the number
+of read characters in correct r not ?
+What happens if the file is opened after the call of the function \verb+fork+?
+\end{document}

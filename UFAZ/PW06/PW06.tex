@@ -1,0 +1,57 @@
+\documentclass[fullpage]{article}
+\usepackage{graphicx}
+
+\begin{document}
+
+\begin{figure}[h]
+\includegraphics[height=3cm]{../ufaz_logo.pdf}
+\end{figure}
+
+\hfill {\Large\bf UFAZ - Bachelor of Computer Science}\\
+
+\hfill {\Large  System Programming}\\
+
+\hfill {\Large  \textbf{PW06} : environment variables /drivers}\\
+
+%\hfill {Janvier 2004}
+
+\parskip =5pt
+
+\vskip 0.5cm
+\input{../entete.tex}
+\section*{Exercice 1}
+The shell variable \verb+PATH+ contains a list of directories
+separated by  the \mbox{character “:”.} For instance:
+\begin{verbatim}
+/bin:/usr/bin:/usr/local/bin
+\end{verbatim}
+
+Write a function which takes as argument a string and splits it into
+an array of strings, each with a single directory name.  
+
+Write a program which reads the \verb+PATH+ variable (using the
+function \verb+getenv+) and splits its elements using the above-defined
+function and displays each of its elements. 
+
+Use this function to write a program called \verb+which+ to locate a
+command. For instance, \verb+which ls+ should return:
+\verb+/bin/ls+.
+
+\section*{Exercice 2}
+Some shells (\verb+ksh+, \verb+zsh+, \verb+bash+, etc.) have a
+variable named \verb+CDPATH+. It specifies some search directories.  
+When one uses a command \verb+cd+ with an argument (relative path), it
+is searched among the directories indexed by \verb+CDPATH+ and the
+change of directory is performed if it is found.  
+
+Write a command \verb+chdir+. Why can't this command work ?
+
+\section*{Exercice 3}
+Fields \verb+st_dev+ and \verb+st_ino+ of the \verb+stat+ structure
+identify a file in the system in a unique way.  
+Write a function \verb+my_ttyname+ similar to the library function
+\verb+ttyname+ which takes as argument a file descriptor and return a
+pointer to a (static) string contains the whole name of the file
+(searched for in /dev - under Linux, we shall search in
+\verb+/dev/pts3+ - ), or NULL if the file is not found. 
+\end{document}

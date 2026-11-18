@@ -1,0 +1,48 @@
+\documentclass[fullpage]{article}
+\usepackage{graphicx}
+
+\begin{document}
+
+\begin{figure}[h]
+\includegraphics[height=3cm]{../ufaz_logo.pdf}
+\end{figure}
+
+\hfill {\Large\bf UFAZ - Bachelor of Computer Science}\\
+
+\hfill {\Large  System Programming}\\
+
+\hfill {\Large  \textbf{PW11} : signals}\\
+
+%\hfill {Janvier 2004}
+
+\parskip =5pt
+
+\vskip 0.5cm
+\input{../entete.tex}
+\section*{Exercice 1}
+Write a program (an infinite loop) which increases a counter.  
+When the user interrupts (signal \verb+SIGINT+), the program records
+the date and the current value of the counter in a file, after what
+was already written.  When the \verb+SIGTERM+ signal is received, the
+program write down \verb+end+ in the file and terminates.  
+
+We ask you to put all accesses to the file (open, write, close) in the
+functions associated to the signals. You shall use the \verb+POSIX+
+primitives, making sure the handling of two signals do not create interferences.
+\section*{Exercice 2}
+Redo exercice 1 by focusing on using \textsl{good practice} rules for
+signals, i.e. performing as few operations as possible in the
+functions associated to signals. 
+
+\section*{Exercice 3}
+We want to determine the size of a pipe.
+
+To do that, we propose to send data, counting them, into a pipe which
+has no reader/listener (opened for reading, but never read by a
+process). After a while (a given number of bytes), the writer gets
+stuck waiting for the pipe to empty itself.
+If a signal happens in this state, we can display the number of bytes
+in the pipe, i.e. its size. 
+
+Write a program which displays the size of a pipe using this method.
+\end{document}
