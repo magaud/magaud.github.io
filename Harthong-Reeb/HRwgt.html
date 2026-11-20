@@ -1,0 +1,86 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<link href="coqdoc.css" rel="stylesheet" type="text/css"/>
+<title>HRwgt</title>
+</head>
+
+<body>
+
+<div id="page">
+
+<div id="header">
+</div>
+
+<div id="main">
+
+<h1 class="libtitle">Library HRwgt</h1>
+
+<div class="code">
+<span class="id" type="keyword">Require</span> <span class="id" type="keyword">Export</span> <a class="idref" href="HRwequal.html#"><span class="id" type="library">HRwequal</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">Module</span> <a name="mHRwgt"><span class="id" type="module">mHRwgt</span></a> (<span class="id" type="var">N</span>:<a class="idref" href="Numbers_facts.html#"><span class="id" type="module">Num_w</span></a>).<br/>
+
+<br/>
+<span class="id" type="keyword">Import</span> <span class="id" type="var">N</span>.<br/>
+<span class="id" type="keyword">Module</span> <span class="id" type="keyword">Export</span> <a name="mHRwgt.LL"><span class="id" type="module">LL</span></a> := <a class="idref" href="HRwequal.html#"><span class="id" type="module">mHRwequal</span></a>(<a class="idref" href="HRwgt.html#"><span class="id" type="module">N</span></a>).<br/>
+
+<br/>
+<span class="id" type="keyword">Definition</span> <a name="mHRwgt.HRwgt"><span class="id" type="definition">HRwgt</span></a> (<span class="id" type="var">y</span> <span class="id" type="var">x</span> : <a class="idref" href="HRwgt.html#mHRwgt.LL.HH.HRw"><span class="id" type="definition">HRw</span></a>) : <span class="id" type="keyword">Prop</span> :=<br/>
+<span class="id" type="keyword">match</span> <a class="idref" href="HRwgt.html#y"><span class="id" type="variable">y</span></a> <span class="id" type="keyword">with</span> @<span class="id" type="var">exist</span> <span class="id" type="var">_</span> <span class="id" type="var">_</span> <span class="id" type="var">yy</span> <span class="id" type="var">Hyy</span> ⇒<br/>
+<span class="id" type="keyword">match</span> <a class="idref" href="HRwgt.html#x"><span class="id" type="variable">x</span></a> <span class="id" type="keyword">with</span> @<span class="id" type="var">exist</span> <span class="id" type="var">_</span> <span class="id" type="var">_</span> <span class="id" type="var">xx</span> <span class="id" type="var">Hxx</span> ⇒<br/>
+(<a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Logic.html#:type_scope:'exists'_x_'..'_x_','_x"><span class="id" type="notation">∃</span></a> <span class="id" type="var">n</span><a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Logic.html#:type_scope:'exists'_x_'..'_x_','_x"><span class="id" type="notation">,</span></a> <a class="idref" href="HRwgt.html#N.lim"><span class="id" type="axiom">lim</span></a> <a class="idref" href="HRwgt.html#n"><span class="id" type="variable">n</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Logic.html#:type_scope:x_'/\'_x"><span class="id" type="notation">∧</span></a> 0 <a class="idref" href="Numbers.html#Num.::x_'<'_x"><span class="id" type="notation">&lt;</span></a> <a class="idref" href="HRwgt.html#n"><span class="id" type="variable">n</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Logic.html#:type_scope:x_'/\'_x"><span class="id" type="notation">∧</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Logic.html#:type_scope:x_'/\'_x"><span class="id" type="notation">(</span></a><a class="idref" href="HRwgt.html#N.w"><span class="id" type="axiom">w</span></a> <a class="idref" href="Numbers.html#Num.::x_'<='_x"><span class="id" type="notation">≤</span></a> <a class="idref" href="Numbers.html#Num.::x_'<='_x"><span class="id" type="notation">(</span></a><a class="idref" href="HRwgt.html#n"><span class="id" type="variable">n</span></a><a class="idref" href="Numbers.html#Num.::x_'*'_x"><span class="id" type="notation">*(</span></a><span class="id" type="var">yy</span><a class="idref" href="Numbers.html#Num.::x_'+'_x"><span class="id" type="notation">+</span></a> <a class="idref" href="Numbers.html#Num.::x_'+'_x"><span class="id" type="notation">(</span></a><a class="idref" href="Numbers.html#Num.::'-'_x"><span class="id" type="notation">-</span></a><span class="id" type="var">xx</span><a class="idref" href="Numbers.html#Num.::x_'+'_x"><span class="id" type="notation">)</span></a><a class="idref" href="Numbers.html#Num.::x_'*'_x"><span class="id" type="notation">)</span></a><a class="idref" href="Numbers.html#Num.::x_'<='_x"><span class="id" type="notation">)</span></a><a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Logic.html#:type_scope:x_'/\'_x"><span class="id" type="notation">)</span></a>)<br/>
+<span class="id" type="keyword">end</span> <span class="id" type="keyword">end</span>.<br/>
+
+<br/>
+
+<br/>
+<span class="id" type="keyword">Notation</span> <a name="mHRwgt.::'0w'"><span class="id" type="notation">"</span></a>0w" := <a class="idref" href="HRwgt.html#mHRwgt.LL.HH.HRw0"><span class="id" type="definition">HRw0</span></a>.<br/>
+<span class="id" type="keyword">Notation</span> <a name="mHRwgt.::'1w'"><span class="id" type="notation">"</span></a>1w" := <a class="idref" href="HRwgt.html#mHRwgt.LL.HH.HRw1"><span class="id" type="definition">HRw1</span></a>.<br/>
+<span class="id" type="keyword">Notation</span> <a name="mHRwgt.::x_'>w'_x"><span class="id" type="notation">"</span></a>x &gt;w y" := (<a class="idref" href="HRwgt.html#mHRwgt.HRwgt"><span class="id" type="definition">HRwgt</span></a> <span class="id" type="var">x</span> <span class="id" type="var">y</span>) (<span class="id" type="tactic">at</span> <span class="id" type="keyword">level</span> 50).<br/>
+
+<br/>
+
+<br/>
+
+<br/>
+<span class="id" type="keyword">Lemma</span> <a name="mHRwgt.HRwgt_Zgt"><span class="id" type="lemma">HRwgt_Zgt</span></a> : <span class="id" type="keyword">∀</span> <span class="id" type="var">x</span> <span class="id" type="var">y</span>:<a class="idref" href="HRwgt.html#mHRwgt.LL.HH.HRw"><span class="id" type="definition">HRw</span></a>, <a class="idref" href="HRwgt.html#mHRwgt.HRwgt"><span class="id" type="definition">HRwgt</span></a> <a class="idref" href="HRwgt.html#x"><span class="id" type="variable">x</span></a> <a class="idref" href="HRwgt.html#y"><span class="id" type="variable">y</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Logic.html#:type_scope:x_'->'_x"><span class="id" type="notation">→</span></a> <a class="idref" href="Numbers.html#Num.::x_'<'_x"><span class="id" type="notation">(</span></a><a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Specif.html#proj1_sig"><span class="id" type="definition">proj1_sig</span></a> <a class="idref" href="HRwgt.html#y"><span class="id" type="variable">y</span></a><a class="idref" href="Numbers.html#Num.::x_'<'_x"><span class="id" type="notation">)</span></a> <a class="idref" href="Numbers.html#Num.::x_'<'_x"><span class="id" type="notation">&lt;</span></a> <a class="idref" href="Numbers.html#Num.::x_'<'_x"><span class="id" type="notation">(</span></a><a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Specif.html#proj1_sig"><span class="id" type="definition">proj1_sig</span></a> <a class="idref" href="HRwgt.html#x"><span class="id" type="variable">x</span></a><a class="idref" href="Numbers.html#Num.::x_'<'_x"><span class="id" type="notation">)</span></a>.<br/>
+<span class="id" type="keyword">Proof</span>.<br/>
+<span class="id" type="tactic">intros</span> <span class="id" type="var">x</span> <span class="id" type="var">y</span>; <span class="id" type="tactic">case</span> <span class="id" type="var">x</span>; <span class="id" type="tactic">intros</span> <span class="id" type="var">xx</span> <span class="id" type="var">Hxx</span>; <span class="id" type="tactic">case</span> <span class="id" type="var">y</span>; <span class="id" type="tactic">intros</span> <span class="id" type="var">yy</span> <span class="id" type="var">Hyy</span>.<br/>
+<span class="id" type="tactic">simpl</span>;<span class="id" type="tactic">intros</span> <span class="id" type="var">Hexists</span>.<br/>
+<span class="id" type="tactic">elim</span> <span class="id" type="var">Hexists</span>; <span class="id" type="tactic">intros</span> <span class="id" type="var">n</span> (<span class="id" type="var">Hlim</span>,(<span class="id" type="var">Hlt</span>,<span class="id" type="var">H</span>)).<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="HRwgt.html#N.lt_plus_inv"><span class="id" type="axiom">lt_plus_inv</span></a> <span class="id" type="keyword">with</span> (<a class="idref" href="HRwgt.html#N.oppA"><span class="id" type="axiom">oppA</span></a> <span class="id" type="var">yy</span>).<br/>
+<span class="id" type="tactic">setoid_replace</span> (<span class="id" type="var">yy</span> <a class="idref" href="Numbers.html#Num.::x_'+'_x"><span class="id" type="notation">+</span></a> <a class="idref" href="Numbers.html#Num.::'-'_x"><span class="id" type="notation">-</span></a> <span class="id" type="var">yy</span>) <span class="id" type="keyword">with</span> <a class="idref" href="HRwgt.html#N.a0"><span class="id" type="axiom">a0</span></a> <span class="id" type="tactic">by</span> <span class="id" type="tactic">ring</span>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="HRwgt.html#N.lt_mult_inv"><span class="id" type="axiom">lt_mult_inv</span></a> <span class="id" type="keyword">with</span> <span class="id" type="var">n</span> .<br/>
+<span class="id" type="tactic">assumption</span>.<br/>
+<span class="id" type="tactic">setoid_replace</span> (<span class="id" type="var">n</span> <a class="idref" href="Numbers.html#Num.::x_'*'_x"><span class="id" type="notation">×</span></a> 0) <span class="id" type="keyword">with</span> 0 <span class="id" type="tactic">by</span> <span class="id" type="tactic">ring</span>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="HRwgt.html#N.lt_le_trans"><span class="id" type="axiom">lt_le_trans</span></a> <span class="id" type="keyword">with</span> <a class="idref" href="HRwgt.html#N.w"><span class="id" type="axiom">w</span></a>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="HRwgt.html#N.Aw"><span class="id" type="axiom">Aw</span></a>.<br/>
+<span class="id" type="tactic">assumption</span>.<br/>
+<span class="id" type="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" type="keyword">Lemma</span> <a name="mHRwgt.HRwgt_Zgt'"><span class="id" type="lemma">HRwgt_Zgt'</span></a> : <span class="id" type="keyword">∀</span> (<span class="id" type="var">a</span> <span class="id" type="var">b</span>:<a class="idref" href="HRwgt.html#N.A"><span class="id" type="axiom">A</span></a>) (<span class="id" type="var">Ha</span>:<a class="idref" href="HRwgt.html#mHRwgt.LL.HH.P"><span class="id" type="definition">P</span></a> <a class="idref" href="HRwgt.html#a"><span class="id" type="variable">a</span></a>) (<span class="id" type="var">Hb</span>: <a class="idref" href="HRwgt.html#mHRwgt.LL.HH.P"><span class="id" type="definition">P</span></a> <a class="idref" href="HRwgt.html#b"><span class="id" type="variable">b</span></a>), <br/>
+&nbsp;&nbsp;<a class="idref" href="HRwgt.html#mHRwgt.HRwgt"><span class="id" type="definition">HRwgt</span></a> (<a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Specif.html#exist"><span class="id" type="constructor">exist</span></a> (<span class="id" type="keyword">fun</span> (<span class="id" type="var">x</span>:<a class="idref" href="HRwgt.html#N.A"><span class="id" type="axiom">A</span></a>) ⇒ <a class="idref" href="HRwgt.html#mHRwgt.LL.HH.P"><span class="id" type="definition">P</span></a> <a class="idref" href="HRwgt.html#x"><span class="id" type="variable">x</span></a>) <a class="idref" href="HRwgt.html#a"><span class="id" type="variable">a</span></a> <a class="idref" href="HRwgt.html#Ha"><span class="id" type="variable">Ha</span></a>) (<a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Specif.html#exist"><span class="id" type="constructor">exist</span></a> (<span class="id" type="keyword">fun</span> (<span class="id" type="var">x</span>:<a class="idref" href="HRwgt.html#N.A"><span class="id" type="axiom">A</span></a>) ⇒ <a class="idref" href="HRwgt.html#mHRwgt.LL.HH.P"><span class="id" type="definition">P</span></a> <a class="idref" href="HRwgt.html#x"><span class="id" type="variable">x</span></a>) <a class="idref" href="HRwgt.html#b"><span class="id" type="variable">b</span></a> <a class="idref" href="HRwgt.html#Hb"><span class="id" type="variable">Hb</span></a>) <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Logic.html#:type_scope:x_'->'_x"><span class="id" type="notation">→</span></a> <a class="idref" href="HRwgt.html#b"><span class="id" type="variable">b</span></a> <a class="idref" href="Numbers.html#Num.::x_'<'_x"><span class="id" type="notation">&lt;</span></a> <a class="idref" href="HRwgt.html#a"><span class="id" type="variable">a</span></a>.<br/>
+<span class="id" type="keyword">Proof</span>.<br/>
+<span class="id" type="tactic">intros</span> <span class="id" type="var">a</span> <span class="id" type="var">b</span> <span class="id" type="var">Ha</span> <span class="id" type="var">Hb</span> <span class="id" type="var">H</span>.<br/>
+<span class="id" type="tactic">change</span> (<a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Specif.html#proj1_sig"><span class="id" type="definition">proj1_sig</span></a> (<a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Specif.html#exist"><span class="id" type="constructor">exist</span></a> (<span class="id" type="keyword">fun</span> (<span class="id" type="var">x</span>:<a class="idref" href="HRwgt.html#N.A"><span class="id" type="axiom">A</span></a>) ⇒ <a class="idref" href="HRwgt.html#mHRwgt.LL.HH.P"><span class="id" type="definition">P</span></a> <a class="idref" href="HRwgt.html#x"><span class="id" type="variable">x</span></a>) <span class="id" type="var">b</span> <span class="id" type="var">Hb</span>) <a class="idref" href="Numbers.html#Num.::x_'<'_x"><span class="id" type="notation">&lt;</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Specif.html#proj1_sig"><span class="id" type="definition">proj1_sig</span></a> (<a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Specif.html#exist"><span class="id" type="constructor">exist</span></a> (<span class="id" type="keyword">fun</span> (<span class="id" type="var">x</span>:<a class="idref" href="HRwgt.html#N.A"><span class="id" type="axiom">A</span></a>) ⇒ <a class="idref" href="HRwgt.html#mHRwgt.LL.HH.P"><span class="id" type="definition">P</span></a> <a class="idref" href="HRwgt.html#x"><span class="id" type="variable">x</span></a>) <span class="id" type="var">a</span> <span class="id" type="var">Ha</span>)).<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="HRwgt.html#mHRwgt.HRwgt_Zgt"><span class="id" type="lemma">HRwgt_Zgt</span></a>; <span class="id" type="tactic">assumption</span>.<br/>
+<span class="id" type="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" type="keyword">End</span> <a class="idref" href="HRwgt.html#"><span class="id" type="module">mHRwgt</span></a>.<br/>
+</div>
+</div>
+
+<div id="footer">
+<hr/><a href="index.html">Index</a><hr/>This page has been generated by <a href="http://coq.inria.fr/">coqdoc</a>
+</div>
+
+</div>
+
+</body>
+</html>

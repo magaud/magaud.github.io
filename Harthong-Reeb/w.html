@@ -1,0 +1,66 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<link href="coqdoc.css" rel="stylesheet" type="text/css"/>
+<title>w</title>
+</head>
+
+<body>
+
+<div id="page">
+
+<div id="header">
+</div>
+
+<div id="main">
+
+<h1 class="libtitle">Library w</h1>
+
+<div class="code">
+<span class="id" type="keyword">Require</span> <span class="id" type="keyword">Export</span> <a class="idref" href="LaugwitzSchmieden.html#"><span class="id" type="library">LaugwitzSchmieden</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">Module</span> <a name="LSw"><span class="id" type="module">LSw</span></a> &lt;: <a class="idref" href="Numbers_facts.html#"><span class="id" type="module">Num_w</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">Include</span> <a class="idref" href="LaugwitzSchmieden.html#"><span class="id" type="module">LS</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">Parameter</span> <a name="LSw.w"><span class="id" type="axiom">w</span></a>: <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Datatypes.html#nat"><span class="id" type="inductive">nat</span></a><a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Logic.html#:type_scope:x_'->'_x"><span class="id" type="notation">→</span></a><a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Numbers.BinNums.html#Z"><span class="id" type="inductive">Z</span></a>.<br/>
+<span class="id" type="keyword">Axiom</span> <a name="LSw.ANS3"><span class="id" type="axiom">ANS3</span></a> : <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Logic.html#:type_scope:'~'_x"><span class="id" type="notation">¬</span></a><a class="idref" href="w.html#LSw.lim"><span class="id" type="definition">lim</span></a> <a class="idref" href="w.html#LSw.w"><span class="id" type="axiom">w</span></a>.<br/>
+<span class="id" type="keyword">Axiom</span> <a name="LSw.Aw"><span class="id" type="axiom">Aw</span></a> : 0<a class="idref" href="LaugwitzSchmieden.html#LS.::x_'<A'_x"><span class="id" type="notation">&lt;</span></a><a class="idref" href="LaugwitzSchmieden.html#LS.::x_'<A'_x"><span class="id" type="notation">A</span></a> <a class="idref" href="w.html#LSw.w"><span class="id" type="axiom">w</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">Axiom</span> <a name="LSw.lim_lt_w"><span class="id" type="axiom">lim_lt_w</span></a> : <span class="id" type="keyword">∀</span> <span class="id" type="var">a</span>, <a class="idref" href="w.html#LSw.lim"><span class="id" type="definition">lim</span></a> <a class="idref" href="w.html#a"><span class="id" type="variable">a</span></a><a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Logic.html#:type_scope:x_'/\'_x"><span class="id" type="notation">∧</span></a> <a class="idref" href="w.html#LSw.leA"><span class="id" type="definition">leA</span></a> 0 <a class="idref" href="w.html#a"><span class="id" type="variable">a</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Logic.html#:type_scope:x_'->'_x"><span class="id" type="notation">→</span></a> <a class="idref" href="w.html#LSw.ltA"><span class="id" type="definition">ltA</span></a> <a class="idref" href="w.html#a"><span class="id" type="variable">a</span></a> <a class="idref" href="w.html#LSw.w"><span class="id" type="axiom">w</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">Lemma</span> <a name="LSw.div_modw2"><span class="id" type="lemma">div_modw2</span></a> : <span class="id" type="keyword">∀</span> <span class="id" type="var">a</span>, <a class="idref" href="w.html#LSw.w"><span class="id" type="axiom">w</span></a><a class="idref" href="LaugwitzSchmieden.html#LS.::x_'*'_x"><span class="id" type="notation">*(</span></a><a class="idref" href="w.html#a"><span class="id" type="variable">a</span></a><a class="idref" href="LaugwitzSchmieden.html#LS.::x_'/'_x"><span class="id" type="notation">/</span></a><a class="idref" href="w.html#LSw.w"><span class="id" type="axiom">w</span></a><a class="idref" href="LaugwitzSchmieden.html#LS.::x_'*'_x"><span class="id" type="notation">)</span></a> <a class="idref" href="LaugwitzSchmieden.html#LS.::x_'=A'_x"><span class="id" type="notation">=</span></a><a class="idref" href="LaugwitzSchmieden.html#LS.::x_'=A'_x"><span class="id" type="notation">A</span></a> <a class="idref" href="w.html#a"><span class="id" type="variable">a</span></a> <a class="idref" href="LaugwitzSchmieden.html#LS.::x_'+'_x"><span class="id" type="notation">+</span></a> <a class="idref" href="LaugwitzSchmieden.html#LS.::'-'_x"><span class="id" type="notation">-</span></a> <a class="idref" href="LaugwitzSchmieden.html#LS.::'-'_x"><span class="id" type="notation">(</span></a><a class="idref" href="w.html#a"><span class="id" type="variable">a</span></a> <a class="idref" href="LaugwitzSchmieden.html#LS.::x_'mod%'_x"><span class="id" type="notation">mod</span></a><a class="idref" href="LaugwitzSchmieden.html#LS.::x_'mod%'_x"><span class="id" type="notation">%</span></a> <a class="idref" href="w.html#LSw.w"><span class="id" type="axiom">w</span></a><a class="idref" href="LaugwitzSchmieden.html#LS.::'-'_x"><span class="id" type="notation">)</span></a>.<br/>
+<span class="id" type="keyword">Proof</span>.<br/>
+<span class="id" type="tactic">intros</span> <span class="id" type="var">a</span>; <span class="id" type="tactic">apply</span> <a class="idref" href="w.html#LSw.div_mod2"><span class="id" type="lemma">div_mod2</span></a>.<br/>
+<span class="id" type="tactic">left</span>; <span class="id" type="tactic">apply</span> <a class="idref" href="w.html#LSw.Aw"><span class="id" type="axiom">Aw</span></a>.<br/>
+<span class="id" type="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" type="keyword">Lemma</span> <a name="LSw.div_modw3"><span class="id" type="lemma">div_modw3</span></a> : <span class="id" type="keyword">∀</span> <span class="id" type="var">a</span>, <a class="idref" href="LaugwitzSchmieden.html#LS.::'|'_x_'|'"><span class="id" type="notation">|(</span></a><a class="idref" href="w.html#a"><span class="id" type="variable">a</span></a> <a class="idref" href="LaugwitzSchmieden.html#LS.::x_'mod%'_x"><span class="id" type="notation">mod</span></a><a class="idref" href="LaugwitzSchmieden.html#LS.::x_'mod%'_x"><span class="id" type="notation">%</span></a> <a class="idref" href="w.html#LSw.w"><span class="id" type="axiom">w</span></a><a class="idref" href="LaugwitzSchmieden.html#LS.::'|'_x_'|'"><span class="id" type="notation">)|</span></a> <a class="idref" href="LaugwitzSchmieden.html#LS.::x_'<A'_x"><span class="id" type="notation">&lt;</span></a><a class="idref" href="LaugwitzSchmieden.html#LS.::x_'<A'_x"><span class="id" type="notation">A</span></a> <a class="idref" href="w.html#LSw.w"><span class="id" type="axiom">w</span></a>.<br/>
+<span class="id" type="keyword">Proof</span>.<br/>
+<span class="id" type="tactic">intros</span> <span class="id" type="var">a</span>; <span class="id" type="tactic">apply</span> <a class="idref" href="w.html#LSw.div_mod3"><span class="id" type="lemma">div_mod3</span></a>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="w.html#LSw.Aw"><span class="id" type="axiom">Aw</span></a>.<br/>
+<span class="id" type="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" type="keyword">End</span> <a class="idref" href="w.html#"><span class="id" type="module">LSw</span></a>.<br/>
+
+<br/>
+</div>
+</div>
+
+<div id="footer">
+<hr/><a href="index.html">Index</a><hr/>This page has been generated by <a href="http://coq.inria.fr/">coqdoc</a>
+</div>
+
+</div>
+
+</body>
+</html>

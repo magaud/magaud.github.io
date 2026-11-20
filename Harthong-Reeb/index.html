@@ -1,0 +1,1809 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<link href="coqdoc.css" rel="stylesheet" type="text/css"/>
+<title>Harthong-Reeb in Coq</title>
+</head>
+<body text="#0000FF" bgcolor="#FFFFFF" link="#009900" vlink="#FF6600" alink="#990000" background="../back-c.gif">
+
+
+
+<center><h1>Formalizing a Discrete Model of the Continuum in Coq from a Discrete Geometry Perspective</h1></center>
+<hr>
+<ul>
+<li>
+Authors: <a href="http://dpt-info.u-strasbg.fr/~magaud">Nicolas Magaud</a>, <a href="http://agathechollet.ozazar.org/">Agathe Chollet</a> 
+and <a href="http://www.sic.sp2mi.univ-poitiers.fr/fuchs/">Laurent Fuchs</a><p>
+
+<li> Article : <a href="magaud-chollet-fuchs.pdf">Formalizing a Discrete Model of the Continuum in Coq from a Discrete Geometry Perspective</a> (accepted for publication in <a href="http://link.springer.com/journal/10472">Annals of Mathematics and Artificial Intelligence</a>)<p>
+<li> Oral presentation : <a href="../TYPES2014-magaud.pdf">slides<a/> presented at <a href="http://www.pps.univ-paris-diderot.fr/types2014/">TYPES'2014</a> (May 12-15, 2014)<p>
+<li> Formal Proofs in Coq (<a href="toc.html">table of contents</a>) - works with Coq trunk (early 2014), proofs are up-to-date w.r.t the paper.<p>
+<ul>
+<li> <a href="Ltac.html">Ltac.v</a> defines some basic tactics to prove properties of Laugwitz-Schmieden integers.  <p>
+<li> <a href="Numbers.html">Numbers.v</a>, <a href="Numbers_facts.html">Numbers_facts.v</a> and <a href="LaugwitzSchmieden.html">LaugwitzSchmieden.v</a> describe (and implement) the (non-standard) integers used to build the Harthong-Reeb line.<p>
+<li> <a href="HRw.html">HRw.v</a>, <a href="HRwequal.html">HRwequal.v</a>, <a href="HRwgt.html">HRwgt.v</a>, <a href="HRw_spec.html">HRw_spec.v</a> describe the construction of the Harthong-Reeb line (HRw). <p>
+<li> <a href="Heyting_field.html">Heyting_field.v</a>, <a href="Bridges_order.html">Bridges_order.v</a> and <a href="Bridges_order2_AX.html">Bridges_order2_AX.v</a> deal with proving that Bridges' axioms hold. <p>
+<li> <a href="LUB_spec.html">LUB_spec.v</a>, <a href="LUB_spec_AX.html">LUB_spec_AX.v</a>, <a href="sequences_AX.html">sequences_AX.v</a> and <a href="LUB_proof_AX.html">LUB_proof_AX.v</a> deal with the proof of the least upper bound (LUB) principle. <p>
+<li> <a href="w_n.html">w_n.v</a>, <a href="w_2n.html">w_2n.v</a>, <a href="w_n2.html">w_n2.v</a>,  deal with different choices for the non-limited number w. It is represented as a sequence (w_n), which is either w_n=n, or w_n=2^n or w_n=n^2. <p>
+<li> <a href="Euler.html">Euler.v</a> implements the arithmetization scheme which allows to compute continuous functions using the extracted Ocaml code. <p>
+</ul>
+Note that files *_AX.v state specific properties which only hold for axiomatic non-standard integers. Some of the these properties do not hold for Laugwitz-Schmieden integers. 
+</ul>
+
+<p>
+
+
+
+<div id="page">
+
+<div id="header">
+</div>
+
+<div id="main">
+
+<table>
+<tr>
+<td>Global Index</td>
+<td>A</td>
+<td><a href="index.html#global_B">B</a></td>
+<td>C</td>
+<td><a href="index.html#global_D">D</a></td>
+<td><a href="index.html#global_E">E</a></td>
+<td>F</td>
+<td><a href="index.html#global_G">G</a></td>
+<td><a href="index.html#global_H">H</a></td>
+<td>I</td>
+<td>J</td>
+<td>K</td>
+<td><a href="index.html#global_L">L</a></td>
+<td><a href="index.html#global_M">M</a></td>
+<td><a href="index.html#global_N">N</a></td>
+<td>O</td>
+<td><a href="index.html#global_P">P</a></td>
+<td><a href="index.html#global_Q">Q</a></td>
+<td><a href="index.html#global_R">R</a></td>
+<td><a href="index.html#global_S">S</a></td>
+<td>T</td>
+<td>U</td>
+<td>V</td>
+<td><a href="index.html#global_W">W</a></td>
+<td>X</td>
+<td>Y</td>
+<td><a href="index.html#global_Z">Z</a></td>
+<td>_</td>
+<td>other</td>
+<td>(520 entries)</td>
+</tr>
+<tr>
+<td>Instance Index</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>E</td>
+<td>F</td>
+<td>G</td>
+<td>H</td>
+<td>I</td>
+<td>J</td>
+<td>K</td>
+<td><a href="index.html#instance_L">L</a></td>
+<td><a href="index.html#instance_M">M</a></td>
+<td><a href="index.html#instance_N">N</a></td>
+<td>O</td>
+<td>P</td>
+<td>Q</td>
+<td>R</td>
+<td><a href="index.html#instance_S">S</a></td>
+<td>T</td>
+<td>U</td>
+<td>V</td>
+<td>W</td>
+<td>X</td>
+<td>Y</td>
+<td>Z</td>
+<td>_</td>
+<td>other</td>
+<td>(18 entries)</td>
+</tr>
+<tr>
+<td>Lemma Index</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>E</td>
+<td>F</td>
+<td>G</td>
+<td>H</td>
+<td>I</td>
+<td>J</td>
+<td>K</td>
+<td><a href="index.html#lemma_L">L</a></td>
+<td><a href="index.html#lemma_M">M</a></td>
+<td><a href="index.html#lemma_N">N</a></td>
+<td>O</td>
+<td>P</td>
+<td>Q</td>
+<td>R</td>
+<td><a href="index.html#lemma_S">S</a></td>
+<td>T</td>
+<td>U</td>
+<td>V</td>
+<td>W</td>
+<td>X</td>
+<td>Y</td>
+<td><a href="index.html#lemma_Z">Z</a></td>
+<td>_</td>
+<td>other</td>
+<td>(207 entries)</td>
+</tr>
+<tr>
+<td>Section Index</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>E</td>
+<td>F</td>
+<td>G</td>
+<td>H</td>
+<td>I</td>
+<td>J</td>
+<td>K</td>
+<td>L</td>
+<td>M</td>
+<td>N</td>
+<td>O</td>
+<td>P</td>
+<td>Q</td>
+<td>R</td>
+<td><a href="index.html#section_S">S</a></td>
+<td>T</td>
+<td>U</td>
+<td>V</td>
+<td>W</td>
+<td>X</td>
+<td>Y</td>
+<td>Z</td>
+<td>_</td>
+<td>other</td>
+<td>(1 entry)</td>
+</tr>
+<tr>
+<td>Notation Index</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>E</td>
+<td>F</td>
+<td>G</td>
+<td>H</td>
+<td>I</td>
+<td>J</td>
+<td>K</td>
+<td><a href="index.html#notation_L">L</a></td>
+<td><a href="index.html#notation_M">M</a></td>
+<td><a href="index.html#notation_N">N</a></td>
+<td>O</td>
+<td>P</td>
+<td>Q</td>
+<td>R</td>
+<td>S</td>
+<td>T</td>
+<td>U</td>
+<td>V</td>
+<td>W</td>
+<td>X</td>
+<td>Y</td>
+<td>Z</td>
+<td>_</td>
+<td>other</td>
+<td>(34 entries)</td>
+</tr>
+<tr>
+<td>Definition Index</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td><a href="index.html#definition_D">D</a></td>
+<td><a href="index.html#definition_E">E</a></td>
+<td>F</td>
+<td><a href="index.html#definition_G">G</a></td>
+<td>H</td>
+<td>I</td>
+<td>J</td>
+<td>K</td>
+<td><a href="index.html#definition_L">L</a></td>
+<td><a href="index.html#definition_M">M</a></td>
+<td><a href="index.html#definition_N">N</a></td>
+<td>O</td>
+<td><a href="index.html#definition_P">P</a></td>
+<td><a href="index.html#definition_Q">Q</a></td>
+<td><a href="index.html#definition_R">R</a></td>
+<td><a href="index.html#definition_S">S</a></td>
+<td>T</td>
+<td>U</td>
+<td>V</td>
+<td>W</td>
+<td>X</td>
+<td>Y</td>
+<td>Z</td>
+<td>_</td>
+<td>other</td>
+<td>(91 entries)</td>
+</tr>
+<tr>
+<td>Module Index</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>E</td>
+<td>F</td>
+<td>G</td>
+<td>H</td>
+<td>I</td>
+<td>J</td>
+<td>K</td>
+<td><a href="index.html#module_L">L</a></td>
+<td><a href="index.html#module_M">M</a></td>
+<td><a href="index.html#module_N">N</a></td>
+<td>O</td>
+<td>P</td>
+<td>Q</td>
+<td>R</td>
+<td><a href="index.html#module_S">S</a></td>
+<td>T</td>
+<td>U</td>
+<td>V</td>
+<td>W</td>
+<td>X</td>
+<td>Y</td>
+<td>Z</td>
+<td>_</td>
+<td>other</td>
+<td>(29 entries)</td>
+</tr>
+<tr>
+<td>Axiom Index</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>E</td>
+<td>F</td>
+<td>G</td>
+<td>H</td>
+<td>I</td>
+<td>J</td>
+<td>K</td>
+<td><a href="index.html#axiom_L">L</a></td>
+<td><a href="index.html#axiom_M">M</a></td>
+<td><a href="index.html#axiom_N">N</a></td>
+<td>O</td>
+<td>P</td>
+<td>Q</td>
+<td>R</td>
+<td><a href="index.html#axiom_S">S</a></td>
+<td>T</td>
+<td>U</td>
+<td>V</td>
+<td>W</td>
+<td>X</td>
+<td>Y</td>
+<td>Z</td>
+<td>_</td>
+<td>other</td>
+<td>(114 entries)</td>
+</tr>
+<tr>
+<td>Variable Index</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>E</td>
+<td>F</td>
+<td>G</td>
+<td>H</td>
+<td>I</td>
+<td>J</td>
+<td>K</td>
+<td>L</td>
+<td>M</td>
+<td>N</td>
+<td>O</td>
+<td>P</td>
+<td>Q</td>
+<td>R</td>
+<td><a href="index.html#variable_S">S</a></td>
+<td>T</td>
+<td>U</td>
+<td>V</td>
+<td>W</td>
+<td>X</td>
+<td>Y</td>
+<td>Z</td>
+<td>_</td>
+<td>other</td>
+<td>(6 entries)</td>
+</tr>
+<tr>
+<td>Library Index</td>
+<td>A</td>
+<td><a href="index.html#library_B">B</a></td>
+<td>C</td>
+<td>D</td>
+<td><a href="index.html#library_E">E</a></td>
+<td>F</td>
+<td>G</td>
+<td><a href="index.html#library_H">H</a></td>
+<td>I</td>
+<td>J</td>
+<td>K</td>
+<td><a href="index.html#library_L">L</a></td>
+<td>M</td>
+<td><a href="index.html#library_N">N</a></td>
+<td>O</td>
+<td>P</td>
+<td>Q</td>
+<td>R</td>
+<td><a href="index.html#library_S">S</a></td>
+<td>T</td>
+<td>U</td>
+<td>V</td>
+<td><a href="index.html#library_W">W</a></td>
+<td>X</td>
+<td>Y</td>
+<td>Z</td>
+<td>_</td>
+<td>other</td>
+<td>(20 entries)</td>
+</tr>
+</table>
+<hr/>
+<h1>Global Index</h1>
+<a name="global_B"></a><h2>B </h2>
+<a href="Bridges_order.html">Bridges_order</a> [library]<br/>
+<a href="Bridges_order2_AX.html">Bridges_order2_AX</a> [library]<br/>
+<br/><br/><a name="global_D"></a><h2>D </h2>
+<a href="Euler.html#div_m">div_m</a> [definition, in <a href="Euler.html">Euler</a>]<br/>
+<br/><br/><a name="global_E"></a><h2>E </h2>
+<a href="Euler.html">Euler</a> [library]<br/>
+<a href="Euler.html#Euler_it_coq">Euler_it_coq</a> [definition, in <a href="Euler.html">Euler</a>]<br/>
+<a href="Euler.html#euler_m">euler_m</a> [definition, in <a href="Euler.html">Euler</a>]<br/>
+<br/><br/><a name="global_G"></a><h2>G </h2>
+<a href="Euler.html#g">g</a> [definition, in <a href="Euler.html">Euler</a>]<br/>
+<a href="Euler.html#g_parabole">g_parabole</a> [definition, in <a href="Euler.html">Euler</a>]<br/>
+<a href="Euler.html#g_exp">g_exp</a> [definition, in <a href="Euler.html">Euler</a>]<br/>
+<a href="Euler.html#g2">g2</a> [definition, in <a href="Euler.html">Euler</a>]<br/>
+<a href="Euler.html#g35">g35</a> [definition, in <a href="Euler.html">Euler</a>]<br/>
+<br/><br/><a name="global_H"></a><h2>H </h2>
+<a href="Heyting_field.html">Heyting_field</a> [library]<br/>
+<a href="HRw.html">HRw</a> [library]<br/>
+<a href="HRwequal.html">HRwequal</a> [library]<br/>
+<a href="HRwgt.html">HRwgt</a> [library]<br/>
+<a href="HRw_spec.html">HRw_spec</a> [library]<br/>
+<br/><br/><a name="global_L"></a><h2>L </h2>
+<a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a> [library]<br/>
+<a href="LaugwitzSchmieden.html#LS">LS</a> [module, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="w_n.html#LSn">LSn</a> [module, in <a href="w_n.html">w_n</a>]<br/>
+<a href="w_n.html#LSn.ANS3">LSn.ANS3</a> [lemma, in <a href="w_n.html">w_n</a>]<br/>
+<a href="w_n.html#LSn.Aw">LSn.Aw</a> [lemma, in <a href="w_n.html">w_n</a>]<br/>
+<a href="w_n.html#LSn.div_modw3">LSn.div_modw3</a> [lemma, in <a href="w_n.html">w_n</a>]<br/>
+<a href="w_n.html#LSn.div_modw2">LSn.div_modw2</a> [lemma, in <a href="w_n.html">w_n</a>]<br/>
+<a href="w_n.html#LSn.lim_lt_w">LSn.lim_lt_w</a> [lemma, in <a href="w_n.html">w_n</a>]<br/>
+<a href="w_n.html#LSn.w">LSn.w</a> [definition, in <a href="w_n.html">w_n</a>]<br/>
+<a href="w_n2.html#LSn2">LSn2</a> [module, in <a href="w_n2.html">w_n2</a>]<br/>
+<a href="w_n2.html#LSn2.ANS3">LSn2.ANS3</a> [lemma, in <a href="w_n2.html">w_n2</a>]<br/>
+<a href="w_n2.html#LSn2.Aw">LSn2.Aw</a> [lemma, in <a href="w_n2.html">w_n2</a>]<br/>
+<a href="w_n2.html#LSn2.div_modw3">LSn2.div_modw3</a> [lemma, in <a href="w_n2.html">w_n2</a>]<br/>
+<a href="w_n2.html#LSn2.div_modw2">LSn2.div_modw2</a> [lemma, in <a href="w_n2.html">w_n2</a>]<br/>
+<a href="w_n2.html#LSn2.lim_lt_w">LSn2.lim_lt_w</a> [lemma, in <a href="w_n2.html">w_n2</a>]<br/>
+<a href="w_n2.html#LSn2.n_n2bis">LSn2.n_n2bis</a> [lemma, in <a href="w_n2.html">w_n2</a>]<br/>
+<a href="w_n2.html#LSn2.n_n2">LSn2.n_n2</a> [lemma, in <a href="w_n2.html">w_n2</a>]<br/>
+<a href="w_n2.html#LSn2.w">LSn2.w</a> [definition, in <a href="w_n2.html">w_n2</a>]<br/>
+<a href="w.html#LSw">LSw</a> [module, in <a href="w.html">w</a>]<br/>
+<a href="w.html#LSw.ANS3">LSw.ANS3</a> [axiom, in <a href="w.html">w</a>]<br/>
+<a href="w.html#LSw.Aw">LSw.Aw</a> [axiom, in <a href="w.html">w</a>]<br/>
+<a href="w.html#LSw.div_modw3">LSw.div_modw3</a> [lemma, in <a href="w.html">w</a>]<br/>
+<a href="w.html#LSw.div_modw2">LSw.div_modw2</a> [lemma, in <a href="w.html">w</a>]<br/>
+<a href="w.html#LSw.lim_lt_w">LSw.lim_lt_w</a> [axiom, in <a href="w.html">w</a>]<br/>
+<a href="w.html#LSw.w">LSw.w</a> [axiom, in <a href="w.html">w</a>]<br/>
+<a href="Euler.html#LS_EulerA_m">LS_EulerA_m</a> [definition, in <a href="Euler.html">Euler</a>]<br/>
+<a href="Euler.html#LS_Euler_stepA">LS_Euler_stepA</a> [definition, in <a href="Euler.html">Euler</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.A">LS.A</a> [definition, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.Abeta">LS.Abeta</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.absA">LS.absA</a> [definition, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.absA_morphism">LS.absA_morphism</a> [instance, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.abs_max">LS.abs_max</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.abs_minus">LS.abs_minus</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.abs_prod">LS.abs_prod</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.abs_triang">LS.abs_triang</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.abs_new2">LS.abs_new2</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.abs_new">LS.abs_new</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.abs_neg_val">LS.abs_neg_val</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.abs_pos_val">LS.abs_pos_val</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.abs_pos">LS.abs_pos</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.ANS1">LS.ANS1</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.ANS2a">LS.ANS2a</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.ANS2b">LS.ANS2b</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.ANS4">LS.ANS4</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.a0">LS.a0</a> [definition, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.a1">LS.a1</a> [definition, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.beta">LS.beta</a> [definition, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.beta_lim">LS.beta_lim</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.beta_std">LS.beta_std</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.bingo">LS.bingo</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.bingo2">LS.bingo2</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.contradict_lt_le">LS.contradict_lt_le</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.divA">LS.divA</a> [definition, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.divA_morphism">LS.divA_morphism</a> [instance, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.div_le2">LS.div_le2</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.div_idg">LS.div_idg</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.div_pos">LS.div_pos</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.div_le">LS.div_le</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.div_mod3_abs">LS.div_mod3_abs</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.div_mod3">LS.div_mod3</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.div_mod3b">LS.div_mod3b</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.div_mod3a">LS.div_mod3a</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.div_mod2">LS.div_mod2</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.div_mod">LS.div_mod</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.equalA">LS.equalA</a> [definition, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.equalA_equiv">LS.equalA_equiv</a> [instance, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.equalA_trans">LS.equalA_trans</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.equalA_sym">LS.equalA_sym</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.equalA_refl">LS.equalA_refl</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.leA">LS.leA</a> [definition, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.leA_morphism">LS.leA_morphism</a> [instance, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.le_lt_False">LS.le_lt_False</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.le_id">LS.le_id</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.le_lt_trans">LS.le_lt_trans</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.le_mult_neg">LS.le_mult_neg</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.le_mult_general">LS.le_mult_general</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.le_mult_inv">LS.le_mult_inv</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.le_mult_inv2">LS.le_mult_inv2</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.le_mult">LS.le_mult</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.le_mult_simpl">LS.le_mult_simpl</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.le_plus_inv">LS.le_plus_inv</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.le_lt_plus">LS.le_lt_plus</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.le_plus">LS.le_plus</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.le_trans">LS.le_trans</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.le_refl">LS.le_refl</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.lim">LS.lim</a> [definition, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.lim_lt_beta">LS.lim_lt_beta</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.lim_morphism">LS.lim_morphism</a> [instance, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.ltA">LS.ltA</a> [definition, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.ltA_morphism">LS.ltA_morphism</a> [instance, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.lt_le_2">LS.lt_le_2</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.lt_le_trans">LS.lt_le_trans</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.lt_trans">LS.lt_trans</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.lt_m1_0">LS.lt_m1_0</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.lt_0_1">LS.lt_0_1</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.lt_mult">LS.lt_mult</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.lt_mult_inv2">LS.lt_mult_inv2</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.lt_mult_inv">LS.lt_mult_inv</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.lt_plus_inv">LS.lt_plus_inv</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.lt_plus">LS.lt_plus</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.lt_le">LS.lt_le</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.minusA">LS.minusA</a> [definition, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.modA">LS.modA</a> [definition, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.modA_morphism">LS.modA_morphism</a> [instance, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.multA">LS.multA</a> [definition, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.multA_morphism">LS.multA_morphism</a> [instance, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.mult_pos">LS.mult_pos</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.mult_le">LS.mult_le</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.mult_distr_r">LS.mult_distr_r</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.mult_distr_l">LS.mult_distr_l</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.mult_absorb">LS.mult_absorb</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.mult_assoc">LS.mult_assoc</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.mult_comm">LS.mult_comm</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.mult_neutral">LS.mult_neutral</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.nat_Z">LS.nat_Z</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.non_std">LS.non_std</a> [definition, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.not_lt_0_0">LS.not_lt_0_0</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.oppA">LS.oppA</a> [definition, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.oppA_morphism">LS.oppA_morphism</a> [instance, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.plusA">LS.plusA</a> [definition, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.plusA_morphism">LS.plusA_morphism</a> [instance, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.plus_opp">LS.plus_opp</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.plus_assoc">LS.plus_assoc</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.plus_comm">LS.plus_comm</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.plus_neutral">LS.plus_neutral</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.Radd_assoc">LS.Radd_assoc</a> [definition, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.Radd_comm">LS.Radd_comm</a> [definition, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.Radd_0_l">LS.Radd_0_l</a> [definition, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.Rdistr_l">LS.Rdistr_l</a> [definition, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.Rmul_assoc">LS.Rmul_assoc</a> [definition, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.Rmul_comm">LS.Rmul_comm</a> [definition, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.Rmul_1_l">LS.Rmul_1_l</a> [definition, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.Ropp_def">LS.Ropp_def</a> [definition, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.Rsub_def">LS.Rsub_def</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.std">LS.std</a> [definition, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.stdlib_ring_theory">LS.stdlib_ring_theory</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.std_alt_lt_beta">LS.std_alt_lt_beta</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.std_lim">LS.std_lim</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.std_A0_dec">LS.std_A0_dec</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.std_std_alt">LS.std_std_alt</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.std_alt">LS.std_alt</a> [definition, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.Zle_mult_inv">LS.Zle_mult_inv</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.Zle_mult_inv2">LS.Zle_mult_inv2</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.Zlt_mult_inv2">LS.Zlt_mult_inv2</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.Znot_le_lt">LS.Znot_le_lt</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.::x_'<A'_x">_ <A _</a> [notation, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.::x_'<=A'_x">_ <=A _</a> [notation, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.::x_'=A'_x">_ =A _</a> [notation, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.::x_'mod%'_x">_ mod% _</a> [notation, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.::x_'/'_x">_ / _</a> [notation, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.::x_'*'_x">_ * _</a> [notation, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.::x_'+'_x">_ + _</a> [notation, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.::'-'_x">- _</a> [notation, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.::'0'">0</a> [notation, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.::'1'">1</a> [notation, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.::'|'_x_'|'">| _ |</a> [notation, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="w_2n.html#LS2n">LS2n</a> [module, in <a href="w_2n.html">w_2n</a>]<br/>
+<a href="w_2n.html#LS2n.ANS3">LS2n.ANS3</a> [lemma, in <a href="w_2n.html">w_2n</a>]<br/>
+<a href="w_2n.html#LS2n.Aw">LS2n.Aw</a> [lemma, in <a href="w_2n.html">w_2n</a>]<br/>
+<a href="w_2n.html#LS2n.beta_w">LS2n.beta_w</a> [lemma, in <a href="w_2n.html">w_2n</a>]<br/>
+<a href="w_2n.html#LS2n.div_modw3">LS2n.div_modw3</a> [lemma, in <a href="w_2n.html">w_2n</a>]<br/>
+<a href="w_2n.html#LS2n.div_modw2">LS2n.div_modw2</a> [lemma, in <a href="w_2n.html">w_2n</a>]<br/>
+<a href="w_2n.html#LS2n.lim_lt_w">LS2n.lim_lt_w</a> [lemma, in <a href="w_2n.html">w_2n</a>]<br/>
+<a href="w_2n.html#LS2n.n_power">LS2n.n_power</a> [lemma, in <a href="w_2n.html">w_2n</a>]<br/>
+<a href="w_2n.html#LS2n.power2">LS2n.power2</a> [definition, in <a href="w_2n.html">w_2n</a>]<br/>
+<a href="w_2n.html#LS2n.power2_pos">LS2n.power2_pos</a> [lemma, in <a href="w_2n.html">w_2n</a>]<br/>
+<a href="w_2n.html#LS2n.w">LS2n.w</a> [definition, in <a href="w_2n.html">w_2n</a>]<br/>
+<a href="Ltac.html">Ltac</a> [library]<br/>
+<a href="LUB_spec.html#lub_spec.lt_power_Sn_n">lub_spec.lt_power_Sn_n</a> [lemma, in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.power_HRwgt">lub_spec.power_HRwgt</a> [lemma, in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.HRwgt_HRwmult">lub_spec.HRwgt_HRwmult</a> [lemma, in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.power_n1">lub_spec.power_n1</a> [lemma, in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.power_0">lub_spec.power_0</a> [lemma, in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.HRw1_3">lub_spec.HRw1_3</a> [lemma, in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.two_thirds_one_third">lub_spec.two_thirds_one_third</a> [lemma, in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.step_thirds">lub_spec.step_thirds</a> [lemma, in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.R2_4'">lub_spec.R2_4'</a> [lemma, in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.HRwge_morphism">lub_spec.HRwge_morphism</a> [instance, in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.HRwge_morphism1">lub_spec.HRwge_morphism1</a> [lemma, in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.HRwgt_morphism">lub_spec.HRwgt_morphism</a> [instance, in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.HRwgt_morphism1">lub_spec.HRwgt_morphism1</a> [lemma, in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.HRwgt_one_third">lub_spec.HRwgt_one_third</a> [lemma, in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.test2">lub_spec.test2</a> [lemma, in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.test1">lub_spec.test1</a> [lemma, in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.::'3w'">3w</a> [notation, in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.::'2w'">2w</a> [notation, in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.power_lim">lub_spec.power_lim</a> [axiom, in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.power">lub_spec.power</a> [definition, in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.nat_like_induction_r2">lub_spec.nat_like_induction_r2</a> [axiom, in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.nat_like_induction_r1">lub_spec.nat_like_induction_r1</a> [axiom, in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.nat_like_induction">lub_spec.nat_like_induction</a> [axiom, in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.non_empty">lub_spec.non_empty</a> [definition, in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.bound_above">lub_spec.bound_above</a> [definition, in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.upper_bound">lub_spec.upper_bound</a> [definition, in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.subset">lub_spec.subset</a> [definition, in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.XX">lub_spec.XX</a> [module, in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec">lub_spec</a> [module, in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.has_limit">lub_spec_AX.has_limit</a> [lemma, in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.lim_pos_P">lub_spec_AX.lim_pos_P</a> [lemma, in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.min_def2">lub_spec_AX.min_def2</a> [axiom, in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.min_prop">lub_spec_AX.min_prop</a> [axiom, in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.min_def">lub_spec_AX.min_def</a> [axiom, in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.min">lub_spec_AX.min</a> [axiom, in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.min_lim_prop">lub_spec_AX.min_lim_prop</a> [axiom, in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.min_lim_def">lub_spec_AX.min_lim_def</a> [axiom, in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.min_lim">lub_spec_AX.min_lim</a> [axiom, in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.extends_id">lub_spec_AX.extends_id</a> [lemma, in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.extends">lub_spec_AX.extends</a> [definition, in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.ANS5">lub_spec_AX.ANS5</a> [axiom, in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.H0">lub_spec_AX.H0</a> [lemma, in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.ANS4_special">lub_spec_AX.ANS4_special</a> [lemma, in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.overspill_principle">lub_spec_AX.overspill_principle</a> [axiom, in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.HRwgt_upper_bound_2">lub_spec_AX.HRwgt_upper_bound_2</a> [lemma, in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.HRwgt_upper_bound">lub_spec_AX.HRwgt_upper_bound</a> [lemma, in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.HRwgt_1">lub_spec_AX.HRwgt_1</a> [lemma, in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.minA_le">lub_spec_AX.minA_le</a> [lemma, in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.minA_lim">lub_spec_AX.minA_lim</a> [lemma, in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.has_least_upper_bound">lub_spec_AX.has_least_upper_bound</a> [definition, in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.least_upper_bound">lub_spec_AX.least_upper_bound</a> [definition, in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.minA">lub_spec_AX.minA</a> [definition, in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.proof_irr">lub_spec_AX.proof_irr</a> [axiom, in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.XX">lub_spec_AX.XX</a> [module, in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX">lub_spec_AX</a> [module, in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_proof_AX.html#lub_proof.least_upper_bound_principle">lub_proof.least_upper_bound_principle</a> [lemma, in <a href="LUB_proof_AX.html">LUB_proof_AX</a>]<br/>
+<a href="LUB_proof_AX.html#lub_proof.foo">lub_proof.foo</a> [lemma, in <a href="LUB_proof_AX.html">LUB_proof_AX</a>]<br/>
+<a href="LUB_proof_AX.html#lub_proof.lim_not_lim">lub_proof.lim_not_lim</a> [axiom, in <a href="LUB_proof_AX.html">LUB_proof_AX</a>]<br/>
+<a href="LUB_proof_AX.html#lub_proof.UU">lub_proof.UU</a> [module, in <a href="LUB_proof_AX.html">LUB_proof_AX</a>]<br/>
+<a href="LUB_proof_AX.html#lub_proof">lub_proof</a> [module, in <a href="LUB_proof_AX.html">LUB_proof_AX</a>]<br/>
+<a href="LUB_spec.html">LUB_spec</a> [library]<br/>
+<a href="LUB_proof_AX.html">LUB_proof_AX</a> [library]<br/>
+<a href="LUB_spec_AX.html">LUB_spec_AX</a> [library]<br/>
+<br/><br/><a name="global_M"></a><h2>M </h2>
+<a href="Bridges_order.html#mBridges">mBridges</a> [module, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.ANS3bis">mBridges.ANS3bis</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.Archimedes">mBridges.Archimedes</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.contradict_HRwgt_HRwge">mBridges.contradict_HRwgt_HRwge</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HH">mBridges.HH</a> [module, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwdiff_prop">mBridges.HRwdiff_prop</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwequal_prop">mBridges.HRwequal_prop</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwequal_HRwgt_False">mBridges.HRwequal_HRwgt_False</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwge">mBridges.HRwge</a> [definition, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwge_HRwplus_inv_r">mBridges.HRwge_HRwplus_inv_r</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwge_HRwplus_inv_l">mBridges.HRwge_HRwplus_inv_l</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwge_HRwopp">mBridges.HRwge_HRwopp</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwge_refl">mBridges.HRwge_refl</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwge_prop2">mBridges.HRwge_prop2</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwge_prop1">mBridges.HRwge_prop1</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwge_prop">mBridges.HRwge_prop</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwgt_HRwge">mBridges.HRwgt_HRwge</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwgt_HRwge_trans">mBridges.HRwgt_HRwge_trans</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwgt_HRwopp">mBridges.HRwgt_HRwopp</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwgt_trans">mBridges.HRwgt_trans</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwgt_HRwplus_r">mBridges.HRwgt_HRwplus_r</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwgt_HRwplus_l">mBridges.HRwgt_HRwplus_l</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwgt_HRwplus_inv_l">mBridges.HRwgt_HRwplus_inv_l</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwgt_HRwplus_inv_r">mBridges.HRwgt_HRwplus_inv_r</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwminus_one_third">mBridges.HRwminus_one_third</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRw1_HRw0">mBridges.HRw1_HRw0</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRw2_mult">mBridges.HRw2_mult</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.lemma_HRw3">mBridges.lemma_HRw3</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.lemma1">mBridges.lemma1</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.lim_opp">mBridges.lim_opp</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.one_third">mBridges.one_third</a> [definition, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.rew_a1">mBridges.rew_a1</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.R2_5">mBridges.R2_5</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.R2_5_aux1">mBridges.R2_5_aux1</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.R2_4">mBridges.R2_4</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.R2_1">mBridges.R2_1</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.three_one_third">mBridges.three_one_third</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.two_third_prop">mBridges.two_third_prop</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.two_one_third">mBridges.two_one_third</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.two_third">mBridges.two_third</a> [definition, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.w_not_neg">mBridges.w_not_neg</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.Zge_HRwge">mBridges.Zge_HRwge</a> [lemma, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.::x_'>=w'_x">_ >=w _</a> [notation, in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order2_AX.html#mBridges2">mBridges2</a> [module, in <a href="Bridges_order2_AX.html">Bridges_order2_AX</a>]<br/>
+<a href="Bridges_order2_AX.html#mBridges2.A0_dec">mBridges2.A0_dec</a> [axiom, in <a href="Bridges_order2_AX.html">Bridges_order2_AX</a>]<br/>
+<a href="Bridges_order2_AX.html#mBridges2.HH">mBridges2.HH</a> [module, in <a href="Bridges_order2_AX.html">Bridges_order2_AX</a>]<br/>
+<a href="Bridges_order2_AX.html#mBridges2.not_HRwgt_HRwge">mBridges2.not_HRwgt_HRwge</a> [lemma, in <a href="Bridges_order2_AX.html">Bridges_order2_AX</a>]<br/>
+<a href="Bridges_order2_AX.html#mBridges2.not_le_lt">mBridges2.not_le_lt</a> [axiom, in <a href="Bridges_order2_AX.html">Bridges_order2_AX</a>]<br/>
+<a href="Bridges_order2_AX.html#mBridges2.R2_3">mBridges2.R2_3</a> [lemma, in <a href="Bridges_order2_AX.html">Bridges_order2_AX</a>]<br/>
+<a href="Bridges_order2_AX.html#mBridges2.R2_2">mBridges2.R2_2</a> [lemma, in <a href="Bridges_order2_AX.html">Bridges_order2_AX</a>]<br/>
+<a href="Heyting_field.html#mHeyting">mHeyting</a> [module, in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="Heyting_field.html#mHeyting.abs_triang2">mHeyting.abs_triang2</a> [lemma, in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="Heyting_field.html#mHeyting.abs_triang4">mHeyting.abs_triang4</a> [lemma, in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="Heyting_field.html#mHeyting.HRwequal_equiv">mHeyting.HRwequal_equiv</a> [instance, in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="Heyting_field.html#mHeyting.HRwmult_morphism">mHeyting.HRwmult_morphism</a> [instance, in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="Heyting_field.html#mHeyting.HRwmult_inv">mHeyting.HRwmult_inv</a> [lemma, in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="Heyting_field.html#mHeyting.HRwmult_one">mHeyting.HRwmult_one</a> [lemma, in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="Heyting_field.html#mHeyting.HRwmult_assoc">mHeyting.HRwmult_assoc</a> [lemma, in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="Heyting_field.html#mHeyting.HRwmult_comm">mHeyting.HRwmult_comm</a> [lemma, in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="Heyting_field.html#mHeyting.HRwplus_morphism">mHeyting.HRwplus_morphism</a> [instance, in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="Heyting_field.html#mHeyting.HRwplus_opp">mHeyting.HRwplus_opp</a> [lemma, in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="Heyting_field.html#mHeyting.HRwplus_zero">mHeyting.HRwplus_zero</a> [lemma, in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="Heyting_field.html#mHeyting.HRwplus_assoc">mHeyting.HRwplus_assoc</a> [lemma, in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="Heyting_field.html#mHeyting.HRwplus_comm">mHeyting.HRwplus_comm</a> [lemma, in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="Heyting_field.html#mHeyting.HRwth">mHeyting.HRwth</a> [lemma, in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="Heyting_field.html#mHeyting.HRw_distr">mHeyting.HRw_distr</a> [lemma, in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="Heyting_field.html#mHeyting.KK">mHeyting.KK</a> [module, in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="HRw.html#mHRw">mHRw</a> [module, in <a href="HRw.html">HRw</a>]<br/>
+<a href="HRwequal.html#mHRwequal">mHRwequal</a> [module, in <a href="HRwequal.html">HRwequal</a>]<br/>
+<a href="HRwequal.html#mHRwequal.HH">mHRwequal.HH</a> [module, in <a href="HRwequal.html">HRwequal</a>]<br/>
+<a href="HRwequal.html#mHRwequal.HRwequal">mHRwequal.HRwequal</a> [definition, in <a href="HRwequal.html">HRwequal</a>]<br/>
+<a href="HRwequal.html#mHRwequal.HRwequal_trans">mHRwequal.HRwequal_trans</a> [lemma, in <a href="HRwequal.html">HRwequal</a>]<br/>
+<a href="HRwequal.html#mHRwequal.HRwequal_sym">mHRwequal.HRwequal_sym</a> [lemma, in <a href="HRwequal.html">HRwequal</a>]<br/>
+<a href="HRwequal.html#mHRwequal.HRwequal_refl">mHRwequal.HRwequal_refl</a> [lemma, in <a href="HRwequal.html">HRwequal</a>]<br/>
+<a href="HRwgt.html#mHRwgt">mHRwgt</a> [module, in <a href="HRwgt.html">HRwgt</a>]<br/>
+<a href="HRwgt.html#mHRwgt.HRwgt">mHRwgt.HRwgt</a> [definition, in <a href="HRwgt.html">HRwgt</a>]<br/>
+<a href="HRwgt.html#mHRwgt.HRwgt_Zgt'">mHRwgt.HRwgt_Zgt'</a> [lemma, in <a href="HRwgt.html">HRwgt</a>]<br/>
+<a href="HRwgt.html#mHRwgt.HRwgt_Zgt">mHRwgt.HRwgt_Zgt</a> [lemma, in <a href="HRwgt.html">HRwgt</a>]<br/>
+<a href="HRwgt.html#mHRwgt.LL">mHRwgt.LL</a> [module, in <a href="HRwgt.html">HRwgt</a>]<br/>
+<a href="HRwgt.html#mHRwgt.::x_'>w'_x">_ >w _</a> [notation, in <a href="HRwgt.html">HRwgt</a>]<br/>
+<a href="HRwgt.html#mHRwgt.::'0w'">0w</a> [notation, in <a href="HRwgt.html">HRwgt</a>]<br/>
+<a href="HRwgt.html#mHRwgt.::'1w'">1w</a> [notation, in <a href="HRwgt.html">HRwgt</a>]<br/>
+<a href="HRw_spec.html#mHRwspec">mHRwspec</a> [module, in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.GG">mHRwspec.GG</a> [module, in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.HRwdiff">mHRwspec.HRwdiff</a> [definition, in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.HRwdiff0_diff0_spec">mHRwspec.HRwdiff0_diff0_spec</a> [lemma, in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.HRwdiff0_diff0_spec2">mHRwspec.HRwdiff0_diff0_spec2</a> [lemma, in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.HRwdiff0_diff0_spec_or">mHRwspec.HRwdiff0_diff0_spec_or</a> [lemma, in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.HRwinv">mHRwspec.HRwinv</a> [definition, in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.HRwminus">mHRwspec.HRwminus</a> [definition, in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.HRwmult">mHRwspec.HRwmult</a> [definition, in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.HRwopp">mHRwspec.HRwopp</a> [definition, in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.HRwplus">mHRwspec.HRwplus</a> [definition, in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.HRw2">mHRwspec.HRw2</a> [definition, in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.HRw3">mHRwspec.HRw3</a> [definition, in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.lim0">mHRwspec.lim0</a> [lemma, in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.Padd">mHRwspec.Padd</a> [lemma, in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.Pdiv">mHRwspec.Pdiv</a> [lemma, in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.Popp">mHRwspec.Popp</a> [lemma, in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.Pprod">mHRwspec.Pprod</a> [lemma, in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.::x_'=w'_x">_ =w _</a> [notation, in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.::x_'*w'_x">_ *w _</a> [notation, in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.::x_'+w'_x">_ +w _</a> [notation, in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.::'-w'_x">-w _</a> [notation, in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.::'0w'">0w</a> [notation, in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.::'1w'">1w</a> [notation, in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw.html#mHRw.HRw">mHRw.HRw</a> [definition, in <a href="HRw.html">HRw</a>]<br/>
+<a href="HRw.html#mHRw.HRw_P">mHRw.HRw_P</a> [lemma, in <a href="HRw.html">HRw</a>]<br/>
+<a href="HRw.html#mHRw.HRw0">mHRw.HRw0</a> [definition, in <a href="HRw.html">HRw</a>]<br/>
+<a href="HRw.html#mHRw.HRw1">mHRw.HRw1</a> [definition, in <a href="HRw.html">HRw</a>]<br/>
+<a href="HRw.html#mHRw.HRw1_small">mHRw.HRw1_small</a> [definition, in <a href="HRw.html">HRw</a>]<br/>
+<a href="HRw.html#mHRw.P">mHRw.P</a> [definition, in <a href="HRw.html">HRw</a>]<br/>
+<a href="HRw.html#mHRw.Pw">mHRw.Pw</a> [lemma, in <a href="HRw.html">HRw</a>]<br/>
+<a href="HRw.html#mHRw.P0">mHRw.P0</a> [lemma, in <a href="HRw.html">HRw</a>]<br/>
+<a href="HRw.html#mHRw.P1">mHRw.P1</a> [lemma, in <a href="HRw.html">HRw</a>]<br/>
+<a href="Euler.html#modulo_m">modulo_m</a> [definition, in <a href="Euler.html">Euler</a>]<br/>
+<br/><br/><a name="global_N"></a><h2>N </h2>
+<a href="Numbers.html#Num">Num</a> [module, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html">Numbers</a> [library]<br/>
+<a href="Numbers_facts.html">Numbers_facts</a> [library]<br/>
+<a href="Numbers_facts.html#Num_w.div_modw3">Num_w.div_modw3</a> [axiom, in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_w.div_modw2">Num_w.div_modw2</a> [axiom, in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_w.lim_lt_w">Num_w.lim_lt_w</a> [axiom, in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_w.Aw">Num_w.Aw</a> [axiom, in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_w.ANS3">Num_w.ANS3</a> [axiom, in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_w.w">Num_w.w</a> [axiom, in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_w">Num_w</a> [module, in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.mult_distr_r">Num_facts.mult_distr_r</a> [lemma, in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.stdlib_ring_theory">Num_facts.stdlib_ring_theory</a> [lemma, in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.Ropp_def">Num_facts.Ropp_def</a> [definition, in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.Rsub_def">Num_facts.Rsub_def</a> [lemma, in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.Rdistr_l">Num_facts.Rdistr_l</a> [definition, in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.Rmul_assoc">Num_facts.Rmul_assoc</a> [definition, in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.Rmul_comm">Num_facts.Rmul_comm</a> [definition, in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.Rmul_1_l">Num_facts.Rmul_1_l</a> [definition, in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.Radd_assoc">Num_facts.Radd_assoc</a> [definition, in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.Radd_comm">Num_facts.Radd_comm</a> [definition, in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.Radd_0_l">Num_facts.Radd_0_l</a> [definition, in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.minusA">Num_facts.minusA</a> [definition, in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.lim_morphism">Num_facts.lim_morphism</a> [axiom, in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.modA_morphism">Num_facts.modA_morphism</a> [axiom, in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.divA_morphism">Num_facts.divA_morphism</a> [axiom, in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.ltA_morphism">Num_facts.ltA_morphism</a> [axiom, in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.leA_morphism">Num_facts.leA_morphism</a> [axiom, in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.absA_morphism">Num_facts.absA_morphism</a> [axiom, in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.multA_morphism">Num_facts.multA_morphism</a> [axiom, in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.oppA_morphism">Num_facts.oppA_morphism</a> [axiom, in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.plusA_morphism">Num_facts.plusA_morphism</a> [axiom, in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.equalA_equiv">Num_facts.equalA_equiv</a> [instance, in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts">Num_facts</a> [module, in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers.html#Num.A">Num.A</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.absA">Num.absA</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.abs_prod">Num.abs_prod</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.abs_triang">Num.abs_triang</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.abs_new2">Num.abs_new2</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.abs_new">Num.abs_new</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.abs_max">Num.abs_max</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.abs_minus">Num.abs_minus</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.abs_neg_val">Num.abs_neg_val</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.abs_pos_val">Num.abs_pos_val</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.abs_pos">Num.abs_pos</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.ANS1">Num.ANS1</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.ANS2a">Num.ANS2a</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.ANS2b">Num.ANS2b</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.ANS4">Num.ANS4</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.a0">Num.a0</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.a1">Num.a1</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.contradict_lt_le">Num.contradict_lt_le</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.divA">Num.divA</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.div_idg">Num.div_idg</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.div_pos">Num.div_pos</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.div_le2">Num.div_le2</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.div_le">Num.div_le</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.div_mod3_abs">Num.div_mod3_abs</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.div_mod3b">Num.div_mod3b</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.div_mod3a">Num.div_mod3a</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.div_mod3">Num.div_mod3</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.div_mod2">Num.div_mod2</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.div_mod">Num.div_mod</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.equalA">Num.equalA</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.equalA_trans">Num.equalA_trans</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.equalA_sym">Num.equalA_sym</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.equalA_refl">Num.equalA_refl</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.leA">Num.leA</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.le_id">Num.le_id</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.le_lt_False">Num.le_lt_False</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.le_lt_trans">Num.le_lt_trans</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.le_mult_inv2">Num.le_mult_inv2</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.le_mult_inv">Num.le_mult_inv</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.le_mult_neg">Num.le_mult_neg</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.le_mult_general">Num.le_mult_general</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.le_mult">Num.le_mult</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.le_mult_simpl">Num.le_mult_simpl</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.le_plus_inv">Num.le_plus_inv</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.le_lt_plus">Num.le_lt_plus</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.le_plus">Num.le_plus</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.le_trans">Num.le_trans</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.le_refl">Num.le_refl</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.lim">Num.lim</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.ltA">Num.ltA</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.lt_le_2">Num.lt_le_2</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.lt_le">Num.lt_le</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.lt_le_trans">Num.lt_le_trans</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.lt_trans">Num.lt_trans</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.lt_m1_0">Num.lt_m1_0</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.lt_0_1">Num.lt_0_1</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.lt_mult">Num.lt_mult</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.lt_mult_inv2">Num.lt_mult_inv2</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.lt_mult_inv">Num.lt_mult_inv</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.lt_plus_inv">Num.lt_plus_inv</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.lt_plus">Num.lt_plus</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.modA">Num.modA</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.multA">Num.multA</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.mult_pos">Num.mult_pos</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.mult_absorb">Num.mult_absorb</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.mult_assoc">Num.mult_assoc</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.mult_comm">Num.mult_comm</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.mult_distr_l">Num.mult_distr_l</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.mult_neutral">Num.mult_neutral</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.mult_le">Num.mult_le</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.not_lt_0_0">Num.not_lt_0_0</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.oppA">Num.oppA</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.plusA">Num.plusA</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.plus_opp">Num.plus_opp</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.plus_assoc">Num.plus_assoc</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.plus_comm">Num.plus_comm</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.plus_neutral">Num.plus_neutral</a> [axiom, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.::x_'<'_x">_ < _</a> [notation, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.::x_'<='_x">_ <= _</a> [notation, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.::x_'%%'_x">_ %% _</a> [notation, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.::x_'/'_x">_ / _</a> [notation, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.::x_'*'_x">_ * _</a> [notation, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.::x_'+'_x">_ + _</a> [notation, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.::x_'=='_x">_ == _</a> [notation, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.::'-'_x">- _</a> [notation, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.::'0'">0</a> [notation, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.::'1'">1</a> [notation, in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.::'|'_x_'|'">| _ |</a> [notation, in <a href="Numbers.html">Numbers</a>]<br/>
+<br/><br/><a name="global_P"></a><h2>P </h2>
+<a href="Euler.html#print_1">print_1</a> [definition, in <a href="Euler.html">Euler</a>]<br/>
+<a href="Euler.html#print_2">print_2</a> [definition, in <a href="Euler.html">Euler</a>]<br/>
+<a href="Euler.html#print_3">print_3</a> [definition, in <a href="Euler.html">Euler</a>]<br/>
+<br/><br/><a name="global_Q"></a><h2>Q </h2>
+<a href="Ltac.html#Q">Q</a> [definition, in <a href="Ltac.html">Ltac</a>]<br/>
+<br/><br/><a name="global_R"></a><h2>R </h2>
+<a href="Euler.html#resultA0">resultA0</a> [definition, in <a href="Euler.html">Euler</a>]<br/>
+<a href="Euler.html#resultA1">resultA1</a> [definition, in <a href="Euler.html">Euler</a>]<br/>
+<br/><br/><a name="global_S"></a><h2>S </h2>
+<a href="sequences_AX.html#seq">seq</a> [module, in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html">sequences_AX</a> [library]<br/>
+<a href="sequences_AX.html#seq.allDep">seq.allDep</a> [definition, in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.allDep_morph">seq.allDep_morph</a> [instance, in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.def_s_b_alpha_beta">seq.def_s_b_alpha_beta</a> [definition, in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.fb">seq.fb</a> [definition, in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.fs">seq.fs</a> [definition, in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.Hsn_increasing_aux">seq.Hsn_increasing_aux</a> [lemma, in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.lemma">seq.lemma</a> [lemma, in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.Psb">seq.Psb</a> [definition, in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.Q">seq.Q</a> [definition, in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.Q_morph">seq.Q_morph</a> [instance, in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.R">seq.R</a> [definition, in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.section_sequences.Hb0S">seq.section_sequences.Hb0S</a> [variable, in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.section_sequences.Hs0">seq.section_sequences.Hs0</a> [variable, in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.section_sequences.b0">seq.section_sequences.b0</a> [variable, in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.section_sequences.s0">seq.section_sequences.s0</a> [variable, in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.section_sequences.Hdec">seq.section_sequences.Hdec</a> [variable, in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.section_sequences.S">seq.section_sequences.S</a> [variable, in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.section_sequences">seq.section_sequences</a> [section, in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.ssA_args_id">seq.ssA_args_id</a> [axiom, in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.s_b_alpha_beta_lemma">seq.s_b_alpha_beta_lemma</a> [lemma, in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.thm_Hsn_increasing">seq.thm_Hsn_increasing</a> [lemma, in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.XX">seq.XX</a> [module, in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="Ltac.html#sum_plus1">sum_plus1</a> [definition, in <a href="Ltac.html">Ltac</a>]<br/>
+<br/><br/><a name="global_W"></a><h2>W </h2>
+<a href="w.html">w</a> [library]<br/>
+<a href="w_2n.html">w_2n</a> [library]<br/>
+<a href="w_n2.html">w_n2</a> [library]<br/>
+<a href="w_n.html">w_n</a> [library]<br/>
+<br/><br/><a name="global_Z"></a><h2>Z </h2>
+<a href="LaugwitzSchmieden.html#Zmult_lt_reg_l">Zmult_lt_reg_l</a> [lemma, in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<br/><br/><hr/>
+<h1>Instance Index</h1>
+<a name="instance_L"></a><h2>L </h2>
+<a href="LaugwitzSchmieden.html#LS.absA_morphism">LS.absA_morphism</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.divA_morphism">LS.divA_morphism</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.equalA_equiv">LS.equalA_equiv</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.leA_morphism">LS.leA_morphism</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.lim_morphism">LS.lim_morphism</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.ltA_morphism">LS.ltA_morphism</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.modA_morphism">LS.modA_morphism</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.multA_morphism">LS.multA_morphism</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.oppA_morphism">LS.oppA_morphism</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.plusA_morphism">LS.plusA_morphism</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LUB_spec.html#lub_spec.HRwge_morphism">lub_spec.HRwge_morphism</a> [in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.HRwgt_morphism">lub_spec.HRwgt_morphism</a> [in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<br/><br/><a name="instance_M"></a><h2>M </h2>
+<a href="Heyting_field.html#mHeyting.HRwequal_equiv">mHeyting.HRwequal_equiv</a> [in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="Heyting_field.html#mHeyting.HRwmult_morphism">mHeyting.HRwmult_morphism</a> [in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="Heyting_field.html#mHeyting.HRwplus_morphism">mHeyting.HRwplus_morphism</a> [in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<br/><br/><a name="instance_N"></a><h2>N </h2>
+<a href="Numbers_facts.html#Num_facts.equalA_equiv">Num_facts.equalA_equiv</a> [in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<br/><br/><a name="instance_S"></a><h2>S </h2>
+<a href="sequences_AX.html#seq.allDep_morph">seq.allDep_morph</a> [in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.Q_morph">seq.Q_morph</a> [in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<br/><br/><hr/>
+<h1>Lemma Index</h1>
+<a name="lemma_L"></a><h2>L </h2>
+<a href="w_n.html#LSn.ANS3">LSn.ANS3</a> [in <a href="w_n.html">w_n</a>]<br/>
+<a href="w_n.html#LSn.Aw">LSn.Aw</a> [in <a href="w_n.html">w_n</a>]<br/>
+<a href="w_n.html#LSn.div_modw3">LSn.div_modw3</a> [in <a href="w_n.html">w_n</a>]<br/>
+<a href="w_n.html#LSn.div_modw2">LSn.div_modw2</a> [in <a href="w_n.html">w_n</a>]<br/>
+<a href="w_n.html#LSn.lim_lt_w">LSn.lim_lt_w</a> [in <a href="w_n.html">w_n</a>]<br/>
+<a href="w_n2.html#LSn2.ANS3">LSn2.ANS3</a> [in <a href="w_n2.html">w_n2</a>]<br/>
+<a href="w_n2.html#LSn2.Aw">LSn2.Aw</a> [in <a href="w_n2.html">w_n2</a>]<br/>
+<a href="w_n2.html#LSn2.div_modw3">LSn2.div_modw3</a> [in <a href="w_n2.html">w_n2</a>]<br/>
+<a href="w_n2.html#LSn2.div_modw2">LSn2.div_modw2</a> [in <a href="w_n2.html">w_n2</a>]<br/>
+<a href="w_n2.html#LSn2.lim_lt_w">LSn2.lim_lt_w</a> [in <a href="w_n2.html">w_n2</a>]<br/>
+<a href="w_n2.html#LSn2.n_n2bis">LSn2.n_n2bis</a> [in <a href="w_n2.html">w_n2</a>]<br/>
+<a href="w_n2.html#LSn2.n_n2">LSn2.n_n2</a> [in <a href="w_n2.html">w_n2</a>]<br/>
+<a href="w.html#LSw.div_modw3">LSw.div_modw3</a> [in <a href="w.html">w</a>]<br/>
+<a href="w.html#LSw.div_modw2">LSw.div_modw2</a> [in <a href="w.html">w</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.Abeta">LS.Abeta</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.abs_max">LS.abs_max</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.abs_minus">LS.abs_minus</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.abs_prod">LS.abs_prod</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.abs_triang">LS.abs_triang</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.abs_new2">LS.abs_new2</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.abs_new">LS.abs_new</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.abs_neg_val">LS.abs_neg_val</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.abs_pos_val">LS.abs_pos_val</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.abs_pos">LS.abs_pos</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.ANS1">LS.ANS1</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.ANS2a">LS.ANS2a</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.ANS2b">LS.ANS2b</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.ANS4">LS.ANS4</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.beta_lim">LS.beta_lim</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.beta_std">LS.beta_std</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.bingo">LS.bingo</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.bingo2">LS.bingo2</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.contradict_lt_le">LS.contradict_lt_le</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.div_le2">LS.div_le2</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.div_idg">LS.div_idg</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.div_pos">LS.div_pos</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.div_le">LS.div_le</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.div_mod3_abs">LS.div_mod3_abs</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.div_mod3">LS.div_mod3</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.div_mod3b">LS.div_mod3b</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.div_mod3a">LS.div_mod3a</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.div_mod2">LS.div_mod2</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.div_mod">LS.div_mod</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.equalA_trans">LS.equalA_trans</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.equalA_sym">LS.equalA_sym</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.equalA_refl">LS.equalA_refl</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.le_lt_False">LS.le_lt_False</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.le_id">LS.le_id</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.le_lt_trans">LS.le_lt_trans</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.le_mult_neg">LS.le_mult_neg</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.le_mult_general">LS.le_mult_general</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.le_mult_inv">LS.le_mult_inv</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.le_mult_inv2">LS.le_mult_inv2</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.le_mult">LS.le_mult</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.le_mult_simpl">LS.le_mult_simpl</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.le_plus_inv">LS.le_plus_inv</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.le_lt_plus">LS.le_lt_plus</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.le_plus">LS.le_plus</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.le_trans">LS.le_trans</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.le_refl">LS.le_refl</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.lim_lt_beta">LS.lim_lt_beta</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.lt_le_2">LS.lt_le_2</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.lt_le_trans">LS.lt_le_trans</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.lt_trans">LS.lt_trans</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.lt_m1_0">LS.lt_m1_0</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.lt_0_1">LS.lt_0_1</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.lt_mult">LS.lt_mult</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.lt_mult_inv2">LS.lt_mult_inv2</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.lt_mult_inv">LS.lt_mult_inv</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.lt_plus_inv">LS.lt_plus_inv</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.lt_plus">LS.lt_plus</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.lt_le">LS.lt_le</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.mult_pos">LS.mult_pos</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.mult_le">LS.mult_le</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.mult_distr_r">LS.mult_distr_r</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.mult_distr_l">LS.mult_distr_l</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.mult_absorb">LS.mult_absorb</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.mult_assoc">LS.mult_assoc</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.mult_comm">LS.mult_comm</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.mult_neutral">LS.mult_neutral</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.nat_Z">LS.nat_Z</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.not_lt_0_0">LS.not_lt_0_0</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.plus_opp">LS.plus_opp</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.plus_assoc">LS.plus_assoc</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.plus_comm">LS.plus_comm</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.plus_neutral">LS.plus_neutral</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.Rsub_def">LS.Rsub_def</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.stdlib_ring_theory">LS.stdlib_ring_theory</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.std_alt_lt_beta">LS.std_alt_lt_beta</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.std_lim">LS.std_lim</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.std_A0_dec">LS.std_A0_dec</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.std_std_alt">LS.std_std_alt</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.Zle_mult_inv">LS.Zle_mult_inv</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.Zle_mult_inv2">LS.Zle_mult_inv2</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.Zlt_mult_inv2">LS.Zlt_mult_inv2</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.Znot_le_lt">LS.Znot_le_lt</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="w_2n.html#LS2n.ANS3">LS2n.ANS3</a> [in <a href="w_2n.html">w_2n</a>]<br/>
+<a href="w_2n.html#LS2n.Aw">LS2n.Aw</a> [in <a href="w_2n.html">w_2n</a>]<br/>
+<a href="w_2n.html#LS2n.beta_w">LS2n.beta_w</a> [in <a href="w_2n.html">w_2n</a>]<br/>
+<a href="w_2n.html#LS2n.div_modw3">LS2n.div_modw3</a> [in <a href="w_2n.html">w_2n</a>]<br/>
+<a href="w_2n.html#LS2n.div_modw2">LS2n.div_modw2</a> [in <a href="w_2n.html">w_2n</a>]<br/>
+<a href="w_2n.html#LS2n.lim_lt_w">LS2n.lim_lt_w</a> [in <a href="w_2n.html">w_2n</a>]<br/>
+<a href="w_2n.html#LS2n.n_power">LS2n.n_power</a> [in <a href="w_2n.html">w_2n</a>]<br/>
+<a href="w_2n.html#LS2n.power2_pos">LS2n.power2_pos</a> [in <a href="w_2n.html">w_2n</a>]<br/>
+<a href="LUB_spec.html#lub_spec.lt_power_Sn_n">lub_spec.lt_power_Sn_n</a> [in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.power_HRwgt">lub_spec.power_HRwgt</a> [in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.HRwgt_HRwmult">lub_spec.HRwgt_HRwmult</a> [in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.power_n1">lub_spec.power_n1</a> [in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.power_0">lub_spec.power_0</a> [in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.HRw1_3">lub_spec.HRw1_3</a> [in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.two_thirds_one_third">lub_spec.two_thirds_one_third</a> [in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.step_thirds">lub_spec.step_thirds</a> [in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.R2_4'">lub_spec.R2_4'</a> [in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.HRwge_morphism1">lub_spec.HRwge_morphism1</a> [in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.HRwgt_morphism1">lub_spec.HRwgt_morphism1</a> [in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.HRwgt_one_third">lub_spec.HRwgt_one_third</a> [in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.test2">lub_spec.test2</a> [in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.test1">lub_spec.test1</a> [in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.has_limit">lub_spec_AX.has_limit</a> [in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.lim_pos_P">lub_spec_AX.lim_pos_P</a> [in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.extends_id">lub_spec_AX.extends_id</a> [in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.H0">lub_spec_AX.H0</a> [in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.ANS4_special">lub_spec_AX.ANS4_special</a> [in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.HRwgt_upper_bound_2">lub_spec_AX.HRwgt_upper_bound_2</a> [in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.HRwgt_upper_bound">lub_spec_AX.HRwgt_upper_bound</a> [in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.HRwgt_1">lub_spec_AX.HRwgt_1</a> [in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.minA_le">lub_spec_AX.minA_le</a> [in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.minA_lim">lub_spec_AX.minA_lim</a> [in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_proof_AX.html#lub_proof.least_upper_bound_principle">lub_proof.least_upper_bound_principle</a> [in <a href="LUB_proof_AX.html">LUB_proof_AX</a>]<br/>
+<a href="LUB_proof_AX.html#lub_proof.foo">lub_proof.foo</a> [in <a href="LUB_proof_AX.html">LUB_proof_AX</a>]<br/>
+<br/><br/><a name="lemma_M"></a><h2>M </h2>
+<a href="Bridges_order.html#mBridges.ANS3bis">mBridges.ANS3bis</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.Archimedes">mBridges.Archimedes</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.contradict_HRwgt_HRwge">mBridges.contradict_HRwgt_HRwge</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwdiff_prop">mBridges.HRwdiff_prop</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwequal_prop">mBridges.HRwequal_prop</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwequal_HRwgt_False">mBridges.HRwequal_HRwgt_False</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwge_HRwplus_inv_r">mBridges.HRwge_HRwplus_inv_r</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwge_HRwplus_inv_l">mBridges.HRwge_HRwplus_inv_l</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwge_HRwopp">mBridges.HRwge_HRwopp</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwge_refl">mBridges.HRwge_refl</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwge_prop2">mBridges.HRwge_prop2</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwge_prop1">mBridges.HRwge_prop1</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwge_prop">mBridges.HRwge_prop</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwgt_HRwge">mBridges.HRwgt_HRwge</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwgt_HRwge_trans">mBridges.HRwgt_HRwge_trans</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwgt_HRwopp">mBridges.HRwgt_HRwopp</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwgt_trans">mBridges.HRwgt_trans</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwgt_HRwplus_r">mBridges.HRwgt_HRwplus_r</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwgt_HRwplus_l">mBridges.HRwgt_HRwplus_l</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwgt_HRwplus_inv_l">mBridges.HRwgt_HRwplus_inv_l</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwgt_HRwplus_inv_r">mBridges.HRwgt_HRwplus_inv_r</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRwminus_one_third">mBridges.HRwminus_one_third</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRw1_HRw0">mBridges.HRw1_HRw0</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HRw2_mult">mBridges.HRw2_mult</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.lemma_HRw3">mBridges.lemma_HRw3</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.lemma1">mBridges.lemma1</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.lim_opp">mBridges.lim_opp</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.rew_a1">mBridges.rew_a1</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.R2_5">mBridges.R2_5</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.R2_5_aux1">mBridges.R2_5_aux1</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.R2_4">mBridges.R2_4</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.R2_1">mBridges.R2_1</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.three_one_third">mBridges.three_one_third</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.two_third_prop">mBridges.two_third_prop</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.two_one_third">mBridges.two_one_third</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.w_not_neg">mBridges.w_not_neg</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.Zge_HRwge">mBridges.Zge_HRwge</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order2_AX.html#mBridges2.not_HRwgt_HRwge">mBridges2.not_HRwgt_HRwge</a> [in <a href="Bridges_order2_AX.html">Bridges_order2_AX</a>]<br/>
+<a href="Bridges_order2_AX.html#mBridges2.R2_3">mBridges2.R2_3</a> [in <a href="Bridges_order2_AX.html">Bridges_order2_AX</a>]<br/>
+<a href="Bridges_order2_AX.html#mBridges2.R2_2">mBridges2.R2_2</a> [in <a href="Bridges_order2_AX.html">Bridges_order2_AX</a>]<br/>
+<a href="Heyting_field.html#mHeyting.abs_triang2">mHeyting.abs_triang2</a> [in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="Heyting_field.html#mHeyting.abs_triang4">mHeyting.abs_triang4</a> [in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="Heyting_field.html#mHeyting.HRwmult_inv">mHeyting.HRwmult_inv</a> [in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="Heyting_field.html#mHeyting.HRwmult_one">mHeyting.HRwmult_one</a> [in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="Heyting_field.html#mHeyting.HRwmult_assoc">mHeyting.HRwmult_assoc</a> [in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="Heyting_field.html#mHeyting.HRwmult_comm">mHeyting.HRwmult_comm</a> [in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="Heyting_field.html#mHeyting.HRwplus_opp">mHeyting.HRwplus_opp</a> [in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="Heyting_field.html#mHeyting.HRwplus_zero">mHeyting.HRwplus_zero</a> [in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="Heyting_field.html#mHeyting.HRwplus_assoc">mHeyting.HRwplus_assoc</a> [in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="Heyting_field.html#mHeyting.HRwplus_comm">mHeyting.HRwplus_comm</a> [in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="Heyting_field.html#mHeyting.HRwth">mHeyting.HRwth</a> [in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="Heyting_field.html#mHeyting.HRw_distr">mHeyting.HRw_distr</a> [in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="HRwequal.html#mHRwequal.HRwequal_trans">mHRwequal.HRwequal_trans</a> [in <a href="HRwequal.html">HRwequal</a>]<br/>
+<a href="HRwequal.html#mHRwequal.HRwequal_sym">mHRwequal.HRwequal_sym</a> [in <a href="HRwequal.html">HRwequal</a>]<br/>
+<a href="HRwequal.html#mHRwequal.HRwequal_refl">mHRwequal.HRwequal_refl</a> [in <a href="HRwequal.html">HRwequal</a>]<br/>
+<a href="HRwgt.html#mHRwgt.HRwgt_Zgt'">mHRwgt.HRwgt_Zgt'</a> [in <a href="HRwgt.html">HRwgt</a>]<br/>
+<a href="HRwgt.html#mHRwgt.HRwgt_Zgt">mHRwgt.HRwgt_Zgt</a> [in <a href="HRwgt.html">HRwgt</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.HRwdiff0_diff0_spec">mHRwspec.HRwdiff0_diff0_spec</a> [in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.HRwdiff0_diff0_spec2">mHRwspec.HRwdiff0_diff0_spec2</a> [in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.HRwdiff0_diff0_spec_or">mHRwspec.HRwdiff0_diff0_spec_or</a> [in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.lim0">mHRwspec.lim0</a> [in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.Padd">mHRwspec.Padd</a> [in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.Pdiv">mHRwspec.Pdiv</a> [in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.Popp">mHRwspec.Popp</a> [in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.Pprod">mHRwspec.Pprod</a> [in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw.html#mHRw.HRw_P">mHRw.HRw_P</a> [in <a href="HRw.html">HRw</a>]<br/>
+<a href="HRw.html#mHRw.Pw">mHRw.Pw</a> [in <a href="HRw.html">HRw</a>]<br/>
+<a href="HRw.html#mHRw.P0">mHRw.P0</a> [in <a href="HRw.html">HRw</a>]<br/>
+<a href="HRw.html#mHRw.P1">mHRw.P1</a> [in <a href="HRw.html">HRw</a>]<br/>
+<br/><br/><a name="lemma_N"></a><h2>N </h2>
+<a href="Numbers_facts.html#Num_facts.mult_distr_r">Num_facts.mult_distr_r</a> [in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.stdlib_ring_theory">Num_facts.stdlib_ring_theory</a> [in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.Rsub_def">Num_facts.Rsub_def</a> [in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<br/><br/><a name="lemma_S"></a><h2>S </h2>
+<a href="sequences_AX.html#seq.Hsn_increasing_aux">seq.Hsn_increasing_aux</a> [in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.lemma">seq.lemma</a> [in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.s_b_alpha_beta_lemma">seq.s_b_alpha_beta_lemma</a> [in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.thm_Hsn_increasing">seq.thm_Hsn_increasing</a> [in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<br/><br/><a name="lemma_Z"></a><h2>Z </h2>
+<a href="LaugwitzSchmieden.html#Zmult_lt_reg_l">Zmult_lt_reg_l</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<br/><br/><hr/>
+<h1>Section Index</h1>
+<a name="section_S"></a><h2>S </h2>
+<a href="sequences_AX.html#seq.section_sequences">seq.section_sequences</a> [in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<br/><br/><hr/>
+<h1>Notation Index</h1>
+<a name="notation_L"></a><h2>L </h2>
+<a href="LaugwitzSchmieden.html#LS.::x_'<A'_x">_ <A _</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.::x_'<=A'_x">_ <=A _</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.::x_'=A'_x">_ =A _</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.::x_'mod%'_x">_ mod% _</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.::x_'/'_x">_ / _</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.::x_'*'_x">_ * _</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.::x_'+'_x">_ + _</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.::'-'_x">- _</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.::'0'">0</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.::'1'">1</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.::'|'_x_'|'">| _ |</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LUB_spec.html#lub_spec.::'3w'">3w</a> [in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.::'2w'">2w</a> [in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<br/><br/><a name="notation_M"></a><h2>M </h2>
+<a href="Bridges_order.html#mBridges.::x_'>=w'_x">_ >=w _</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="HRwgt.html#mHRwgt.::x_'>w'_x">_ >w _</a> [in <a href="HRwgt.html">HRwgt</a>]<br/>
+<a href="HRwgt.html#mHRwgt.::'0w'">0w</a> [in <a href="HRwgt.html">HRwgt</a>]<br/>
+<a href="HRwgt.html#mHRwgt.::'1w'">1w</a> [in <a href="HRwgt.html">HRwgt</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.::x_'=w'_x">_ =w _</a> [in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.::x_'*w'_x">_ *w _</a> [in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.::x_'+w'_x">_ +w _</a> [in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.::'-w'_x">-w _</a> [in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.::'0w'">0w</a> [in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.::'1w'">1w</a> [in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<br/><br/><a name="notation_N"></a><h2>N </h2>
+<a href="Numbers.html#Num.::x_'<'_x">_ < _</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.::x_'<='_x">_ <= _</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.::x_'%%'_x">_ %% _</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.::x_'/'_x">_ / _</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.::x_'*'_x">_ * _</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.::x_'+'_x">_ + _</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.::x_'=='_x">_ == _</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.::'-'_x">- _</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.::'0'">0</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.::'1'">1</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.::'|'_x_'|'">| _ |</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<br/><br/><hr/>
+<h1>Definition Index</h1>
+<a name="definition_D"></a><h2>D </h2>
+<a href="Euler.html#div_m">div_m</a> [in <a href="Euler.html">Euler</a>]<br/>
+<br/><br/><a name="definition_E"></a><h2>E </h2>
+<a href="Euler.html#Euler_it_coq">Euler_it_coq</a> [in <a href="Euler.html">Euler</a>]<br/>
+<a href="Euler.html#euler_m">euler_m</a> [in <a href="Euler.html">Euler</a>]<br/>
+<br/><br/><a name="definition_G"></a><h2>G </h2>
+<a href="Euler.html#g">g</a> [in <a href="Euler.html">Euler</a>]<br/>
+<a href="Euler.html#g_parabole">g_parabole</a> [in <a href="Euler.html">Euler</a>]<br/>
+<a href="Euler.html#g_exp">g_exp</a> [in <a href="Euler.html">Euler</a>]<br/>
+<a href="Euler.html#g2">g2</a> [in <a href="Euler.html">Euler</a>]<br/>
+<a href="Euler.html#g35">g35</a> [in <a href="Euler.html">Euler</a>]<br/>
+<br/><br/><a name="definition_L"></a><h2>L </h2>
+<a href="w_n.html#LSn.w">LSn.w</a> [in <a href="w_n.html">w_n</a>]<br/>
+<a href="w_n2.html#LSn2.w">LSn2.w</a> [in <a href="w_n2.html">w_n2</a>]<br/>
+<a href="Euler.html#LS_EulerA_m">LS_EulerA_m</a> [in <a href="Euler.html">Euler</a>]<br/>
+<a href="Euler.html#LS_Euler_stepA">LS_Euler_stepA</a> [in <a href="Euler.html">Euler</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.A">LS.A</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.absA">LS.absA</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.a0">LS.a0</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.a1">LS.a1</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.beta">LS.beta</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.divA">LS.divA</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.equalA">LS.equalA</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.leA">LS.leA</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.lim">LS.lim</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.ltA">LS.ltA</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.minusA">LS.minusA</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.modA">LS.modA</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.multA">LS.multA</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.non_std">LS.non_std</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.oppA">LS.oppA</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.plusA">LS.plusA</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.Radd_assoc">LS.Radd_assoc</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.Radd_comm">LS.Radd_comm</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.Radd_0_l">LS.Radd_0_l</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.Rdistr_l">LS.Rdistr_l</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.Rmul_assoc">LS.Rmul_assoc</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.Rmul_comm">LS.Rmul_comm</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.Rmul_1_l">LS.Rmul_1_l</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.Ropp_def">LS.Ropp_def</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.std">LS.std</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="LaugwitzSchmieden.html#LS.std_alt">LS.std_alt</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="w_2n.html#LS2n.power2">LS2n.power2</a> [in <a href="w_2n.html">w_2n</a>]<br/>
+<a href="w_2n.html#LS2n.w">LS2n.w</a> [in <a href="w_2n.html">w_2n</a>]<br/>
+<a href="LUB_spec.html#lub_spec.power">lub_spec.power</a> [in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.non_empty">lub_spec.non_empty</a> [in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.bound_above">lub_spec.bound_above</a> [in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.upper_bound">lub_spec.upper_bound</a> [in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.subset">lub_spec.subset</a> [in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.extends">lub_spec_AX.extends</a> [in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.has_least_upper_bound">lub_spec_AX.has_least_upper_bound</a> [in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.least_upper_bound">lub_spec_AX.least_upper_bound</a> [in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.minA">lub_spec_AX.minA</a> [in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<br/><br/><a name="definition_M"></a><h2>M </h2>
+<a href="Bridges_order.html#mBridges.HRwge">mBridges.HRwge</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.one_third">mBridges.one_third</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.two_third">mBridges.two_third</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="HRwequal.html#mHRwequal.HRwequal">mHRwequal.HRwequal</a> [in <a href="HRwequal.html">HRwequal</a>]<br/>
+<a href="HRwgt.html#mHRwgt.HRwgt">mHRwgt.HRwgt</a> [in <a href="HRwgt.html">HRwgt</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.HRwdiff">mHRwspec.HRwdiff</a> [in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.HRwinv">mHRwspec.HRwinv</a> [in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.HRwminus">mHRwspec.HRwminus</a> [in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.HRwmult">mHRwspec.HRwmult</a> [in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.HRwopp">mHRwspec.HRwopp</a> [in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.HRwplus">mHRwspec.HRwplus</a> [in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.HRw2">mHRwspec.HRw2</a> [in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.HRw3">mHRwspec.HRw3</a> [in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw.html#mHRw.HRw">mHRw.HRw</a> [in <a href="HRw.html">HRw</a>]<br/>
+<a href="HRw.html#mHRw.HRw0">mHRw.HRw0</a> [in <a href="HRw.html">HRw</a>]<br/>
+<a href="HRw.html#mHRw.HRw1">mHRw.HRw1</a> [in <a href="HRw.html">HRw</a>]<br/>
+<a href="HRw.html#mHRw.HRw1_small">mHRw.HRw1_small</a> [in <a href="HRw.html">HRw</a>]<br/>
+<a href="HRw.html#mHRw.P">mHRw.P</a> [in <a href="HRw.html">HRw</a>]<br/>
+<a href="Euler.html#modulo_m">modulo_m</a> [in <a href="Euler.html">Euler</a>]<br/>
+<br/><br/><a name="definition_N"></a><h2>N </h2>
+<a href="Numbers_facts.html#Num_facts.Ropp_def">Num_facts.Ropp_def</a> [in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.Rdistr_l">Num_facts.Rdistr_l</a> [in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.Rmul_assoc">Num_facts.Rmul_assoc</a> [in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.Rmul_comm">Num_facts.Rmul_comm</a> [in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.Rmul_1_l">Num_facts.Rmul_1_l</a> [in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.Radd_assoc">Num_facts.Radd_assoc</a> [in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.Radd_comm">Num_facts.Radd_comm</a> [in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.Radd_0_l">Num_facts.Radd_0_l</a> [in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.minusA">Num_facts.minusA</a> [in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<br/><br/><a name="definition_P"></a><h2>P </h2>
+<a href="Euler.html#print_1">print_1</a> [in <a href="Euler.html">Euler</a>]<br/>
+<a href="Euler.html#print_2">print_2</a> [in <a href="Euler.html">Euler</a>]<br/>
+<a href="Euler.html#print_3">print_3</a> [in <a href="Euler.html">Euler</a>]<br/>
+<br/><br/><a name="definition_Q"></a><h2>Q </h2>
+<a href="Ltac.html#Q">Q</a> [in <a href="Ltac.html">Ltac</a>]<br/>
+<br/><br/><a name="definition_R"></a><h2>R </h2>
+<a href="Euler.html#resultA0">resultA0</a> [in <a href="Euler.html">Euler</a>]<br/>
+<a href="Euler.html#resultA1">resultA1</a> [in <a href="Euler.html">Euler</a>]<br/>
+<br/><br/><a name="definition_S"></a><h2>S </h2>
+<a href="sequences_AX.html#seq.allDep">seq.allDep</a> [in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.def_s_b_alpha_beta">seq.def_s_b_alpha_beta</a> [in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.fb">seq.fb</a> [in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.fs">seq.fs</a> [in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.Psb">seq.Psb</a> [in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.Q">seq.Q</a> [in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.R">seq.R</a> [in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="Ltac.html#sum_plus1">sum_plus1</a> [in <a href="Ltac.html">Ltac</a>]<br/>
+<br/><br/><hr/>
+<h1>Module Index</h1>
+<a name="module_L"></a><h2>L </h2>
+<a href="LaugwitzSchmieden.html#LS">LS</a> [in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a>]<br/>
+<a href="w_n.html#LSn">LSn</a> [in <a href="w_n.html">w_n</a>]<br/>
+<a href="w_n2.html#LSn2">LSn2</a> [in <a href="w_n2.html">w_n2</a>]<br/>
+<a href="w.html#LSw">LSw</a> [in <a href="w.html">w</a>]<br/>
+<a href="w_2n.html#LS2n">LS2n</a> [in <a href="w_2n.html">w_2n</a>]<br/>
+<a href="LUB_spec.html#lub_spec.XX">lub_spec.XX</a> [in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec">lub_spec</a> [in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.XX">lub_spec_AX.XX</a> [in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX">lub_spec_AX</a> [in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_proof_AX.html#lub_proof.UU">lub_proof.UU</a> [in <a href="LUB_proof_AX.html">LUB_proof_AX</a>]<br/>
+<a href="LUB_proof_AX.html#lub_proof">lub_proof</a> [in <a href="LUB_proof_AX.html">LUB_proof_AX</a>]<br/>
+<br/><br/><a name="module_M"></a><h2>M </h2>
+<a href="Bridges_order.html#mBridges">mBridges</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order.html#mBridges.HH">mBridges.HH</a> [in <a href="Bridges_order.html">Bridges_order</a>]<br/>
+<a href="Bridges_order2_AX.html#mBridges2">mBridges2</a> [in <a href="Bridges_order2_AX.html">Bridges_order2_AX</a>]<br/>
+<a href="Bridges_order2_AX.html#mBridges2.HH">mBridges2.HH</a> [in <a href="Bridges_order2_AX.html">Bridges_order2_AX</a>]<br/>
+<a href="Heyting_field.html#mHeyting">mHeyting</a> [in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="Heyting_field.html#mHeyting.KK">mHeyting.KK</a> [in <a href="Heyting_field.html">Heyting_field</a>]<br/>
+<a href="HRw.html#mHRw">mHRw</a> [in <a href="HRw.html">HRw</a>]<br/>
+<a href="HRwequal.html#mHRwequal">mHRwequal</a> [in <a href="HRwequal.html">HRwequal</a>]<br/>
+<a href="HRwequal.html#mHRwequal.HH">mHRwequal.HH</a> [in <a href="HRwequal.html">HRwequal</a>]<br/>
+<a href="HRwgt.html#mHRwgt">mHRwgt</a> [in <a href="HRwgt.html">HRwgt</a>]<br/>
+<a href="HRwgt.html#mHRwgt.LL">mHRwgt.LL</a> [in <a href="HRwgt.html">HRwgt</a>]<br/>
+<a href="HRw_spec.html#mHRwspec">mHRwspec</a> [in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<a href="HRw_spec.html#mHRwspec.GG">mHRwspec.GG</a> [in <a href="HRw_spec.html">HRw_spec</a>]<br/>
+<br/><br/><a name="module_N"></a><h2>N </h2>
+<a href="Numbers.html#Num">Num</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers_facts.html#Num_w">Num_w</a> [in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts">Num_facts</a> [in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<br/><br/><a name="module_S"></a><h2>S </h2>
+<a href="sequences_AX.html#seq">seq</a> [in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.XX">seq.XX</a> [in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<br/><br/><hr/>
+<h1>Axiom Index</h1>
+<a name="axiom_L"></a><h2>L </h2>
+<a href="w.html#LSw.ANS3">LSw.ANS3</a> [in <a href="w.html">w</a>]<br/>
+<a href="w.html#LSw.Aw">LSw.Aw</a> [in <a href="w.html">w</a>]<br/>
+<a href="w.html#LSw.lim_lt_w">LSw.lim_lt_w</a> [in <a href="w.html">w</a>]<br/>
+<a href="w.html#LSw.w">LSw.w</a> [in <a href="w.html">w</a>]<br/>
+<a href="LUB_spec.html#lub_spec.power_lim">lub_spec.power_lim</a> [in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.nat_like_induction_r2">lub_spec.nat_like_induction_r2</a> [in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.nat_like_induction_r1">lub_spec.nat_like_induction_r1</a> [in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec.html#lub_spec.nat_like_induction">lub_spec.nat_like_induction</a> [in <a href="LUB_spec.html">LUB_spec</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.min_def2">lub_spec_AX.min_def2</a> [in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.min_prop">lub_spec_AX.min_prop</a> [in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.min_def">lub_spec_AX.min_def</a> [in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.min">lub_spec_AX.min</a> [in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.min_lim_prop">lub_spec_AX.min_lim_prop</a> [in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.min_lim_def">lub_spec_AX.min_lim_def</a> [in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.min_lim">lub_spec_AX.min_lim</a> [in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.ANS5">lub_spec_AX.ANS5</a> [in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.overspill_principle">lub_spec_AX.overspill_principle</a> [in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_spec_AX.html#lub_spec_AX.proof_irr">lub_spec_AX.proof_irr</a> [in <a href="LUB_spec_AX.html">LUB_spec_AX</a>]<br/>
+<a href="LUB_proof_AX.html#lub_proof.lim_not_lim">lub_proof.lim_not_lim</a> [in <a href="LUB_proof_AX.html">LUB_proof_AX</a>]<br/>
+<br/><br/><a name="axiom_M"></a><h2>M </h2>
+<a href="Bridges_order2_AX.html#mBridges2.A0_dec">mBridges2.A0_dec</a> [in <a href="Bridges_order2_AX.html">Bridges_order2_AX</a>]<br/>
+<a href="Bridges_order2_AX.html#mBridges2.not_le_lt">mBridges2.not_le_lt</a> [in <a href="Bridges_order2_AX.html">Bridges_order2_AX</a>]<br/>
+<br/><br/><a name="axiom_N"></a><h2>N </h2>
+<a href="Numbers_facts.html#Num_w.div_modw3">Num_w.div_modw3</a> [in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_w.div_modw2">Num_w.div_modw2</a> [in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_w.lim_lt_w">Num_w.lim_lt_w</a> [in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_w.Aw">Num_w.Aw</a> [in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_w.ANS3">Num_w.ANS3</a> [in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_w.w">Num_w.w</a> [in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.lim_morphism">Num_facts.lim_morphism</a> [in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.modA_morphism">Num_facts.modA_morphism</a> [in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.divA_morphism">Num_facts.divA_morphism</a> [in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.ltA_morphism">Num_facts.ltA_morphism</a> [in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.leA_morphism">Num_facts.leA_morphism</a> [in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.absA_morphism">Num_facts.absA_morphism</a> [in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.multA_morphism">Num_facts.multA_morphism</a> [in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.oppA_morphism">Num_facts.oppA_morphism</a> [in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers_facts.html#Num_facts.plusA_morphism">Num_facts.plusA_morphism</a> [in <a href="Numbers_facts.html">Numbers_facts</a>]<br/>
+<a href="Numbers.html#Num.A">Num.A</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.absA">Num.absA</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.abs_prod">Num.abs_prod</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.abs_triang">Num.abs_triang</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.abs_new2">Num.abs_new2</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.abs_new">Num.abs_new</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.abs_max">Num.abs_max</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.abs_minus">Num.abs_minus</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.abs_neg_val">Num.abs_neg_val</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.abs_pos_val">Num.abs_pos_val</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.abs_pos">Num.abs_pos</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.ANS1">Num.ANS1</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.ANS2a">Num.ANS2a</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.ANS2b">Num.ANS2b</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.ANS4">Num.ANS4</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.a0">Num.a0</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.a1">Num.a1</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.contradict_lt_le">Num.contradict_lt_le</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.divA">Num.divA</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.div_idg">Num.div_idg</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.div_pos">Num.div_pos</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.div_le2">Num.div_le2</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.div_le">Num.div_le</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.div_mod3_abs">Num.div_mod3_abs</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.div_mod3b">Num.div_mod3b</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.div_mod3a">Num.div_mod3a</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.div_mod3">Num.div_mod3</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.div_mod2">Num.div_mod2</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.div_mod">Num.div_mod</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.equalA">Num.equalA</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.equalA_trans">Num.equalA_trans</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.equalA_sym">Num.equalA_sym</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.equalA_refl">Num.equalA_refl</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.leA">Num.leA</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.le_id">Num.le_id</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.le_lt_False">Num.le_lt_False</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.le_lt_trans">Num.le_lt_trans</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.le_mult_inv2">Num.le_mult_inv2</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.le_mult_inv">Num.le_mult_inv</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.le_mult_neg">Num.le_mult_neg</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.le_mult_general">Num.le_mult_general</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.le_mult">Num.le_mult</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.le_mult_simpl">Num.le_mult_simpl</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.le_plus_inv">Num.le_plus_inv</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.le_lt_plus">Num.le_lt_plus</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.le_plus">Num.le_plus</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.le_trans">Num.le_trans</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.le_refl">Num.le_refl</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.lim">Num.lim</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.ltA">Num.ltA</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.lt_le_2">Num.lt_le_2</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.lt_le">Num.lt_le</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.lt_le_trans">Num.lt_le_trans</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.lt_trans">Num.lt_trans</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.lt_m1_0">Num.lt_m1_0</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.lt_0_1">Num.lt_0_1</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.lt_mult">Num.lt_mult</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.lt_mult_inv2">Num.lt_mult_inv2</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.lt_mult_inv">Num.lt_mult_inv</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.lt_plus_inv">Num.lt_plus_inv</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.lt_plus">Num.lt_plus</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.modA">Num.modA</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.multA">Num.multA</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.mult_pos">Num.mult_pos</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.mult_absorb">Num.mult_absorb</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.mult_assoc">Num.mult_assoc</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.mult_comm">Num.mult_comm</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.mult_distr_l">Num.mult_distr_l</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.mult_neutral">Num.mult_neutral</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.mult_le">Num.mult_le</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.not_lt_0_0">Num.not_lt_0_0</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.oppA">Num.oppA</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.plusA">Num.plusA</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.plus_opp">Num.plus_opp</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.plus_assoc">Num.plus_assoc</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.plus_comm">Num.plus_comm</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<a href="Numbers.html#Num.plus_neutral">Num.plus_neutral</a> [in <a href="Numbers.html">Numbers</a>]<br/>
+<br/><br/><a name="axiom_S"></a><h2>S </h2>
+<a href="sequences_AX.html#seq.ssA_args_id">seq.ssA_args_id</a> [in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<br/><br/><hr/>
+<h1>Variable Index</h1>
+<a name="variable_S"></a><h2>S </h2>
+<a href="sequences_AX.html#seq.section_sequences.Hb0S">seq.section_sequences.Hb0S</a> [in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.section_sequences.Hs0">seq.section_sequences.Hs0</a> [in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.section_sequences.b0">seq.section_sequences.b0</a> [in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.section_sequences.s0">seq.section_sequences.s0</a> [in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.section_sequences.Hdec">seq.section_sequences.Hdec</a> [in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<a href="sequences_AX.html#seq.section_sequences.S">seq.section_sequences.S</a> [in <a href="sequences_AX.html">sequences_AX</a>]<br/>
+<br/><br/><hr/>
+<h1>Library Index</h1>
+<a name="library_B"></a><h2>B </h2>
+<a href="Bridges_order.html">Bridges_order</a> <br/>
+<a href="Bridges_order2_AX.html">Bridges_order2_AX</a> <br/>
+<br/><br/><a name="library_E"></a><h2>E </h2>
+<a href="Euler.html">Euler</a> <br/>
+<br/><br/><a name="library_H"></a><h2>H </h2>
+<a href="Heyting_field.html">Heyting_field</a> <br/>
+<a href="HRw.html">HRw</a> <br/>
+<a href="HRwequal.html">HRwequal</a> <br/>
+<a href="HRwgt.html">HRwgt</a> <br/>
+<a href="HRw_spec.html">HRw_spec</a> <br/>
+<br/><br/><a name="library_L"></a><h2>L </h2>
+<a href="LaugwitzSchmieden.html">LaugwitzSchmieden</a> <br/>
+<a href="Ltac.html">Ltac</a> <br/>
+<a href="LUB_spec.html">LUB_spec</a> <br/>
+<a href="LUB_proof_AX.html">LUB_proof_AX</a> <br/>
+<a href="LUB_spec_AX.html">LUB_spec_AX</a> <br/>
+<br/><br/><a name="library_N"></a><h2>N </h2>
+<a href="Numbers.html">Numbers</a> <br/>
+<a href="Numbers_facts.html">Numbers_facts</a> <br/>
+<br/><br/><a name="library_S"></a><h2>S </h2>
+<a href="sequences_AX.html">sequences_AX</a> <br/>
+<br/><br/><a name="library_W"></a><h2>W </h2>
+<a href="w.html">w</a> <br/>
+<a href="w_2n.html">w_2n</a> <br/>
+<a href="w_n2.html">w_n2</a> <br/>
+<a href="w_n.html">w_n</a> <br/>
+<br/><br/><hr/><table>
+<tr>
+<td>Global Index</td>
+<td>A</td>
+<td><a href="index.html#global_B">B</a></td>
+<td>C</td>
+<td><a href="index.html#global_D">D</a></td>
+<td><a href="index.html#global_E">E</a></td>
+<td>F</td>
+<td><a href="index.html#global_G">G</a></td>
+<td><a href="index.html#global_H">H</a></td>
+<td>I</td>
+<td>J</td>
+<td>K</td>
+<td><a href="index.html#global_L">L</a></td>
+<td><a href="index.html#global_M">M</a></td>
+<td><a href="index.html#global_N">N</a></td>
+<td>O</td>
+<td><a href="index.html#global_P">P</a></td>
+<td><a href="index.html#global_Q">Q</a></td>
+<td><a href="index.html#global_R">R</a></td>
+<td><a href="index.html#global_S">S</a></td>
+<td>T</td>
+<td>U</td>
+<td>V</td>
+<td><a href="index.html#global_W">W</a></td>
+<td>X</td>
+<td>Y</td>
+<td><a href="index.html#global_Z">Z</a></td>
+<td>_</td>
+<td>other</td>
+<td>(520 entries)</td>
+</tr>
+<tr>
+<td>Instance Index</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>E</td>
+<td>F</td>
+<td>G</td>
+<td>H</td>
+<td>I</td>
+<td>J</td>
+<td>K</td>
+<td><a href="index.html#instance_L">L</a></td>
+<td><a href="index.html#instance_M">M</a></td>
+<td><a href="index.html#instance_N">N</a></td>
+<td>O</td>
+<td>P</td>
+<td>Q</td>
+<td>R</td>
+<td><a href="index.html#instance_S">S</a></td>
+<td>T</td>
+<td>U</td>
+<td>V</td>
+<td>W</td>
+<td>X</td>
+<td>Y</td>
+<td>Z</td>
+<td>_</td>
+<td>other</td>
+<td>(18 entries)</td>
+</tr>
+<tr>
+<td>Lemma Index</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>E</td>
+<td>F</td>
+<td>G</td>
+<td>H</td>
+<td>I</td>
+<td>J</td>
+<td>K</td>
+<td><a href="index.html#lemma_L">L</a></td>
+<td><a href="index.html#lemma_M">M</a></td>
+<td><a href="index.html#lemma_N">N</a></td>
+<td>O</td>
+<td>P</td>
+<td>Q</td>
+<td>R</td>
+<td><a href="index.html#lemma_S">S</a></td>
+<td>T</td>
+<td>U</td>
+<td>V</td>
+<td>W</td>
+<td>X</td>
+<td>Y</td>
+<td><a href="index.html#lemma_Z">Z</a></td>
+<td>_</td>
+<td>other</td>
+<td>(207 entries)</td>
+</tr>
+<tr>
+<td>Section Index</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>E</td>
+<td>F</td>
+<td>G</td>
+<td>H</td>
+<td>I</td>
+<td>J</td>
+<td>K</td>
+<td>L</td>
+<td>M</td>
+<td>N</td>
+<td>O</td>
+<td>P</td>
+<td>Q</td>
+<td>R</td>
+<td><a href="index.html#section_S">S</a></td>
+<td>T</td>
+<td>U</td>
+<td>V</td>
+<td>W</td>
+<td>X</td>
+<td>Y</td>
+<td>Z</td>
+<td>_</td>
+<td>other</td>
+<td>(1 entry)</td>
+</tr>
+<tr>
+<td>Notation Index</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>E</td>
+<td>F</td>
+<td>G</td>
+<td>H</td>
+<td>I</td>
+<td>J</td>
+<td>K</td>
+<td><a href="index.html#notation_L">L</a></td>
+<td><a href="index.html#notation_M">M</a></td>
+<td><a href="index.html#notation_N">N</a></td>
+<td>O</td>
+<td>P</td>
+<td>Q</td>
+<td>R</td>
+<td>S</td>
+<td>T</td>
+<td>U</td>
+<td>V</td>
+<td>W</td>
+<td>X</td>
+<td>Y</td>
+<td>Z</td>
+<td>_</td>
+<td>other</td>
+<td>(34 entries)</td>
+</tr>
+<tr>
+<td>Definition Index</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td><a href="index.html#definition_D">D</a></td>
+<td><a href="index.html#definition_E">E</a></td>
+<td>F</td>
+<td><a href="index.html#definition_G">G</a></td>
+<td>H</td>
+<td>I</td>
+<td>J</td>
+<td>K</td>
+<td><a href="index.html#definition_L">L</a></td>
+<td><a href="index.html#definition_M">M</a></td>
+<td><a href="index.html#definition_N">N</a></td>
+<td>O</td>
+<td><a href="index.html#definition_P">P</a></td>
+<td><a href="index.html#definition_Q">Q</a></td>
+<td><a href="index.html#definition_R">R</a></td>
+<td><a href="index.html#definition_S">S</a></td>
+<td>T</td>
+<td>U</td>
+<td>V</td>
+<td>W</td>
+<td>X</td>
+<td>Y</td>
+<td>Z</td>
+<td>_</td>
+<td>other</td>
+<td>(91 entries)</td>
+</tr>
+<tr>
+<td>Module Index</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>E</td>
+<td>F</td>
+<td>G</td>
+<td>H</td>
+<td>I</td>
+<td>J</td>
+<td>K</td>
+<td><a href="index.html#module_L">L</a></td>
+<td><a href="index.html#module_M">M</a></td>
+<td><a href="index.html#module_N">N</a></td>
+<td>O</td>
+<td>P</td>
+<td>Q</td>
+<td>R</td>
+<td><a href="index.html#module_S">S</a></td>
+<td>T</td>
+<td>U</td>
+<td>V</td>
+<td>W</td>
+<td>X</td>
+<td>Y</td>
+<td>Z</td>
+<td>_</td>
+<td>other</td>
+<td>(29 entries)</td>
+</tr>
+<tr>
+<td>Axiom Index</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>E</td>
+<td>F</td>
+<td>G</td>
+<td>H</td>
+<td>I</td>
+<td>J</td>
+<td>K</td>
+<td><a href="index.html#axiom_L">L</a></td>
+<td><a href="index.html#axiom_M">M</a></td>
+<td><a href="index.html#axiom_N">N</a></td>
+<td>O</td>
+<td>P</td>
+<td>Q</td>
+<td>R</td>
+<td><a href="index.html#axiom_S">S</a></td>
+<td>T</td>
+<td>U</td>
+<td>V</td>
+<td>W</td>
+<td>X</td>
+<td>Y</td>
+<td>Z</td>
+<td>_</td>
+<td>other</td>
+<td>(114 entries)</td>
+</tr>
+<tr>
+<td>Variable Index</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>E</td>
+<td>F</td>
+<td>G</td>
+<td>H</td>
+<td>I</td>
+<td>J</td>
+<td>K</td>
+<td>L</td>
+<td>M</td>
+<td>N</td>
+<td>O</td>
+<td>P</td>
+<td>Q</td>
+<td>R</td>
+<td><a href="index.html#variable_S">S</a></td>
+<td>T</td>
+<td>U</td>
+<td>V</td>
+<td>W</td>
+<td>X</td>
+<td>Y</td>
+<td>Z</td>
+<td>_</td>
+<td>other</td>
+<td>(6 entries)</td>
+</tr>
+<tr>
+<td>Library Index</td>
+<td>A</td>
+<td><a href="index.html#library_B">B</a></td>
+<td>C</td>
+<td>D</td>
+<td><a href="index.html#library_E">E</a></td>
+<td>F</td>
+<td>G</td>
+<td><a href="index.html#library_H">H</a></td>
+<td>I</td>
+<td>J</td>
+<td>K</td>
+<td><a href="index.html#library_L">L</a></td>
+<td>M</td>
+<td><a href="index.html#library_N">N</a></td>
+<td>O</td>
+<td>P</td>
+<td>Q</td>
+<td>R</td>
+<td><a href="index.html#library_S">S</a></td>
+<td>T</td>
+<td>U</td>
+<td>V</td>
+<td><a href="index.html#library_W">W</a></td>
+<td>X</td>
+<td>Y</td>
+<td>Z</td>
+<td>_</td>
+<td>other</td>
+<td>(20 entries)</td>
+</tr>
+</table>
+<hr/>This page has been generated by <a href="http://coq.inria.fr/">coqdoc</a>
+</div>
+
+</div>
+
+</body>
+</html>

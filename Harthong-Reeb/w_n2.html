@@ -1,0 +1,161 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<link href="coqdoc.css" rel="stylesheet" type="text/css"/>
+<title>w_n2</title>
+</head>
+
+<body>
+
+<div id="page">
+
+<div id="header">
+</div>
+
+<div id="main">
+
+<h1 class="libtitle">Library w_n2</h1>
+
+<div class="code">
+<span class="id" type="keyword">Require</span> <span class="id" type="keyword">Export</span> <a class="idref" href="LaugwitzSchmieden.html#"><span class="id" type="library">LaugwitzSchmieden</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">Module</span> <a name="LSn2"><span class="id" type="module">LSn2</span></a> &lt;: <a class="idref" href="Numbers_facts.html#"><span class="id" type="module">Num_w</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">Include</span> <a class="idref" href="LaugwitzSchmieden.html#"><span class="id" type="module">LS</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">Definition</span> <a name="LSn2.w"><span class="id" type="definition">w</span></a> :<a class="idref" href="w_n2.html#LSn2.A"><span class="id" type="definition">A</span></a> := <span class="id" type="keyword">fun</span> (<span class="id" type="var">n</span>:<a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Datatypes.html#nat"><span class="id" type="inductive">nat</span></a>) ⇒ <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.BinInt.html#Z_of_nat"><span class="id" type="abbreviation">Z_of_nat</span></a> (<a class="idref" href="w_n2.html#n"><span class="id" type="variable">n</span></a><a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Peano.html#:nat_scope:x_'*'_x"><span class="id" type="notation">×</span></a><a class="idref" href="w_n2.html#n"><span class="id" type="variable">n</span></a>).<br/>
+
+<br/>
+<span class="id" type="keyword">Lemma</span> <a name="LSn2.n_n2"><span class="id" type="lemma">n_n2</span></a> : <span class="id" type="keyword">beta</span> <a class="idref" href="LaugwitzSchmieden.html#LS.::x_'<A'_x"><span class="id" type="notation">&lt;</span></a><a class="idref" href="LaugwitzSchmieden.html#LS.::x_'<A'_x"><span class="id" type="notation">A</span></a> <a class="idref" href="w_n2.html#LSn2.w"><span class="id" type="definition">w</span></a>.<br/>
+<span class="id" type="tactic">unfold</span> <span class="id" type="keyword">beta</span>,<a class="idref" href="w_n2.html#LSn2.w"><span class="id" type="definition">w</span></a>; <span class="id" type="var">unfold_intros</span>.<br/>
+<span class="id" type="tactic">∃</span> 2%<span class="id" type="var">nat</span>.<br/>
+<span class="id" type="tactic">intros</span>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.Znat.html#inj_lt"><span class="id" type="definition">inj_lt</span></a>.<br/>
+<span class="id" type="tactic">setoid_replace</span> <span class="id" type="var">n</span> <span class="id" type="keyword">with</span> (<span class="id" type="var">n</span><a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Peano.html#:nat_scope:x_'*'_x"><span class="id" type="notation">×</span></a>1)%<span class="id" type="var">nat</span> <span class="id" type="tactic">at</span> 1 <span class="id" type="tactic">by</span> <span class="id" type="tactic">ring</span>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Arith.Mult.html#mult_lt_compat_l"><span class="id" type="lemma">mult_lt_compat_l</span></a>; <span class="id" type="tactic">omega</span>.<br/>
+<span class="id" type="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" type="keyword">Lemma</span> <a name="LSn2.n_n2bis"><span class="id" type="lemma">n_n2bis</span></a> : <span class="id" type="keyword">∀</span> <span class="id" type="var">n</span>, (<a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.BinInt.html#Z_of_nat"><span class="id" type="abbreviation">Z_of_nat</span></a> <a class="idref" href="w_n2.html#n"><span class="id" type="variable">n</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.BinInt.html#:Z_scope:x_'<='_x"><span class="id" type="notation">≤</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.BinInt.html#Z_of_nat"><span class="id" type="abbreviation">Z_of_nat</span></a> (<a class="idref" href="w_n2.html#n"><span class="id" type="variable">n</span></a><a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Peano.html#:nat_scope:x_'*'_x"><span class="id" type="notation">×</span></a><a class="idref" href="w_n2.html#n"><span class="id" type="variable">n</span></a>))%<span class="id" type="var">Z</span>.<br/>
+<span class="id" type="keyword">Proof</span>.<br/>
+<span class="id" type="tactic">induction</span> <span class="id" type="var">n</span>.<br/>
+<span class="id" type="tactic">simpl</span>; <span class="id" type="tactic">omega</span>.<br/>
+<span class="id" type="tactic">rewrite</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.Znat.html#Nat2Z.inj_mul"><span class="id" type="lemma">Nat2Z.inj_mul</span></a>.<br/>
+<span class="id" type="tactic">setoid_replace</span> (<a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.BinInt.html#Z.of_nat"><span class="id" type="definition">Z.of_nat</span></a> (<a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Datatypes.html#S"><span class="id" type="constructor">S</span></a> <span class="id" type="var">n</span>)) <span class="id" type="keyword">with</span> (<a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.BinInt.html#Z.of_nat"><span class="id" type="definition">Z.of_nat</span></a> (<a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Datatypes.html#S"><span class="id" type="constructor">S</span></a> <span class="id" type="var">n</span>)<a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.BinInt.html#:Z_scope:x_'*'_x"><span class="id" type="notation">×</span></a> 1)%<span class="id" type="var">Z</span> <span class="id" type="tactic">at</span> 1 <span class="id" type="tactic">by</span> <span class="id" type="tactic">ring</span>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.Zorder.html#Zmult_le_compat_l"><span class="id" type="lemma">Zmult_le_compat_l</span></a>.<br/>
+<span class="id" type="tactic">rewrite</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.Znat.html#Nat2Z.inj_succ"><span class="id" type="lemma">Nat2Z.inj_succ</span></a>.<br/>
+<span class="id" type="tactic">omega</span>.<br/>
+<span class="id" type="tactic">omega</span>.<br/>
+<span class="id" type="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" type="keyword">Lemma</span> <a name="LSn2.lim_lt_w"><span class="id" type="lemma">lim_lt_w</span></a> : <span class="id" type="keyword">∀</span> <span class="id" type="var">a</span>:<a class="idref" href="w_n2.html#LSn2.A"><span class="id" type="definition">A</span></a>, <a class="idref" href="w_n2.html#LSn2.lim"><span class="id" type="definition">lim</span></a> <a class="idref" href="w_n2.html#a"><span class="id" type="variable">a</span></a><a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Logic.html#:type_scope:x_'/\'_x"><span class="id" type="notation">∧</span></a> <a class="idref" href="w_n2.html#LSn2.leA"><span class="id" type="definition">leA</span></a> 0 <a class="idref" href="w_n2.html#a"><span class="id" type="variable">a</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Logic.html#:type_scope:x_'->'_x"><span class="id" type="notation">→</span></a> <a class="idref" href="w_n2.html#LSn2.ltA"><span class="id" type="definition">ltA</span></a> <a class="idref" href="w_n2.html#a"><span class="id" type="variable">a</span></a> <a class="idref" href="w_n2.html#LSn2.w"><span class="id" type="definition">w</span></a>.<br/>
+<span class="id" type="keyword">Proof</span>.<br/>
+<span class="id" type="tactic">intros</span>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="w_n2.html#LSn2.lt_le_trans"><span class="id" type="lemma">lt_le_trans</span></a> <span class="id" type="keyword">with</span> <span class="id" type="keyword">beta</span>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="w_n2.html#LSn2.lim_lt_beta"><span class="id" type="lemma">lim_lt_beta</span></a>.<br/>
+<span class="id" type="tactic">assumption</span>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="w_n2.html#LSn2.lt_le"><span class="id" type="lemma">lt_le</span></a>; <span class="id" type="tactic">apply</span> <a class="idref" href="w_n2.html#LSn2.n_n2"><span class="id" type="lemma">n_n2</span></a>.<br/>
+<span class="id" type="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" type="keyword">Lemma</span> <a name="LSn2.ANS3"><span class="id" type="lemma">ANS3</span></a> : <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Logic.html#:type_scope:'~'_x"><span class="id" type="notation">¬</span></a><a class="idref" href="w_n2.html#LSn2.lim"><span class="id" type="definition">lim</span></a> <a class="idref" href="w_n2.html#LSn2.w"><span class="id" type="definition">w</span></a>.<br/>
+<span class="id" type="keyword">Proof</span>.<br/>
+<span class="id" type="tactic">intro</span> <span class="id" type="var">H</span>; <span class="id" type="tactic">unfold</span> <a class="idref" href="w_n2.html#LSn2.lim"><span class="id" type="definition">lim</span></a> <span class="id" type="keyword">in</span> ×.<br/>
+<span class="id" type="tactic">elim</span> <span class="id" type="var">H</span>; <span class="id" type="tactic">clear</span> <span class="id" type="var">H</span>; <span class="id" type="tactic">intros</span> <span class="id" type="var">p</span> (<span class="id" type="var">Hstdp</span>,(<span class="id" type="var">Hle0p</span>,<span class="id" type="var">Hwp</span>)).<br/>
+<span class="id" type="tactic">unfold</span> <a class="idref" href="w_n2.html#LSn2.ltA"><span class="id" type="definition">ltA</span></a>,<a class="idref" href="w_n2.html#LSn2.a0"><span class="id" type="definition">a0</span></a> <span class="id" type="keyword">in</span> ×.<br/>
+<span class="id" type="tactic">elim</span> <span class="id" type="var">Hstdp</span>.<br/>
+<span class="id" type="tactic">intros</span> <span class="id" type="var">b</span> <span class="id" type="var">Hb</span>.<br/>
+<span class="id" type="tactic">elim</span> <span class="id" type="var">Hwp</span>.<br/>
+<span class="id" type="tactic">intros</span> <span class="id" type="var">a</span> <span class="id" type="var">Ha</span>.<br/>
+<span class="id" type="tactic">elim</span> <span class="id" type="var">Hle0p</span>.<br/>
+<span class="id" type="tactic">intros</span> <span class="id" type="var">c</span> <span class="id" type="var">Hc</span>.<br/>
+<span class="id" type="tactic">pose</span> (<span class="id" type="var">px</span>:=<span class="id" type="var">p</span> (<span class="id" type="var">a</span><a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Peano.html#:nat_scope:x_'+'_x"><span class="id" type="notation">+</span></a><span class="id" type="var">b</span><a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Peano.html#:nat_scope:x_'+'_x"><span class="id" type="notation">+</span></a><span class="id" type="var">c</span><a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Peano.html#:nat_scope:x_'+'_x"><span class="id" type="notation">+</span></a>1)%<span class="id" type="var">nat</span>).<br/>
+<span class="id" type="tactic">assert</span> (0<a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.BinInt.html#:Z_scope:x_'<='_x"><span class="id" type="notation">≤</span></a> <span class="id" type="var">px</span>)%<span class="id" type="var">Z</span>.<br/>
+<span class="id" type="tactic">apply</span> <span class="id" type="var">Hc</span>.<br/>
+<span class="id" type="tactic">omega</span>.<br/>
+<span class="id" type="tactic">pose</span> (<span class="id" type="var">x</span>:=(<a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Peano.html#:nat_scope:x_'+'_x"><span class="id" type="notation">(</span></a><a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.BinInt.html#Zabs_nat"><span class="id" type="abbreviation">Zabs_nat</span></a> <span class="id" type="var">px</span><a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Peano.html#:nat_scope:x_'+'_x"><span class="id" type="notation">)+</span></a><span class="id" type="var">a</span><a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Peano.html#:nat_scope:x_'+'_x"><span class="id" type="notation">+</span></a><span class="id" type="var">b</span><a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Peano.html#:nat_scope:x_'+'_x"><span class="id" type="notation">+</span></a><span class="id" type="var">c</span><a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Peano.html#:nat_scope:x_'+'_x"><span class="id" type="notation">+</span></a>1)%<span class="id" type="var">nat</span>).<br/>
+<span class="id" type="tactic">assert</span> ((<a class="idref" href="LaugwitzSchmieden.html#LS.::'|'_x_'|'"><span class="id" type="notation">|</span></a><a class="idref" href="w_n2.html#LSn2.w"><span class="id" type="definition">w</span></a> <a class="idref" href="LaugwitzSchmieden.html#LS.::'|'_x_'|'"><span class="id" type="notation">|</span></a>) (<span class="id" type="var">x</span>) <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.BinInt.html#:Z_scope:x_'<'_x"><span class="id" type="notation">&lt;</span></a> <span class="id" type="var">p</span> (<span class="id" type="var">x</span>))%<span class="id" type="var">Z</span>.<br/>
+<span class="id" type="tactic">apply</span> <span class="id" type="var">Ha</span>.<br/>
+<span class="id" type="tactic">unfold</span> <span class="id" type="var">px</span>,<span class="id" type="var">x</span> <span class="id" type="keyword">in</span> ×.<br/>
+<span class="id" type="tactic">omega</span>.<br/>
+
+<br/>
+<span class="id" type="tactic">assert</span>  ((<a class="idref" href="LaugwitzSchmieden.html#LS.::'|'_x_'|'"><span class="id" type="notation">|</span></a><a class="idref" href="w_n2.html#LSn2.w"><span class="id" type="definition">w</span></a> <a class="idref" href="LaugwitzSchmieden.html#LS.::'|'_x_'|'"><span class="id" type="notation">|</span></a>) (<span class="id" type="var">x</span>) <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.BinInt.html#:Z_scope:x_'>='_x"><span class="id" type="notation">≥</span></a> <span class="id" type="var">p</span> (<span class="id" type="var">x</span>))%<span class="id" type="var">Z</span>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.Zorder.html#Zle_ge"><span class="id" type="abbreviation">Zle_ge</span></a>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.Zorder.html#Zle_trans"><span class="id" type="abbreviation">Zle_trans</span></a> <span class="id" type="keyword">with</span>  (((<a class="idref" href="LaugwitzSchmieden.html#LS.::'|'_x_'|'"><span class="id" type="notation">|</span></a><span class="id" type="keyword">fun</span> <span class="id" type="var">n</span> ⇒ <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.BinInt.html#Z_of_nat"><span class="id" type="abbreviation">Z_of_nat</span></a> <a class="idref" href="w_n2.html#n"><span class="id" type="variable">n</span></a><a class="idref" href="LaugwitzSchmieden.html#LS.::'|'_x_'|'"><span class="id" type="notation">|</span></a>) (<span class="id" type="var">x</span>))%<span class="id" type="var">Z</span>).<br/>
+<span class="id" type="tactic">unfold</span> <a class="idref" href="w_n2.html#LSn2.absA"><span class="id" type="definition">absA</span></a> <span class="id" type="keyword">in</span> ×.<br/>
+<span class="id" type="tactic">unfold</span> <a class="idref" href="w_n2.html#LSn2.w"><span class="id" type="definition">w</span></a>.<br/>
+<span class="id" type="tactic">unfold</span> <span class="id" type="var">x</span>.<br/>
+<span class="id" type="tactic">replace</span> (<span class="id" type="var">p</span> (<a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.BinInt.html#Zabs_nat"><span class="id" type="abbreviation">Zabs_nat</span></a> <span class="id" type="var">px</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Peano.html#:nat_scope:x_'+'_x"><span class="id" type="notation">+</span></a> <span class="id" type="var">a</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Peano.html#:nat_scope:x_'+'_x"><span class="id" type="notation">+</span></a> <span class="id" type="var">b</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Peano.html#:nat_scope:x_'+'_x"><span class="id" type="notation">+</span></a> <span class="id" type="var">c</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Peano.html#:nat_scope:x_'+'_x"><span class="id" type="notation">+</span></a> 1)%<span class="id" type="var">nat</span>)%<span class="id" type="var">Z</span> <span class="id" type="keyword">with</span> <br/>
+(<span class="id" type="var">p</span> (<span class="id" type="var">a</span><a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Peano.html#:nat_scope:x_'+'_x"><span class="id" type="notation">+</span></a><span class="id" type="var">b</span><a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Peano.html#:nat_scope:x_'+'_x"><span class="id" type="notation">+</span></a><span class="id" type="var">c</span><a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Peano.html#:nat_scope:x_'+'_x"><span class="id" type="notation">+</span></a>1)%<span class="id" type="var">nat</span>)%<span class="id" type="var">Z</span>.<br/>
+<span class="id" type="tactic">rewrite</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.Zabs.html#Zabs_eq"><span class="id" type="abbreviation">Zabs_eq</span></a>.<br/>
+<span class="id" type="tactic">replace</span> (<a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.BinInt.html#Zabs_nat"><span class="id" type="abbreviation">Zabs_nat</span></a> <span class="id" type="var">px</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Peano.html#:nat_scope:x_'+'_x"><span class="id" type="notation">+</span></a> <span class="id" type="var">a</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Peano.html#:nat_scope:x_'+'_x"><span class="id" type="notation">+</span></a> <span class="id" type="var">b</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Peano.html#:nat_scope:x_'+'_x"><span class="id" type="notation">+</span></a> <span class="id" type="var">c</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Peano.html#:nat_scope:x_'+'_x"><span class="id" type="notation">+</span></a> 1)%<span class="id" type="var">nat</span> <span class="id" type="keyword">with</span> (<a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.BinInt.html#Zabs_nat"><span class="id" type="abbreviation">Zabs_nat</span></a> (<span class="id" type="var">px</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.BinInt.html#:Z_scope:x_'+'_x"><span class="id" type="notation">+</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.BinInt.html#:Z_scope:x_'+'_x"><span class="id" type="notation">(</span></a><a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.BinInt.html#Z_of_nat"><span class="id" type="abbreviation">Z_of_nat</span></a> (<span class="id" type="var">a</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Peano.html#:nat_scope:x_'+'_x"><span class="id" type="notation">+</span></a> <span class="id" type="var">b</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Peano.html#:nat_scope:x_'+'_x"><span class="id" type="notation">+</span></a> <span class="id" type="var">c</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Peano.html#:nat_scope:x_'+'_x"><span class="id" type="notation">+</span></a> 1)<a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.BinInt.html#:Z_scope:x_'+'_x"><span class="id" type="notation">)</span></a>))%<span class="id" type="var">nat</span>.<br/>
+<span class="id" type="tactic">rewrite</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.Zabs.html#inj_Zabs_nat"><span class="id" type="abbreviation">inj_Zabs_nat</span></a>.<br/>
+<span class="id" type="tactic">rewrite</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.Zabs.html#Zabs_eq"><span class="id" type="abbreviation">Zabs_eq</span></a>.<br/>
+<span class="id" type="tactic">unfold</span> <span class="id" type="var">px</span>.<br/>
+<span class="id" type="tactic">omega</span>.<br/>
+<span class="id" type="tactic">omega</span>.<br/>
+<span class="id" type="tactic">rewrite</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.Zabs.html#Zabs_nat_Zplus"><span class="id" type="abbreviation">Zabs_nat_Zplus</span></a>.<br/>
+<span class="id" type="tactic">rewrite</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.Zabs.html#Zabs_nat_Z_of_nat"><span class="id" type="abbreviation">Zabs_nat_Z_of_nat</span></a>.<br/>
+<span class="id" type="tactic">ring</span>.<br/>
+<span class="id" type="tactic">unfold</span> <span class="id" type="var">px</span>; <span class="id" type="tactic">apply</span> <span class="id" type="var">Hc</span>.<br/>
+<span class="id" type="tactic">omega</span>.<br/>
+<span class="id" type="tactic">solve</span> [<span class="id" type="tactic">auto</span> <span class="id" type="keyword">with</span> <span class="id" type="var">zarith</span>].<br/>
+<span class="id" type="tactic">solve</span> [<span class="id" type="tactic">auto</span> <span class="id" type="keyword">with</span> <span class="id" type="var">zarith</span>].<br/>
+<span class="id" type="tactic">apply</span> <span class="id" type="var">Hb</span>.<br/>
+<span class="id" type="tactic">omega</span>.<br/>
+<span class="id" type="tactic">omega</span>.<br/>
+<span class="id" type="tactic">unfold</span> <a class="idref" href="w_n2.html#LSn2.w"><span class="id" type="definition">w</span></a>, <a class="idref" href="w_n2.html#LSn2.absA"><span class="id" type="definition">absA</span></a>.<br/>
+<span class="id" type="tactic">rewrite</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.BinInt.html#Z.abs_eq"><span class="id" type="lemma">Z.abs_eq</span></a>.<br/>
+<span class="id" type="tactic">rewrite</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.BinInt.html#Z.abs_eq"><span class="id" type="lemma">Z.abs_eq</span></a>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="w_n2.html#LSn2.n_n2bis"><span class="id" type="lemma">n_n2bis</span></a>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.Zorder.html#Zle_0_nat"><span class="id" type="lemma">Zle_0_nat</span></a>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.Zorder.html#Zle_0_nat"><span class="id" type="lemma">Zle_0_nat</span></a>.<br/>
+<span class="id" type="tactic">omega</span>.<br/>
+<span class="id" type="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" type="keyword">Lemma</span> <a name="LSn2.Aw"><span class="id" type="lemma">Aw</span></a> : 0 <a class="idref" href="LaugwitzSchmieden.html#LS.::x_'<A'_x"><span class="id" type="notation">&lt;</span></a><a class="idref" href="LaugwitzSchmieden.html#LS.::x_'<A'_x"><span class="id" type="notation">A</span></a> <a class="idref" href="w_n2.html#LSn2.w"><span class="id" type="definition">w</span></a>.<br/>
+<span class="id" type="keyword">Proof</span>.<br/>
+<span class="id" type="tactic">unfold</span> <a class="idref" href="w_n2.html#LSn2.ltA"><span class="id" type="definition">ltA</span></a>.<br/>
+<span class="id" type="tactic">∃</span> 0%<span class="id" type="var">nat</span>.<br/>
+<span class="id" type="tactic">intros</span>;<span class="id" type="tactic">unfold</span> <a class="idref" href="w_n2.html#LSn2.a0"><span class="id" type="definition">a0</span></a>, <a class="idref" href="w_n2.html#LSn2.w"><span class="id" type="definition">w</span></a>.<br/>
+<span class="id" type="tactic">rewrite</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.Znat.html#Nat2Z.inj_mul"><span class="id" type="lemma">Nat2Z.inj_mul</span></a>.<br/>
+<span class="id" type="tactic">setoid_replace</span> 0%<span class="id" type="var">Z</span> <span class="id" type="keyword">with</span> (<a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.BinInt.html#Z.of_nat"><span class="id" type="definition">Z.of_nat</span></a> <span class="id" type="var">n</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.BinInt.html#:Z_scope:x_'*'_x"><span class="id" type="notation">×</span></a> 0)%<span class="id" type="var">Z</span> <span class="id" type="tactic">by</span> <span class="id" type="tactic">ring</span>.<br/>
+<span class="id" type="tactic">assert</span> (0<a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.BinInt.html#:Z_scope:x_'<'_x"><span class="id" type="notation">&lt;</span></a><a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.BinInt.html#Z.of_nat"><span class="id" type="definition">Z.of_nat</span></a> <span class="id" type="var">n</span>)%<span class="id" type="var">Z</span> <span class="id" type="tactic">by</span> <span class="id" type="tactic">omega</span>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.ZArith.Zorder.html#Zmult_lt_compat_l"><span class="id" type="lemma">Zmult_lt_compat_l</span></a>; <span class="id" type="tactic">assumption</span>.<br/>
+<span class="id" type="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" type="keyword">Lemma</span> <a name="LSn2.div_modw2"><span class="id" type="lemma">div_modw2</span></a> : <span class="id" type="keyword">∀</span> <span class="id" type="var">a</span>, <a class="idref" href="w_n2.html#LSn2.w"><span class="id" type="definition">w</span></a><a class="idref" href="LaugwitzSchmieden.html#LS.::x_'*'_x"><span class="id" type="notation">*(</span></a><a class="idref" href="w_n2.html#a"><span class="id" type="variable">a</span></a><a class="idref" href="LaugwitzSchmieden.html#LS.::x_'/'_x"><span class="id" type="notation">/</span></a><a class="idref" href="w_n2.html#LSn2.w"><span class="id" type="definition">w</span></a><a class="idref" href="LaugwitzSchmieden.html#LS.::x_'*'_x"><span class="id" type="notation">)</span></a> <a class="idref" href="LaugwitzSchmieden.html#LS.::x_'=A'_x"><span class="id" type="notation">=</span></a><a class="idref" href="LaugwitzSchmieden.html#LS.::x_'=A'_x"><span class="id" type="notation">A</span></a> <a class="idref" href="w_n2.html#a"><span class="id" type="variable">a</span></a> <a class="idref" href="LaugwitzSchmieden.html#LS.::x_'+'_x"><span class="id" type="notation">+</span></a> <a class="idref" href="LaugwitzSchmieden.html#LS.::'-'_x"><span class="id" type="notation">-</span></a> <a class="idref" href="LaugwitzSchmieden.html#LS.::'-'_x"><span class="id" type="notation">(</span></a><a class="idref" href="w_n2.html#a"><span class="id" type="variable">a</span></a> <a class="idref" href="LaugwitzSchmieden.html#LS.::x_'mod%'_x"><span class="id" type="notation">mod</span></a><a class="idref" href="LaugwitzSchmieden.html#LS.::x_'mod%'_x"><span class="id" type="notation">%</span></a> <a class="idref" href="w_n2.html#LSn2.w"><span class="id" type="definition">w</span></a><a class="idref" href="LaugwitzSchmieden.html#LS.::'-'_x"><span class="id" type="notation">)</span></a>.<br/>
+<span class="id" type="keyword">Proof</span>.<br/>
+<span class="id" type="tactic">intros</span>; <span class="id" type="tactic">apply</span> <a class="idref" href="w_n2.html#LSn2.div_mod2"><span class="id" type="lemma">div_mod2</span></a>.<br/>
+<span class="id" type="tactic">left</span>; <span class="id" type="tactic">apply</span> <a class="idref" href="w_n2.html#LSn2.Aw"><span class="id" type="lemma">Aw</span></a>.<br/>
+<span class="id" type="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" type="keyword">Lemma</span> <a name="LSn2.div_modw3"><span class="id" type="lemma">div_modw3</span></a> : <span class="id" type="keyword">∀</span> <span class="id" type="var">a</span>, <a class="idref" href="LaugwitzSchmieden.html#LS.::'|'_x_'|'"><span class="id" type="notation">|(</span></a><a class="idref" href="w_n2.html#a"><span class="id" type="variable">a</span></a> <a class="idref" href="LaugwitzSchmieden.html#LS.::x_'mod%'_x"><span class="id" type="notation">mod</span></a><a class="idref" href="LaugwitzSchmieden.html#LS.::x_'mod%'_x"><span class="id" type="notation">%</span></a> <a class="idref" href="w_n2.html#LSn2.w"><span class="id" type="definition">w</span></a><a class="idref" href="LaugwitzSchmieden.html#LS.::'|'_x_'|'"><span class="id" type="notation">)|</span></a> <a class="idref" href="LaugwitzSchmieden.html#LS.::x_'<A'_x"><span class="id" type="notation">&lt;</span></a><a class="idref" href="LaugwitzSchmieden.html#LS.::x_'<A'_x"><span class="id" type="notation">A</span></a> <a class="idref" href="w_n2.html#LSn2.w"><span class="id" type="definition">w</span></a>.<br/>
+<span class="id" type="keyword">Proof</span>.<br/>
+<span class="id" type="tactic">intros</span>; <span class="id" type="tactic">apply</span> <a class="idref" href="w_n2.html#LSn2.div_mod3"><span class="id" type="lemma">div_mod3</span></a>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="w_n2.html#LSn2.Aw"><span class="id" type="lemma">Aw</span></a>.<br/>
+<span class="id" type="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" type="keyword">End</span> <a class="idref" href="w_n2.html#"><span class="id" type="module">LSn2</span></a>.<br/>
+</div>
+</div>
+
+<div id="footer">
+<hr/><a href="index.html">Index</a><hr/>This page has been generated by <a href="http://coq.inria.fr/">coqdoc</a>
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<link href="coqdoc.css" rel="stylesheet" type="text/css"/>
+<title>HRw</title>
+</head>
+
+<body>
+
+<div id="page">
+
+<div id="header">
+</div>
+
+<div id="main">
+
+<h1 class="libtitle">Library HRw</h1>
+
+<div class="code">
+<span class="id" type="keyword">Require</span> <span class="id" type="keyword">Export</span> <a class="idref" href="Numbers_facts.html#"><span class="id" type="library">Numbers_facts</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">Module</span> <a name="mHRw"><span class="id" type="module">mHRw</span></a> (<span class="id" type="var">N</span>:<a class="idref" href="Numbers_facts.html#"><span class="id" type="module">Num_w</span></a>).<br/>
+
+<br/>
+<span class="id" type="keyword">Import</span> <span class="id" type="var">N</span>.<br/>
+
+<br/>
+<span class="id" type="keyword">Definition</span> <a name="mHRw.P"><span class="id" type="definition">P</span></a> := <span class="id" type="keyword">fun</span> (<span class="id" type="var">x</span>:<a class="idref" href="HRw.html#N.A"><span class="id" type="axiom">A</span></a>) ⇒ <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Logic.html#:type_scope:'exists'_x_'..'_x_','_x"><span class="id" type="notation">∃</span></a> <span class="id" type="var">n</span>:<a class="idref" href="HRw.html#N.A"><span class="id" type="axiom">A</span></a><a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Logic.html#:type_scope:'exists'_x_'..'_x_','_x"><span class="id" type="notation">,</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Logic.html#:type_scope:'exists'_x_'..'_x_','_x"><span class="id" type="notation">(</span></a><a class="idref" href="HRw.html#N.lim"><span class="id" type="axiom">lim</span></a> <a class="idref" href="HRw.html#n"><span class="id" type="variable">n</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Logic.html#:type_scope:x_'/\'_x"><span class="id" type="notation">∧</span></a> 0 <a class="idref" href="Numbers.html#Num.::x_'<'_x"><span class="id" type="notation">&lt;</span></a> <a class="idref" href="HRw.html#n"><span class="id" type="variable">n</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Logic.html#:type_scope:x_'/\'_x"><span class="id" type="notation">∧</span></a>  <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Logic.html#:type_scope:x_'/\'_x"><span class="id" type="notation">(</span></a><a class="idref" href="Numbers.html#Num.::'|'_x_'|'"><span class="id" type="notation">|</span></a><a class="idref" href="HRw.html#x"><span class="id" type="variable">x</span></a><a class="idref" href="Numbers.html#Num.::'|'_x_'|'"><span class="id" type="notation">|</span></a> <a class="idref" href="Numbers.html#Num.::x_'<='_x"><span class="id" type="notation">≤</span></a> <a class="idref" href="HRw.html#n"><span class="id" type="variable">n</span></a><a class="idref" href="Numbers.html#Num.::x_'*'_x"><span class="id" type="notation">×</span></a><a class="idref" href="HRw.html#N.w"><span class="id" type="axiom">w</span></a><a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Logic.html#:type_scope:x_'/\'_x"><span class="id" type="notation">)</span></a><a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Logic.html#:type_scope:'exists'_x_'..'_x_','_x"><span class="id" type="notation">)</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">Definition</span> <a name="mHRw.HRw"><span class="id" type="definition">HRw</span></a> := <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Specif.html#:type_scope:'{'_x_':'_x_'|'_x_'}'"><span class="id" type="notation">{</span></a><span class="id" type="var">x</span><a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Specif.html#:type_scope:'{'_x_':'_x_'|'_x_'}'"><span class="id" type="notation">:</span></a><a class="idref" href="HRw.html#N.A"><span class="id" type="axiom">A</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Specif.html#:type_scope:'{'_x_':'_x_'|'_x_'}'"><span class="id" type="notation">|</span></a> <a class="idref" href="HRw.html#mHRw.P"><span class="id" type="definition">P</span></a> <span class="id" type="var">x</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Specif.html#:type_scope:'{'_x_':'_x_'|'_x_'}'"><span class="id" type="notation">}</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">Lemma</span> <a name="mHRw.HRw_P"><span class="id" type="lemma">HRw_P</span></a> : <span class="id" type="keyword">∀</span> <span class="id" type="var">x</span>:<a class="idref" href="HRw.html#mHRw.HRw"><span class="id" type="definition">HRw</span></a>, <a class="idref" href="HRw.html#mHRw.P"><span class="id" type="definition">P</span></a> (<a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Specif.html#proj1_sig"><span class="id" type="definition">proj1_sig</span></a> <a class="idref" href="HRw.html#x"><span class="id" type="variable">x</span></a>).<br/>
+<span class="id" type="keyword">Proof</span>.<br/>
+<span class="id" type="tactic">intros</span> <span class="id" type="var">x</span>; <span class="id" type="tactic">case</span> <span class="id" type="var">x</span>.<br/>
+<span class="id" type="tactic">simpl</span>; <span class="id" type="tactic">trivial</span>.<br/>
+<span class="id" type="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" type="keyword">Lemma</span> <a name="mHRw.P0"><span class="id" type="lemma">P0</span></a> : <a class="idref" href="HRw.html#mHRw.P"><span class="id" type="definition">P</span></a> 0.<br/>
+<span class="id" type="keyword">Proof</span>.<br/>
+<span class="id" type="tactic">unfold</span> <a class="idref" href="HRw.html#mHRw.P"><span class="id" type="definition">P</span></a>.<br/>
+<span class="id" type="tactic">∃</span> 1.<br/>
+<span class="id" type="tactic">split</span>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="HRw.html#N.ANS1"><span class="id" type="axiom">ANS1</span></a>.<br/>
+<span class="id" type="tactic">split</span>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="HRw.html#N.lt_0_1"><span class="id" type="axiom">lt_0_1</span></a>.<br/>
+<span class="id" type="tactic">rewrite</span> <a class="idref" href="HRw.html#N.mult_neutral"><span class="id" type="axiom">mult_neutral</span></a>.<br/>
+<span class="id" type="tactic">rewrite</span> <a class="idref" href="HRw.html#N.abs_pos_val"><span class="id" type="axiom">abs_pos_val</span></a>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="HRw.html#N.lt_le"><span class="id" type="axiom">lt_le</span></a>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="HRw.html#N.Aw"><span class="id" type="axiom">Aw</span></a>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="HRw.html#N.le_refl"><span class="id" type="axiom">le_refl</span></a>.<br/>
+<span class="id" type="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" type="keyword">Definition</span> <a name="mHRw.HRw0"><span class="id" type="definition">HRw0</span></a> : <a class="idref" href="HRw.html#mHRw.HRw"><span class="id" type="definition">HRw</span></a>.<br/>
+<span class="id" type="tactic">∃</span> 0.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="HRw.html#mHRw.P0"><span class="id" type="lemma">P0</span></a>.<br/>
+<span class="id" type="keyword">Defined</span>.<br/>
+
+<br/>
+<span class="id" type="keyword">Lemma</span> <a name="mHRw.P1"><span class="id" type="lemma">P1</span></a> : <a class="idref" href="HRw.html#mHRw.P"><span class="id" type="definition">P</span></a> 1.<br/>
+<span class="id" type="keyword">Proof</span>.<br/>
+<span class="id" type="tactic">unfold</span> <a class="idref" href="HRw.html#mHRw.P"><span class="id" type="definition">P</span></a>.<br/>
+<span class="id" type="tactic">∃</span> 1.<br/>
+<span class="id" type="tactic">split</span>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="HRw.html#N.ANS1"><span class="id" type="axiom">ANS1</span></a>.<br/>
+<span class="id" type="tactic">split</span>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="HRw.html#N.lt_0_1"><span class="id" type="axiom">lt_0_1</span></a>.<br/>
+<span class="id" type="tactic">rewrite</span> <a class="idref" href="HRw.html#N.mult_neutral"><span class="id" type="axiom">mult_neutral</span></a>.<br/>
+<span class="id" type="tactic">rewrite</span> <a class="idref" href="HRw.html#N.abs_pos_val"><span class="id" type="axiom">abs_pos_val</span></a>.<br/>
+<span class="id" type="tactic">setoid_replace</span> 1 <span class="id" type="keyword">with</span> (0<a class="idref" href="Numbers.html#Num.::x_'+'_x"><span class="id" type="notation">+</span></a>1) <span class="id" type="tactic">by</span> <span class="id" type="tactic">ring</span>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="HRw.html#N.lt_le_2"><span class="id" type="axiom">lt_le_2</span></a>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="HRw.html#N.Aw"><span class="id" type="axiom">Aw</span></a>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="HRw.html#N.lt_le"><span class="id" type="axiom">lt_le</span></a>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="HRw.html#N.lt_0_1"><span class="id" type="axiom">lt_0_1</span></a>.<br/>
+<span class="id" type="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" type="keyword">Definition</span> <a name="mHRw.HRw1_small"><span class="id" type="definition">HRw1_small</span></a> : <a class="idref" href="HRw.html#mHRw.HRw"><span class="id" type="definition">HRw</span></a>.<br/>
+<span class="id" type="tactic">∃</span> 1.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="HRw.html#mHRw.P1"><span class="id" type="lemma">P1</span></a>.<br/>
+<span class="id" type="keyword">Defined</span>.<br/>
+
+<br/>
+<span class="id" type="keyword">Lemma</span> <a name="mHRw.Pw"><span class="id" type="lemma">Pw</span></a> : <a class="idref" href="HRw.html#mHRw.P"><span class="id" type="definition">P</span></a> <a class="idref" href="HRw.html#N.w"><span class="id" type="axiom">w</span></a>.<br/>
+<span class="id" type="keyword">Proof</span>.<br/>
+<span class="id" type="tactic">unfold</span> <a class="idref" href="HRw.html#mHRw.P"><span class="id" type="definition">P</span></a>.<br/>
+<span class="id" type="tactic">∃</span> 1.<br/>
+<span class="id" type="tactic">split</span>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="HRw.html#N.ANS1"><span class="id" type="axiom">ANS1</span></a>.<br/>
+<span class="id" type="tactic">split</span>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="HRw.html#N.lt_0_1"><span class="id" type="axiom">lt_0_1</span></a>.<br/>
+<span class="id" type="tactic">rewrite</span> <a class="idref" href="HRw.html#N.abs_pos_val"><span class="id" type="axiom">abs_pos_val</span></a>.<br/>
+<span class="id" type="tactic">setoid_replace</span> (1<a class="idref" href="Numbers.html#Num.::x_'*'_x"><span class="id" type="notation">×</span></a><a class="idref" href="HRw.html#N.w"><span class="id" type="axiom">w</span></a>) <span class="id" type="keyword">with</span> <a class="idref" href="HRw.html#N.w"><span class="id" type="axiom">w</span></a> <span class="id" type="tactic">by</span> <span class="id" type="tactic">ring</span>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="HRw.html#N.le_refl"><span class="id" type="axiom">le_refl</span></a>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="HRw.html#N.lt_le"><span class="id" type="axiom">lt_le</span></a>; <span class="id" type="tactic">apply</span> <a class="idref" href="HRw.html#N.Aw"><span class="id" type="axiom">Aw</span></a>.<br/>
+<span class="id" type="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" type="keyword">Definition</span> <a name="mHRw.HRw1"><span class="id" type="definition">HRw1</span></a> : <a class="idref" href="HRw.html#mHRw.HRw"><span class="id" type="definition">HRw</span></a>.<br/>
+<span class="id" type="tactic">∃</span> <a class="idref" href="HRw.html#N.w"><span class="id" type="axiom">w</span></a>.<br/>
+<span class="id" type="tactic">apply</span> <a class="idref" href="HRw.html#mHRw.Pw"><span class="id" type="lemma">Pw</span></a>.<br/>
+<span class="id" type="keyword">Defined</span>.<br/>
+
+<br/>
+<span class="id" type="keyword">End</span> <a class="idref" href="HRw.html#"><span class="id" type="module">mHRw</span></a>.<br/>
+</div>
+</div>
+
+<div id="footer">
+<hr/><a href="index.html">Index</a><hr/>This page has been generated by <a href="http://coq.inria.fr/">coqdoc</a>
+</div>
+
+</div>
+
+</body>
+</html>

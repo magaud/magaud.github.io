@@ -1,0 +1,39 @@
+<title>Harthong-Reeb in Coq</title>
+</head>
+<body text="#0000FF" bgcolor="#FFFFFF" link="#009900" vlink="#FF6600" alink="#990000" background="../back-c.gif">
+
+
+
+<center><h1>Formalizing a Discrete Model of the Continuum in Coq from a Discrete Geometry Perspective</h1></center>
+<hr>
+<ul>
+<li>
+Authors: <a href="http://dpt-info.u-strasbg.fr/~magaud">Nicolas Magaud</a>, <a href="http://agathechollet.ozazar.org/">Agathe Chollet</a> 
+and <a href="http://www.sic.sp2mi.univ-poitiers.fr/fuchs/">Laurent Fuchs</a><p>
+
+<li> Paper : <a href="magaud-chollet-fuchs.pdf">Formalizing a Discrete Model of the Continuum in Coq from a Discrete Geometry Perspective</a> (submitted) <p>
+<li> Formal Proofs in Coq (<a href="toc.html">table of contents</a>) - works with coq8.4pl2 (May 2013)<p>
+<ul>
+<li> <a href="Ltac.html">Ltac.v</a> defines some basic tactics to prove properties of Laugwitz-Schmieden integers.  <p>
+<li> <a href="Numbers.html">Numbers.v</a>, <a href="Numbers_facts.html">Numbers_facts.v</a> and <a href="LaugwitzSchmieden.html">LaugwitzSchmieden.v</a> describe (and implement) the (non-standard) integers used to build the Harthong-Reeb line.<p>
+<li> <a href="HRw.html">HRw.v</a>, <a href="HRwequal.html">HRwequal.v</a>, <a href="HRwgt.html">HRwgt.v</a>, <a href="HRw_spec.html">HRw_spec.v</a> describe the construction of the Harthong-Reeb line (HRw). <p>
+<li> <a href="Heyting_field.html">Heyting_field.v</a>, <a href="Bridges_order.html">Bridges_order.v</a> and <a href="Bridges_order2.html">Bridges_order2.v</a> deal with proving that Bridges' axioms hold. <p>
+<li> <a href="LUB_spec.html">LUB_spec.v</a>, <a href="sequences.html">sequences.v</a> and <a href="LUB_proof.html">LUB_proof.v</a> deal with the proof of the least upper bound (LUB) principle. <p>
+<li> <a href="w_n.html">w_n.v</a>, <a href="w_2n.html">w_2n.v</a>, <a href="w_n2.html">w_n2.v</a>,  deal with different choices for the non-limited number w. It is represented as a sequence (w_n), which is either w_n=n, or w_n=2^n or w_n=n^2. <p>
+<li> <a href="Euler.html">Euler.v</a> implements the arithmetization scheme which allows to compute continuous functions using the extracted Ocaml code. <p>
+</ul>
+
+<li>Improvements (w.r.t. the above-mentionned paper)<p>
+
+<ul>
+<li> Equality on A (==) is not Leibnitz equality any more. This allows to implement it on Laugwitz-Schmieden numbers as follows :<br>
+Definition equalA x y := exists N:nat, forall n:nat, n>N -> (u n) < (v n).<p>
+
+<li> All parameters (operations and axioms) in <a href="Numbers.html">Numbers.v</a> and <a href="Numbers_facts.html">Numbers_facts.v</a> are implemented 
+using Laugwitz-Schmieden numbers in <a href="LaugwitzSchmieden.html">LaugwitzSchmieden.v</a>.<p>
+<li> Extraction is upgraded to be compatible with Coq8.4pl2.
+</ul>
+</ul>
+<p>
+<hr>
+

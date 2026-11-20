@@ -1,0 +1,148 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<link href="coqdoc.css" rel="stylesheet" type="text/css"/>
+<title>Numbers_facts</title>
+</head>
+
+<body>
+
+<div id="page">
+
+<div id="header">
+</div>
+
+<div id="main">
+
+<h1 class="libtitle">Library Numbers_facts</h1>
+
+<div class="code">
+<span class="id" type="keyword">Require</span> <span class="id" type="keyword">Export</span> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Setoids.Setoid.html#"><span class="id" type="library">Setoid</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.setoid_ring.Ring.html#"><span class="id" type="library">Ring</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.setoid_ring.Ring_theory.html#"><span class="id" type="library">Ring_theory</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Classes.Morphisms.html#"><span class="id" type="library">Morphisms</span></a>.<br/>
+<span class="id" type="keyword">Require</span> <span class="id" type="keyword">Export</span> <a class="idref" href="Numbers.html#"><span class="id" type="library">Numbers</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">Module</span> <span class="id" type="keyword">Type</span> <a name="Num_facts"><span class="id" type="module">Num_facts</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">Include</span> <a class="idref" href="Numbers.html#"><span class="id" type="module">Num</span></a>.<br/>
+
+<br/>
+
+<br/>
+<span class="id" type="keyword">Instance</span> <a name="Num_facts.equalA_equiv"><span class="id" type="instance">equalA_equiv</span></a> : <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Classes.RelationClasses.html#Equivalence"><span class="id" type="class">Equivalence</span></a> <a class="idref" href="Numbers_facts.html#Num_facts.equalA"><span class="id" type="axiom">equalA</span></a>.<br/>
+<span class="id" type="keyword">Proof</span>.<br/>
+<span class="id" type="tactic">split</span>; <span class="id" type="tactic">red</span>; [<span class="id" type="tactic">apply</span> <a class="idref" href="Numbers_facts.html#Num_facts.equalA_refl"><span class="id" type="axiom">equalA_refl</span></a> | <span class="id" type="tactic">apply</span> <a class="idref" href="Numbers_facts.html#Num_facts.equalA_sym"><span class="id" type="axiom">equalA_sym</span></a> | <span class="id" type="tactic">apply</span> <a class="idref" href="Numbers_facts.html#Num_facts.equalA_trans"><span class="id" type="axiom">equalA_trans</span></a> ].<br/>
+<span class="id" type="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" type="keyword">Parameter</span> <a name="Num_facts.plusA_morphism"><span class="id" type="axiom">plusA_morphism</span></a> : <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Classes.Morphisms.html#Proper"><span class="id" type="class">Proper</span></a> (<a class="idref" href="Numbers_facts.html#Num_facts.equalA"><span class="id" type="axiom">equalA</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Classes.Morphisms.html#ProperNotations.:signature_scope:x_'==>'_x"><span class="id" type="notation">==&gt;</span></a> <a class="idref" href="Numbers_facts.html#Num_facts.equalA"><span class="id" type="axiom">equalA</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Classes.Morphisms.html#ProperNotations.:signature_scope:x_'==>'_x"><span class="id" type="notation">==&gt;</span></a> <a class="idref" href="Numbers_facts.html#Num_facts.equalA"><span class="id" type="axiom">equalA</span></a>) <a class="idref" href="Numbers_facts.html#Num_facts.plusA"><span class="id" type="axiom">plusA</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">Parameter</span> <a name="Num_facts.oppA_morphism"><span class="id" type="axiom">oppA_morphism</span></a> : <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Classes.Morphisms.html#Proper"><span class="id" type="class">Proper</span></a> (<a class="idref" href="Numbers_facts.html#Num_facts.equalA"><span class="id" type="axiom">equalA</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Classes.Morphisms.html#ProperNotations.:signature_scope:x_'==>'_x"><span class="id" type="notation">==&gt;</span></a> <a class="idref" href="Numbers_facts.html#Num_facts.equalA"><span class="id" type="axiom">equalA</span></a>) <a class="idref" href="Numbers_facts.html#Num_facts.oppA"><span class="id" type="axiom">oppA</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">Parameter</span> <a name="Num_facts.multA_morphism"><span class="id" type="axiom">multA_morphism</span></a> : <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Classes.Morphisms.html#Proper"><span class="id" type="class">Proper</span></a> (<a class="idref" href="Numbers_facts.html#Num_facts.equalA"><span class="id" type="axiom">equalA</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Classes.Morphisms.html#ProperNotations.:signature_scope:x_'==>'_x"><span class="id" type="notation">==&gt;</span></a> <a class="idref" href="Numbers_facts.html#Num_facts.equalA"><span class="id" type="axiom">equalA</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Classes.Morphisms.html#ProperNotations.:signature_scope:x_'==>'_x"><span class="id" type="notation">==&gt;</span></a> <a class="idref" href="Numbers_facts.html#Num_facts.equalA"><span class="id" type="axiom">equalA</span></a>) <a class="idref" href="Numbers_facts.html#Num_facts.multA"><span class="id" type="axiom">multA</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">Parameter</span> <a name="Num_facts.absA_morphism"><span class="id" type="axiom">absA_morphism</span></a> : <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Classes.Morphisms.html#Proper"><span class="id" type="class">Proper</span></a> (<a class="idref" href="Numbers_facts.html#Num_facts.equalA"><span class="id" type="axiom">equalA</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Classes.Morphisms.html#ProperNotations.:signature_scope:x_'==>'_x"><span class="id" type="notation">==&gt;</span></a> <a class="idref" href="Numbers_facts.html#Num_facts.equalA"><span class="id" type="axiom">equalA</span></a>) <a class="idref" href="Numbers_facts.html#Num_facts.absA"><span class="id" type="axiom">absA</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">Parameter</span> <a name="Num_facts.leA_morphism"><span class="id" type="axiom">leA_morphism</span></a> : <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Classes.Morphisms.html#Proper"><span class="id" type="class">Proper</span></a> (<a class="idref" href="Numbers_facts.html#Num_facts.equalA"><span class="id" type="axiom">equalA</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Classes.Morphisms.html#ProperNotations.:signature_scope:x_'==>'_x"><span class="id" type="notation">==&gt;</span></a> <a class="idref" href="Numbers_facts.html#Num_facts.equalA"><span class="id" type="axiom">equalA</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Classes.Morphisms.html#ProperNotations.:signature_scope:x_'==>'_x"><span class="id" type="notation">==&gt;</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Logic.html#iff"><span class="id" type="definition">Logic.iff</span></a>) <a class="idref" href="Numbers_facts.html#Num_facts.leA"><span class="id" type="axiom">leA</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">Parameter</span> <a name="Num_facts.ltA_morphism"><span class="id" type="axiom">ltA_morphism</span></a> : <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Classes.Morphisms.html#Proper"><span class="id" type="class">Proper</span></a> (<a class="idref" href="Numbers_facts.html#Num_facts.equalA"><span class="id" type="axiom">equalA</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Classes.Morphisms.html#ProperNotations.:signature_scope:x_'==>'_x"><span class="id" type="notation">==&gt;</span></a> <a class="idref" href="Numbers_facts.html#Num_facts.equalA"><span class="id" type="axiom">equalA</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Classes.Morphisms.html#ProperNotations.:signature_scope:x_'==>'_x"><span class="id" type="notation">==&gt;</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Logic.html#iff"><span class="id" type="definition">Logic.iff</span></a>) <a class="idref" href="Numbers_facts.html#Num_facts.ltA"><span class="id" type="axiom">ltA</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">Parameter</span> <a name="Num_facts.divA_morphism"><span class="id" type="axiom">divA_morphism</span></a> : <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Classes.Morphisms.html#Proper"><span class="id" type="class">Proper</span></a> (<a class="idref" href="Numbers_facts.html#Num_facts.equalA"><span class="id" type="axiom">equalA</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Classes.Morphisms.html#ProperNotations.:signature_scope:x_'==>'_x"><span class="id" type="notation">==&gt;</span></a> <a class="idref" href="Numbers_facts.html#Num_facts.equalA"><span class="id" type="axiom">equalA</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Classes.Morphisms.html#ProperNotations.:signature_scope:x_'==>'_x"><span class="id" type="notation">==&gt;</span></a> <a class="idref" href="Numbers_facts.html#Num_facts.equalA"><span class="id" type="axiom">equalA</span></a>) <a class="idref" href="Numbers_facts.html#Num_facts.divA"><span class="id" type="axiom">divA</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">Parameter</span> <a name="Num_facts.modA_morphism"><span class="id" type="axiom">modA_morphism</span></a> : <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Classes.Morphisms.html#Proper"><span class="id" type="class">Proper</span></a> (<a class="idref" href="Numbers_facts.html#Num_facts.equalA"><span class="id" type="axiom">equalA</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Classes.Morphisms.html#ProperNotations.:signature_scope:x_'==>'_x"><span class="id" type="notation">==&gt;</span></a> <a class="idref" href="Numbers_facts.html#Num_facts.equalA"><span class="id" type="axiom">equalA</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Classes.Morphisms.html#ProperNotations.:signature_scope:x_'==>'_x"><span class="id" type="notation">==&gt;</span></a> <a class="idref" href="Numbers_facts.html#Num_facts.equalA"><span class="id" type="axiom">equalA</span></a>) <a class="idref" href="Numbers_facts.html#Num_facts.modA"><span class="id" type="axiom">modA</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">Parameter</span> <a name="Num_facts.lim_morphism"><span class="id" type="axiom">lim_morphism</span></a> : <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Classes.Morphisms.html#Proper"><span class="id" type="class">Proper</span></a> (<a class="idref" href="Numbers_facts.html#Num_facts.equalA"><span class="id" type="axiom">equalA</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Classes.Morphisms.html#ProperNotations.:signature_scope:x_'==>'_x"><span class="id" type="notation">==&gt;</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Logic.html#iff"><span class="id" type="definition">Logic.iff</span></a>) <a class="idref" href="Numbers_facts.html#Num_facts.lim"><span class="id" type="axiom">lim</span></a>.<br/>
+
+<br/>
+
+<br/>
+<span class="id" type="keyword">Definition</span> <a name="Num_facts.minusA"><span class="id" type="definition">minusA</span></a> (<span class="id" type="var">x</span> <span class="id" type="var">y</span>:<a class="idref" href="Numbers_facts.html#Num_facts.A"><span class="id" type="axiom">A</span></a>) := <a class="idref" href="Numbers_facts.html#Num_facts.plusA"><span class="id" type="axiom">plusA</span></a> <a class="idref" href="Numbers_facts.html#x"><span class="id" type="variable">x</span></a> (<a class="idref" href="Numbers_facts.html#Num_facts.oppA"><span class="id" type="axiom">oppA</span></a> <a class="idref" href="Numbers_facts.html#y"><span class="id" type="variable">y</span></a>).<br/>
+<span class="id" type="keyword">Definition</span> <a name="Num_facts.Radd_0_l"><span class="id" type="definition">Radd_0_l</span></a> := <a class="idref" href="Numbers_facts.html#Num_facts.plus_neutral"><span class="id" type="axiom">plus_neutral</span></a>.<br/>
+<span class="id" type="keyword">Definition</span> <a name="Num_facts.Radd_comm"><span class="id" type="definition">Radd_comm</span></a> := <a class="idref" href="Numbers_facts.html#Num_facts.plus_comm"><span class="id" type="axiom">plus_comm</span></a>.<br/>
+<span class="id" type="keyword">Definition</span> <a name="Num_facts.Radd_assoc"><span class="id" type="definition">Radd_assoc</span></a> :=<a class="idref" href="Numbers_facts.html#Num_facts.plus_assoc"><span class="id" type="axiom">plus_assoc</span></a>.<br/>
+<span class="id" type="keyword">Definition</span> <a name="Num_facts.Rmul_1_l"><span class="id" type="definition">Rmul_1_l</span></a> :=<a class="idref" href="Numbers_facts.html#Num_facts.mult_neutral"><span class="id" type="axiom">mult_neutral</span></a>.<br/>
+<span class="id" type="keyword">Definition</span> <a name="Num_facts.Rmul_comm"><span class="id" type="definition">Rmul_comm</span></a> :=<a class="idref" href="Numbers_facts.html#Num_facts.mult_comm"><span class="id" type="axiom">mult_comm</span></a>.<br/>
+<span class="id" type="keyword">Definition</span> <a name="Num_facts.Rmul_assoc"><span class="id" type="definition">Rmul_assoc</span></a> := <a class="idref" href="Numbers_facts.html#Num_facts.mult_assoc"><span class="id" type="axiom">mult_assoc</span></a>.<br/>
+<span class="id" type="keyword">Definition</span> <a name="Num_facts.Rdistr_l"><span class="id" type="definition">Rdistr_l</span></a> := <a class="idref" href="Numbers_facts.html#Num_facts.mult_distr_l"><span class="id" type="axiom">mult_distr_l</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">Lemma</span> <a name="Num_facts.Rsub_def"><span class="id" type="lemma">Rsub_def</span></a> : <span class="id" type="keyword">∀</span> <span class="id" type="var">x</span> <span class="id" type="var">y</span> : <a class="idref" href="Numbers_facts.html#Num_facts.A"><span class="id" type="axiom">A</span></a>, <a class="idref" href="Numbers.html#Num.::x_'=='_x"><span class="id" type="notation">(</span></a><a class="idref" href="Numbers_facts.html#Num_facts.minusA"><span class="id" type="definition">minusA</span></a> <a class="idref" href="Numbers_facts.html#x"><span class="id" type="variable">x</span></a> <a class="idref" href="Numbers_facts.html#y"><span class="id" type="variable">y</span></a><a class="idref" href="Numbers.html#Num.::x_'=='_x"><span class="id" type="notation">)</span></a> <a class="idref" href="Numbers.html#Num.::x_'=='_x"><span class="id" type="notation">==</span></a> <a class="idref" href="Numbers.html#Num.::x_'=='_x"><span class="id" type="notation">(</span></a><a class="idref" href="Numbers_facts.html#Num_facts.plusA"><span class="id" type="axiom">plusA</span></a> <a class="idref" href="Numbers_facts.html#x"><span class="id" type="variable">x</span></a> (<a class="idref" href="Numbers_facts.html#Num_facts.oppA"><span class="id" type="axiom">oppA</span></a> <a class="idref" href="Numbers_facts.html#y"><span class="id" type="variable">y</span></a>)<a class="idref" href="Numbers.html#Num.::x_'=='_x"><span class="id" type="notation">)</span></a>.<br/>
+<span class="id" type="keyword">Proof</span>.<br/>
+<span class="id" type="tactic">intros</span>; <span class="id" type="tactic">unfold</span> <a class="idref" href="Numbers_facts.html#Num_facts.minusA"><span class="id" type="definition">minusA</span></a>; <span class="id" type="tactic">reflexivity</span>.<br/>
+<span class="id" type="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" type="keyword">Definition</span> <a name="Num_facts.Ropp_def"><span class="id" type="definition">Ropp_def</span></a> := <a class="idref" href="Numbers_facts.html#Num_facts.plus_opp"><span class="id" type="axiom">plus_opp</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">Lemma</span> <a name="Num_facts.stdlib_ring_theory"><span class="id" type="lemma">stdlib_ring_theory</span></a> : <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.setoid_ring.Ring_theory.html#ring_theory"><span class="id" type="record">ring_theory</span></a> <a class="idref" href="Numbers_facts.html#Num_facts.a0"><span class="id" type="axiom">a0</span></a> <a class="idref" href="Numbers_facts.html#Num_facts.a1"><span class="id" type="axiom">a1</span></a> <a class="idref" href="Numbers_facts.html#Num_facts.plusA"><span class="id" type="axiom">plusA</span></a> <a class="idref" href="Numbers_facts.html#Num_facts.multA"><span class="id" type="axiom">multA</span></a> <a class="idref" href="Numbers_facts.html#Num_facts.minusA"><span class="id" type="definition">minusA</span></a> <a class="idref" href="Numbers_facts.html#Num_facts.oppA"><span class="id" type="axiom">oppA</span></a> <a class="idref" href="Numbers_facts.html#Num_facts.equalA"><span class="id" type="axiom">equalA</span></a>.<br/>
+<span class="id" type="keyword">Proof</span>.<br/>
+<span class="id" type="tactic">constructor</span>.<br/>
+<span class="id" type="tactic">exact</span> <a class="idref" href="Numbers_facts.html#Num_facts.Radd_0_l"><span class="id" type="definition">Radd_0_l</span></a>.<br/>
+<span class="id" type="tactic">exact</span> <a class="idref" href="Numbers_facts.html#Num_facts.Radd_comm"><span class="id" type="definition">Radd_comm</span></a>.<br/>
+<span class="id" type="tactic">exact</span> <a class="idref" href="Numbers_facts.html#Num_facts.Radd_assoc"><span class="id" type="definition">Radd_assoc</span></a>.<br/>
+<span class="id" type="tactic">exact</span> <a class="idref" href="Numbers_facts.html#Num_facts.Rmul_1_l"><span class="id" type="definition">Rmul_1_l</span></a>.<br/>
+<span class="id" type="tactic">exact</span> <a class="idref" href="Numbers_facts.html#Num_facts.Rmul_comm"><span class="id" type="definition">Rmul_comm</span></a>.<br/>
+<span class="id" type="tactic">exact</span> <a class="idref" href="Numbers_facts.html#Num_facts.Rmul_assoc"><span class="id" type="definition">Rmul_assoc</span></a>.<br/>
+<span class="id" type="tactic">exact</span> <a class="idref" href="Numbers_facts.html#Num_facts.Rdistr_l"><span class="id" type="definition">Rdistr_l</span></a>.<br/>
+<span class="id" type="tactic">exact</span> <a class="idref" href="Numbers_facts.html#Num_facts.Rsub_def"><span class="id" type="lemma">Rsub_def</span></a>.<br/>
+<span class="id" type="tactic">exact</span> <a class="idref" href="Numbers_facts.html#Num_facts.Ropp_def"><span class="id" type="definition">Ropp_def</span></a>.<br/>
+<span class="id" type="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" type="keyword">Add</span> <span class="id" type="var">Ring</span> <span class="id" type="var">A_ring</span>: (<a class="idref" href="Numbers_facts.html#Num_facts.stdlib_ring_theory"><span class="id" type="lemma">stdlib_ring_theory</span></a>).<br/>
+
+<br/>
+
+<br/>
+<span class="id" type="keyword">Lemma</span> <a name="Num_facts.mult_distr_r"><span class="id" type="lemma">mult_distr_r</span></a> : <span class="id" type="keyword">∀</span> <span class="id" type="var">x</span> <span class="id" type="var">y</span> <span class="id" type="var">z</span>:<a class="idref" href="Numbers_facts.html#Num_facts.A"><span class="id" type="axiom">A</span></a>, <a class="idref" href="Numbers_facts.html#x"><span class="id" type="variable">x</span></a><a class="idref" href="Numbers.html#Num.::x_'*'_x"><span class="id" type="notation">*(</span></a><a class="idref" href="Numbers_facts.html#y"><span class="id" type="variable">y</span></a><a class="idref" href="Numbers.html#Num.::x_'+'_x"><span class="id" type="notation">+</span></a><a class="idref" href="Numbers_facts.html#z"><span class="id" type="variable">z</span></a><a class="idref" href="Numbers.html#Num.::x_'*'_x"><span class="id" type="notation">)</span></a> <a class="idref" href="Numbers.html#Num.::x_'=='_x"><span class="id" type="notation">==</span></a> <a class="idref" href="Numbers_facts.html#x"><span class="id" type="variable">x</span></a><a class="idref" href="Numbers.html#Num.::x_'*'_x"><span class="id" type="notation">×</span></a><a class="idref" href="Numbers_facts.html#y"><span class="id" type="variable">y</span></a> <a class="idref" href="Numbers.html#Num.::x_'+'_x"><span class="id" type="notation">+</span></a> <a class="idref" href="Numbers_facts.html#x"><span class="id" type="variable">x</span></a><a class="idref" href="Numbers.html#Num.::x_'*'_x"><span class="id" type="notation">×</span></a><a class="idref" href="Numbers_facts.html#z"><span class="id" type="variable">z</span></a>.<br/>
+<span class="id" type="keyword">Proof</span>.<br/>
+<span class="id" type="tactic">intros</span>; <span class="id" type="tactic">ring</span>.<br/>
+<span class="id" type="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" type="keyword">End</span> <a class="idref" href="Numbers_facts.html#"><span class="id" type="module">Num_facts</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">Module</span> <span class="id" type="keyword">Type</span> <a name="Num_w"><span class="id" type="module">Num_w</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">Include</span> <a class="idref" href="Numbers_facts.html#"><span class="id" type="module">Num_facts</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">Parameter</span> <a name="Num_w.w"><span class="id" type="axiom">w</span></a>:<a class="idref" href="Numbers_facts.html#Num_w.A"><span class="id" type="axiom">A</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">Parameter</span>  <a name="Num_w.ANS3"><span class="id" type="axiom">ANS3</span></a> : <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Logic.html#:type_scope:'~'_x"><span class="id" type="notation">¬</span></a> <a class="idref" href="Numbers_facts.html#Num_w.lim"><span class="id" type="axiom">lim</span></a> <a class="idref" href="Numbers_facts.html#Num_w.w"><span class="id" type="axiom">w</span></a>.<br/>
+<span class="id" type="keyword">Parameter</span>  <a name="Num_w.Aw"><span class="id" type="axiom">Aw</span></a> : 0 <a class="idref" href="Numbers.html#Num.::x_'<'_x"><span class="id" type="notation">&lt;</span></a> <a class="idref" href="Numbers_facts.html#Num_w.w"><span class="id" type="axiom">w</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">Parameter</span> <a name="Num_w.lim_lt_w"><span class="id" type="axiom">lim_lt_w</span></a> : <span class="id" type="keyword">∀</span> <span class="id" type="var">a</span>, <a class="idref" href="Numbers_facts.html#Num_w.lim"><span class="id" type="axiom">lim</span></a> <a class="idref" href="Numbers_facts.html#a"><span class="id" type="variable">a</span></a><a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Logic.html#:type_scope:x_'/\'_x"><span class="id" type="notation">∧</span></a> 0<a class="idref" href="Numbers.html#Num.::x_'<='_x"><span class="id" type="notation">≤</span></a> <a class="idref" href="Numbers_facts.html#a"><span class="id" type="variable">a</span></a> <a class="idref" href="http://coq.inria.fr/distrib/trunk/stdlib/Coq.Init.Logic.html#:type_scope:x_'->'_x"><span class="id" type="notation">→</span></a> <a class="idref" href="Numbers_facts.html#a"><span class="id" type="variable">a</span></a> <a class="idref" href="Numbers.html#Num.::x_'<'_x"><span class="id" type="notation">&lt;</span></a> <a class="idref" href="Numbers_facts.html#Num_w.w"><span class="id" type="axiom">w</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">Parameter</span> <a name="Num_w.div_modw2"><span class="id" type="axiom">div_modw2</span></a> : <span class="id" type="keyword">∀</span> <span class="id" type="var">a</span>, <a class="idref" href="Numbers_facts.html#Num_w.w"><span class="id" type="axiom">w</span></a><a class="idref" href="Numbers.html#Num.::x_'*'_x"><span class="id" type="notation">*(</span></a><a class="idref" href="Numbers_facts.html#a"><span class="id" type="variable">a</span></a><a class="idref" href="Numbers.html#Num.::x_'/'_x"><span class="id" type="notation">/</span></a><a class="idref" href="Numbers_facts.html#Num_w.w"><span class="id" type="axiom">w</span></a><a class="idref" href="Numbers.html#Num.::x_'*'_x"><span class="id" type="notation">)</span></a> <a class="idref" href="Numbers.html#Num.::x_'=='_x"><span class="id" type="notation">==</span></a> <a class="idref" href="Numbers_facts.html#a"><span class="id" type="variable">a</span></a> <a class="idref" href="Numbers.html#Num.::x_'+'_x"><span class="id" type="notation">+</span></a> <a class="idref" href="Numbers.html#Num.::'-'_x"><span class="id" type="notation">-</span></a> <a class="idref" href="Numbers.html#Num.::'-'_x"><span class="id" type="notation">(</span></a><a class="idref" href="Numbers_facts.html#a"><span class="id" type="variable">a</span></a> <a class="idref" href="Numbers.html#Num.::x_'%%'_x"><span class="id" type="notation">%%</span></a> <a class="idref" href="Numbers_facts.html#Num_w.w"><span class="id" type="axiom">w</span></a><a class="idref" href="Numbers.html#Num.::'-'_x"><span class="id" type="notation">)</span></a>.<br/>
+<span class="id" type="keyword">Parameter</span> <a name="Num_w.div_modw3"><span class="id" type="axiom">div_modw3</span></a> : <span class="id" type="keyword">∀</span> <span class="id" type="var">a</span>, <a class="idref" href="Numbers.html#Num.::'|'_x_'|'"><span class="id" type="notation">|(</span></a><a class="idref" href="Numbers_facts.html#a"><span class="id" type="variable">a</span></a> <a class="idref" href="Numbers.html#Num.::x_'%%'_x"><span class="id" type="notation">%%</span></a> <a class="idref" href="Numbers_facts.html#Num_w.w"><span class="id" type="axiom">w</span></a><a class="idref" href="Numbers.html#Num.::'|'_x_'|'"><span class="id" type="notation">)|</span></a> <a class="idref" href="Numbers.html#Num.::x_'<'_x"><span class="id" type="notation">&lt;</span></a> <a class="idref" href="Numbers_facts.html#Num_w.w"><span class="id" type="axiom">w</span></a>.<br/>
+
+<br/>
+<span class="id" type="keyword">End</span> <a class="idref" href="Numbers_facts.html#"><span class="id" type="module">Num_w</span></a>.<br/>
+</div>
+</div>
+
+<div id="footer">
+<hr/><a href="index.html">Index</a><hr/>This page has been generated by <a href="http://coq.inria.fr/">coqdoc</a>
+</div>
+
+</div>
+
+</body>
+</html>
