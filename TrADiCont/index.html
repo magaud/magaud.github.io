@@ -1,0 +1,81 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<link href="coqdoc.css" rel="stylesheet" type="text/css"/>
+
+<title>TrADiCont : projet interne Icube</title>
+</head>
+<body text="#0000FF" bgcolor="#FFFFFF" link="#009900" vlink="#FF6600" alink="#990000" background="../back-c.gif">
+
+
+
+<center><h1>TrADiCont : <font color="red">Tr</font>ansformations <font color="red">A</font>ffines <font color="red">Di</font>scr&egrave;tes pour la repr&eacute;sentation du <font color="red">Cont</font>inu</h1></center>
+<h3>Projet interne <a href="http://icube.unistra.fr">Icube</a> 2014-2015 
+</h3>
+L’utilisation de transformations affines ou lin&eacute;aires – les rotations, sym&eacute;tries, homoth&eacute;ties, transvections, etc. – est une op&eacute;ration courante en traitement d’image. Ces transformations sont associ&eacute;ees &agrave; des matrices &agrave; coefficients r&eacute;els. Parce que les nombres flottants ne peuvent pas coder les nombres r&eacute;els, mais seulement un nombre fini de rationnels, les implantations des transformations affines ont le plus souvent des propri&eacute;t&eacute;s alg&eacute;briques (bijectivit&eacute;, ...), topologiques (connexit&eacute;, ...) et g&eacute;om&eacute;triques (conservation de la distance,. . .) diff&eacute;rentes des transformations qu’elles ont sens&eacute;es repr&eacute;senter. Notre projet se propose de d&eacute;crire, implanter et prouver une repr&eacute;sentation en machine des transformations affines bas&eacute;e sur la droite d’Harthong-Reeb qui est isomorphe &agrave; l’ensemble des r&eacute;els mais ne requiert que des calculs sur les entiers.
+
+<hr>
+
+<h3>
+<img src="../new.gif" title="New" alt="New">Offre de stage de master pour le printemps 2015 (M2 ou Ecole d'ing&eacute;nieurs) <img src="../new.gif" title="New" alt="New"> <p>
+<ul>
+<li>
+<a href="SujetStageM2.pdf">Transformation affine d’image avec précision arbitraire</a> (stage encadr&eacute; par <a href="http://dpt-info.u-strasbg.fr/~magaud/">Nicolas Magaud</a>, <a href="http://icube-miv.unistra.fr/fr/index.php/Lo%C3%AFc_Mazo">Lo&iuml;c Mazo</a> et <a href="http://dpt-info.u-strasbg.fr/~dacolm/">Marie-Andr&eacute;e Da-Col</a>)
+</ul>
+</h3>
+
+<hr>
+<h3>Publications et documents en lien avec le projet</h3>
+<ul>
+
+<li>Sujet de stage de master (printemps 2015 - &agrave; pourvoir) : <a href="SujetStageM2.pdf">Transformation affine d’image avec précision arbitraire</a> (stage encadr&eacute; par <a href="http://dpt-info.u-strasbg.fr/~magaud/">Nicolas Magaud</a>, <a href="http://icube-miv.unistra.fr/fr/index.php/Lo%C3%AFc_Mazo">Lo&iuml;c Mazo</a> et <a href="http://dpt-info.u-strasbg.fr/~dacolm/">Marie-Andr&eacute;e Da-Col</a>)<p>
+<li>
+Les Ω-AQA : Repr&eacute;sentation discr&egrave;te des applications affines. <a href="http://reimsimage2014.univ-reims.fr/geodis-2014/">Journ&eacute;es du groupe de travail G&eacute;om&eacute;trie Discr&egrave;te</a>, <a href="http://reimsimage2014.univ-reims.fr/">Reims Image 2014</a>
+
+<li>Stage M1 ISI : <a href="StageDavidBraun2014.pdf">Interface de construction et manipulation des Ω-AQAs</a> (David Braun - juin/juillet 2014)
+
+<li><a href="API_2014_MAGAUD_NICOLAS_presentation.pdf">Pr&eacute;sentation du projet (27 f&eacute;vrier 2014)</a>
+<li><a href="API_2014_MAGAUD_NICOLAS.pdf">Description du projet (f&eacute;vrier 2014)</a>
+
+</ul>
+
+<hr>
+<h3>&Eacute;quipes impliqu&eacute;es</h3>
+<ul>
+<li> <a href="http://icube-igg.unistra.fr/">IGG : Informatique G&eacute;om&eacute;trique et Graphique</a>
+<li> <a href="http://icube-miv.unistra.fr/">MIV : Mod&egrave;les, Images et Vision</a>
+</ul>
+<h3>Axes transverses</h3>
+<ul>
+<li> <a href="http://icube-web.unistra.fr/cssmd">Calcul scientifique</a>
+<li> <a href="http://icube-web.unistra.fr/irmc">Imagerie et Robotique Médicale et Chirurgicale</a>
+</ul>
+<h3>Participants</h3>
+<ul>
+<li><a href="http://dpt-info.u-strasbg.fr/~magaud">Nicolas Magaud</a>
+<li><a href="http://icube-miv.unistra.fr/fr/index.php/Lo%C3%AFc_Mazo">Lo&iuml;c Mazo</a>
+<li><a href="http://dpt-info.u-strasbg.fr/~dacolm">Marie-Andr&eacute;e Da Col</a>
+</ul>
+<hr>
+<h3>Collaborations</h3>
+<ul>
+<li> Equipe <a href="http://www.sic.sp2mi.univ-poitiers.fr/themes/ig/">Informatique Graphique (IG)</a> (Universit&eacute; de Poitiers)
+<li> etc.
+</ul>
+<hr>
+<h3>Liens utiles</h3>
+<ul>
+<li> <a href="http://coq.inria.fr">Coq</a>
+<li> <a href="http://sagemath.org/">Sage</a>
+<li> <a href="../Harthong-Reeb/">Harthong-Reeb en Coq</a>
+</ul>
+<hr>
+    <address><a href="mailto:magaud @ unistra.fr">Nicolas Magaud</a></address>
+<!-- Created: Fri Sep 16 18:27:27 CEST 2005 -->
+<!-- hhmts start -->
+Last modified: Wed Oct 22 18:35:47 CEST 2014
+<!-- hhmts end -->
+</body>
+</html>
