@@ -1,0 +1,136 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset="><link rel="stylesheet" href="style.css" type="text/css"><title>lemmas</title>
+</head>
+
+<body>
+
+<h1>Library lemmas</h1>
+
+<code>
+<code class="keyword">Require</code> <code class="keyword">Export</code> Arith.<br/>
+<code class="keyword">Require</code> <code class="keyword">Export</code> Even.<br/>
+<code class="keyword">Require</code> <code class="keyword">Export</code> Div2.<br/>
+
+<br/>
+<code class="keyword">Require</code> <code class="keyword">Export</code> ZArith.<br/>
+
+<br/>
+<code class="keyword">Lemma</code> <a name="lt_minus_1"></a>lt_minus_1 :forall n:<a href="http://coq.inria.fr/library/Coq.Init.Datatypes.html#nat">nat</a>, 0&lt;n -&gt; n-1&lt;n.<br/>
+intros n h;omega.<br/>
+<code class="keyword">Qed</code>.<br/>
+
+<br/>
+<code class="keyword">Definition</code> <a name="sqr"></a>sqr := fun x:<a href="http://coq.inria.fr/library/Coq.ZArith.BinInt.html#Z">Z</a> =&gt; (x*x)%Z.<br/>
+
+<br/>
+</code>
+
+<table width="100%"><tr class="doc"><td>
+More lemmas about even and odd 
+</td></tr></table>
+<code>
+<code class="keyword">Lemma</code> <a name="odd_even_minus"></a>odd_even_minus : forall m:<a href="http://coq.inria.fr/library/Coq.Init.Datatypes.html#nat">nat</a>, 0&lt;m -&gt; <a href="http://coq.inria.fr/library/Coq.Arith.Even.html#odd">odd</a> m -&gt; <a href="http://coq.inria.fr/library/Coq.Arith.Even.html#even">even</a> (m-1).<br/>
+intros m Hm Hodd.<br/>
+inversion Hodd.<br/>
+simpl.<br/>
+rewrite &lt;- <a href="http://coq.inria.fr/library/Coq.Arith.Minus.html#minus_n_O">minus_n_O</a>.<br/>
+apply H.<br/>
+<code class="keyword">Qed</code>.<br/>
+
+<br/>
+</code>
+
+<table width="100%"><tr class="doc"><td>
+arithmetic lemmas 
+</td></tr></table>
+<code>
+<code class="keyword">Lemma</code> <a name="not_zero_implies_pos_or_neg"></a>not_zero_implies_pos_or_neg : forall a:<a href="http://coq.inria.fr/library/Coq.ZArith.BinInt.html#Z">Z</a>, (a&lt;&gt;0)%Z-&gt;(a&lt;0)%Z\/(0&lt;a)%Z.<br/>
+intros a; elim a.<br/>
+unfold not.<br/>
+intros V.<br/>
+cut <a href="http://coq.inria.fr/library/Coq.Init.Logic.html#False">False</a>.<br/>
+intros Hf;elim Hf.<br/>
+apply V.<br/>
+trivial.<br/>
+intros p H ; right.<br/>
+unfold Zlt;simpl;trivial.<br/>
+intros p H ; left.<br/>
+unfold Zlt;simpl;trivial.<br/>
+<code class="keyword">Qed</code>.<br/>
+
+<br/>
+<code class="keyword">Lemma</code> <a name="not_zero_implies_square_pos"></a>not_zero_implies_square_pos : forall a:<a href="http://coq.inria.fr/library/Coq.ZArith.BinInt.html#Z">Z</a>, (a&lt;&gt;0)%Z -&gt; (0&lt;a*a)%Z.<br/>
+intros a h.<br/>
+elim (<a href="lemmas.html#not_zero_implies_pos_or_neg">not_zero_implies_pos_or_neg</a> a h).<br/>
+intros h1.<br/>
+replace (a*a)%Z with ((-a)*(-a))%Z; [idtac|ring].<br/>
+apply <a href="http://coq.inria.fr/library/Coq.ZArith.Zorder.html#Zmult_lt_O_compat">Zmult_lt_O_compat</a>;omega.<br/>
+intros h2.<br/>
+apply <a href="http://coq.inria.fr/library/Coq.ZArith.Zorder.html#Zmult_lt_O_compat">Zmult_lt_O_compat</a>;omega.<br/>
+<code class="keyword">Qed</code>.<br/>
+
+<br/>
+</code>
+
+<table width="100%"><tr class="doc"><td>
+sign of the product of integers 
+</td></tr></table>
+<code>
+<code class="keyword">Lemma</code> <a name="signe1"></a>signe1 : forall a b:<a href="http://coq.inria.fr/library/Coq.ZArith.BinInt.html#Z">Z</a>, (a&lt;0)%Z -&gt; (0&lt;b)%Z -&gt;(a*b&lt;0)%Z.<br/>
+intros a b Ha Hb.<br/>
+replace 0%Z with (0*b)%Z; [idtac|ring]. <br/>
+apply <a href="http://coq.inria.fr/library/Coq.ZArith.Zorder.html#Zmult_lt_compat_r">Zmult_lt_compat_r</a>;assumption.<br/>
+<code class="keyword">Qed</code>.<br/>
+
+<br/>
+<code class="keyword">Lemma</code> <a name="signe2"></a>signe2 : forall a b:<a href="http://coq.inria.fr/library/Coq.ZArith.BinInt.html#Z">Z</a>, (0&lt;a)%Z -&gt; (0&lt;b)%Z -&gt;(0&lt;a*b)%Z.<br/>
+intros a b Ha Hb.<br/>
+replace 0%Z with (0*b)%Z; [idtac|ring]. <br/>
+apply <a href="http://coq.inria.fr/library/Coq.ZArith.Zorder.html#Zmult_lt_compat_r">Zmult_lt_compat_r</a>;assumption.<br/>
+<code class="keyword">Qed</code>.<br/>
+
+<br/>
+<code class="keyword">Lemma</code> <a name="signe3"></a>signe3 : forall a b:<a href="http://coq.inria.fr/library/Coq.ZArith.BinInt.html#Z">Z</a>, (a&lt;0)%Z -&gt; (b&lt;0)%Z -&gt;(0&lt;a*b)%Z.<br/>
+intros a b Ha Hb.<br/>
+replace (a*b)%Z with ((-a)*(-b))%Z; [idtac|ring]. <br/>
+replace 0%Z with ((-a)*0)%Z; [idtac|ring].<br/>
+apply <a href="http://coq.inria.fr/library/Coq.ZArith.Zorder.html#Zmult_gt_0_lt_compat_l">Zmult_gt_0_lt_compat_l</a>.<br/>
+omega.<br/>
+omega.<br/>
+<code class="keyword">Qed</code>.<br/>
+
+<br/>
+<code class="keyword">Lemma</code> <a name="signe4"></a>signe4 : forall a b:<a href="http://coq.inria.fr/library/Coq.ZArith.BinInt.html#Z">Z</a>, (0&lt;a)%Z -&gt; (b&lt;0)%Z -&gt;(a*b&lt;0)%Z.<br/>
+intros a b Ha Hb.<br/>
+replace (a*b)%Z with ((-a)*(-b))%Z; [idtac|ring]. <br/>
+replace 0%Z with (0*(-b))%Z; [idtac|ring].<br/>
+apply <a href="http://coq.inria.fr/library/Coq.ZArith.Zorder.html#Zmult_gt_0_lt_compat_r">Zmult_gt_0_lt_compat_r</a>.<br/>
+omega.<br/>
+omega.<br/>
+<code class="keyword">Qed</code>.<br/>
+
+<br/>
+<code class="keyword">Lemma</code> <a name="mult_diff"></a>mult_diff : forall a b:<a href="http://coq.inria.fr/library/Coq.ZArith.BinInt.html#Z">Z</a>, (a&lt;&gt;0)%Z-&gt;(b&lt;&gt;0)%Z -&gt;(a*b&lt;&gt;0)%Z.<br/>
+intros a b Ha Hb.<br/>
+cut ((a&lt;0)%Z\/(0&lt;a)%Z); [idtac|omega].<br/>
+cut ((b&lt;0)%Z\/(0&lt;b)%Z); [idtac|omega].<br/>
+intros H1 H2.<br/>
+elim H1; intros H3.<br/>
+elim H2; intros H4.<br/>
+cut (0&lt;a*b)%Z; [omega|idtac].<br/>
+apply <a href="lemmas.html#signe3">signe3</a>;assumption.<br/>
+cut (a*b&lt;0)%Z; [omega|idtac].<br/>
+apply <a href="lemmas.html#signe4">signe4</a>;assumption.<br/>
+elim H2; intros H4.<br/>
+cut (a*b&lt;0)%Z;[omega|idtac].<br/>
+apply <a href="lemmas.html#signe1">signe1</a>;assumption.<br/>
+cut (0&lt;a*b)%Z;[omega|idtac].<br/>
+apply <a href="lemmas.html#signe2">signe2</a>;assumption.<br/>
+<code class="keyword">Qed</code>.<br/>
+
+<br/>
+</code>
+<hr/><a href="index.html">Index</a><hr/><font size="-1">This page has been generated by <a href="http://www.lri.fr/~filliatr/coqdoc/">coqdoc</a></font>
+</body>
+</html>

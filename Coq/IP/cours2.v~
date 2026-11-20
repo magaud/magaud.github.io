@@ -1,0 +1,66 @@
+Check Prop.
+Check Set.
+Check Type.
+
+Inductive mois : Set :=
+  Janvier : mois
+| Fevrier :mois
+| Mars : mois
+| Avril : mois
+| Mai : mois
+| Juin : mois
+| Juillet : mois
+| Aout : mois
+| Septembre : mois
+| Octobre : mois
+| Novembre : mois
+| Decembre : mois.
+
+Print mois.
+
+Print mois_ind.
+
+Check Juin.
+
+Definition mois_suiv (m:mois) : mois :=
+match m return mois with
+| Janvier => Fevrier 
+| Fevrier => Mars 
+| Mars => Avril
+| Avril => Mai
+| Mai => Juin
+| Juin => Juillet
+| Juillet => Aout
+| Aout => Septembre
+| Septembre => Octobre
+| Octobre => Novembre
+| Novembre => Decembre
+| Decembre => Janvier
+end.
+
+Definition mois_prec (m:mois) : mois :=
+match m return mois with
+| Janvier => Decembre
+| Fevrier => Janvier
+| Mars => Fevrier
+| Avril => Mars
+| Mai => Avril
+| Juin => Mai
+| Juillet => Juin
+| Aout => Juillet
+| Septembre => Aout
+| Octobre => Septembre
+| Novembre => Octobre
+| Decembre => Novembre
+end.
+
+Eval compute in (mois_suiv Mars).
+Eval compute in (mois_prec Juin).
+
+Lemma mois_suiv_prec : forall m:mois, mois_suiv (mois_prec m)=m.
+intros m; elim m; simpl; reflexivity.
+Qed.
+
+Lemma mois_prec_suiv : forall m:mois, mois_prec (mois_suiv m)=m.
+intros m; elim m; simpl; reflexivity.
+Qed.

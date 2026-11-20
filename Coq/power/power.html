@@ -1,0 +1,341 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset="><link rel="stylesheet" href="style.css" type="text/css"><title>power</title>
+</head>
+
+<body>
+
+<h1>Library power</h1>
+
+<code>
+<code class="keyword">Require</code> <code class="keyword">Export</code> <a href="power_ind.html">power_ind</a>.<br/>
+<code class="keyword">Require</code> <code class="keyword">Export</code> <a href="lemmas.html">lemmas</a>.<br/>
+
+<br/>
+<code class="keyword">Definition</code> <a name="F"></a>F : <br/>
+&nbsp;&nbsp;forall x:<a href="http://coq.inria.fr/library/Coq.ZArith.BinInt.html#Z">Z</a>, forall n : <a href="http://coq.inria.fr/library/Coq.Init.Datatypes.html#nat">nat</a>, forall g : (forall m : <a href="http://coq.inria.fr/library/Coq.Init.Datatypes.html#nat">nat</a>, m &lt; n -&gt; <a href="http://coq.inria.fr/library/Coq.ZArith.BinInt.html#Z">Z</a>),<a href="http://coq.inria.fr/library/Coq.ZArith.BinInt.html#Z">Z</a>.<br/>
+intros x n g.<br/>
+case (<a href="http://coq.inria.fr/library/Coq.Arith.Compare_dec.html#zerop">zerop</a> n).<br/>
+intros h ; exact 1%Z.<br/>
+
+<br/>
+intros h'.<br/>
+case (<a href="http://coq.inria.fr/library/Coq.Arith.Even.html#even_odd_dec">even_odd_dec</a> n).<br/>
+intros H.<br/>
+exact (let tmp := (g (<a href="http://coq.inria.fr/library/Coq.Arith.Div2.html#div2">div2</a> n) (<a href="http://coq.inria.fr/library/Coq.Arith.Div2.html#lt_div2">lt_div2</a> n h')) in (<a href="lemmas.html#sqr">sqr</a> tmp)%Z).<br/>
+intros H.<br/>
+apply <a href="http://coq.inria.fr/library/Coq.ZArith.BinInt.html#Zmult">Zmult</a>.<br/>
+apply x.<br/>
+apply (g (n-1)).<br/>
+apply (<a href="lemmas.html#lt_minus_1">lt_minus_1</a> n h').<br/>
+<code class="keyword">Defined</code>.<br/>
+
+<br/>
+</code>
+
+<table width="100%"><tr class="doc"><td>
+in this example, x does not change, every recursive call is performed with x 
+</td></tr></table>
+<code>
+
+<br/>
+</code>
+
+<table width="100%"><tr class="doc"><td>
+F shown as a function 
+<pre>
+  Definition F : 
+  fun (x : Z) (n : nat) (g : forall m : nat, m &lt; n -&gt; Z) =&gt;
+  match zerop n with
+  | left _ =&gt; 1%Z
+  | right h' =&gt;
+      if even_odd_dec n
+      then let tmp := g (div2 n) (lt_div2 n h') in sqr tmp
+      else (x * g (n - 1)%nat (lt_minus_1 n h'))%Z
+  end
+</pre>
+
+<br/><br/>
+
+</td></tr></table>
+<code>
+<code class="keyword">Definition</code> <a name="power"></a>power (x:<a href="http://coq.inria.fr/library/Coq.ZArith.BinInt.html#Z">Z</a>)(n:<a href="http://coq.inria.fr/library/Coq.Init.Datatypes.html#nat">nat</a>) : <a href="http://coq.inria.fr/library/Coq.ZArith.BinInt.html#Z">Z</a> := (<code class="keyword">Fix</code> <a href="http://coq.inria.fr/library/Coq.Arith.Wf_nat.html#lt_wf">lt_wf</a> (fun _:<a href="http://coq.inria.fr/library/Coq.Init.Datatypes.html#nat">nat</a>=&gt;<a href="http://coq.inria.fr/library/Coq.ZArith.BinInt.html#Z">Z</a>) (<a href="power.html#F">F</a> x) n).<br/>
+
+<br/>
+</code>
+
+<table width="100%"><tr class="doc"><td>
+"expected" reduction rules, simulated by equations 
+</td></tr></table>
+<code>
+
+<br/>
+<code class="keyword">Lemma</code> <a name="local_proof_irr"></a>local_proof_irr : <br/>
+&nbsp;&nbsp;forall x:<a href="http://coq.inria.fr/library/Coq.ZArith.BinInt.html#Z">Z</a>, <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;forall (x0 : <a href="http://coq.inria.fr/library/Coq.Init.Datatypes.html#nat">nat</a>) (f g : forall y : <a href="http://coq.inria.fr/library/Coq.Init.Datatypes.html#nat">nat</a>, y &lt; x0 -&gt; <a href="http://coq.inria.fr/library/Coq.ZArith.BinInt.html#Z">Z</a>),<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(forall (y : <a href="http://coq.inria.fr/library/Coq.Init.Datatypes.html#nat">nat</a>) (p : y &lt; x0), f y p = g y p) -&gt; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="power.html#F">F</a> x x0 f = <a href="power.html#F">F</a> x x0 g.<br/>
+intros x n f' g H'.<br/>
+unfold F.<br/>
+case (<a href="http://coq.inria.fr/library/Coq.Arith.Compare_dec.html#zerop">zerop</a> n).<br/>
+intros H ; trivial.<br/>
+intros H.<br/>
+case (<a href="http://coq.inria.fr/library/Coq.Arith.Even.html#even_odd_dec">even_odd_dec</a> n).<br/>
+intros Heven.<br/>
+rewrite H'.<br/>
+trivial.<br/>
+intros Hodd.<br/>
+rewrite H'.<br/>
+trivial.<br/>
+<code class="keyword">Qed</code>.<br/>
+
+<br/>
+</code>
+
+<table width="100%"><tr class="doc"><td>
+fixpoint equation 
+</td></tr></table>
+<code>
+<code class="keyword">Lemma</code> <a name="red"></a>red : forall x:<a href="http://coq.inria.fr/library/Coq.ZArith.BinInt.html#Z">Z</a>, forall n:<a href="http://coq.inria.fr/library/Coq.Init.Datatypes.html#nat">nat</a>, <br/>
+&nbsp;&nbsp;<a href="power.html#power">power</a> x n = <a href="power.html#F">F</a> x n (fun (m : <a href="http://coq.inria.fr/library/Coq.Init.Datatypes.html#nat">nat</a>) (H' : (<a href="http://coq.inria.fr/library/Coq.Init.Peano.html#lt">lt</a> m  n)) =&gt; <a href="power.html#power">power</a> x m).<br/>
+intros x n.<br/>
+unfold power at 1.<br/>
+rewrite <a href="http://coq.inria.fr/library/Coq.Init.Wf.html#Fix_eq">Fix_eq</a>.<br/>
+trivial.<br/>
+exact (<a href="power.html#local_proof_irr">local_proof_irr</a> x ).<br/>
+<code class="keyword">Qed</code>.<br/>
+
+<br/>
+</code>
+
+<table width="100%"><tr class="doc"><td>
+Fixpoint equations for each case  
+</td></tr></table>
+<code>
+<code class="keyword">Lemma</code> <a name="real_red1"></a>real_red1 : forall a:<a href="http://coq.inria.fr/library/Coq.ZArith.BinInt.html#Z">Z</a>,<a href="power.html#power">power</a> a 0%nat=1%Z.<br/>
+intros a.<br/>
+rewrite <a href="power.html#red">red</a>.<br/>
+unfold F.<br/>
+simpl;trivial.<br/>
+<code class="keyword">Qed</code>.<br/>
+
+<br/>
+<code class="keyword">Lemma</code> <a name="real_red2"></a>real_red2 : forall a:<a href="http://coq.inria.fr/library/Coq.ZArith.BinInt.html#Z">Z</a>, forall n:<a href="http://coq.inria.fr/library/Coq.Init.Datatypes.html#nat">nat</a>, (0&lt;n)-&gt;(<a href="http://coq.inria.fr/library/Coq.Arith.Even.html#even">even</a> n) -&gt;<br/>
+&nbsp;&nbsp;<a href="power.html#power">power</a> a n = let tmp := (<a href="power.html#power">power</a> a (<a href="http://coq.inria.fr/library/Coq.Arith.Div2.html#div2">div2</a> n)) in (tmp*tmp)%Z.<br/>
+intros a n H0 Heven.<br/>
+rewrite <a href="power.html#red">red</a>.<br/>
+unfold F.<br/>
+case (<a href="http://coq.inria.fr/library/Coq.Arith.Compare_dec.html#zerop">zerop</a> n).<br/>
+intros H; rewrite H in H0; inversion H0.<br/>
+intros H0'.<br/>
+case (<a href="http://coq.inria.fr/library/Coq.Arith.Even.html#even_odd_dec">even_odd_dec</a> n).<br/>
+intros Heven'.<br/>
+trivial.<br/>
+intros Hodd.<br/>
+cut <a href="http://coq.inria.fr/library/Coq.Init.Logic.html#False">False</a> ; [intros h; elim h| idtac].<br/>
+apply (<a href="http://coq.inria.fr/library/Coq.Arith.Even.html#not_even_and_odd">not_even_and_odd</a> n Heven Hodd).<br/>
+<code class="keyword">Qed</code>.<br/>
+
+<br/>
+<code class="keyword">Lemma</code> <a name="real_red3"></a>real_red3 : forall a:<a href="http://coq.inria.fr/library/Coq.ZArith.BinInt.html#Z">Z</a>, forall n:<a href="http://coq.inria.fr/library/Coq.Init.Datatypes.html#nat">nat</a>, (0&lt;n)-&gt;(<a href="http://coq.inria.fr/library/Coq.Arith.Even.html#odd">odd</a> n) -&gt;<br/>
+&nbsp;&nbsp;<a href="power.html#power">power</a> a n = (a*(<a href="power.html#power">power</a> a (n-1)))%Z.<br/>
+intros a n H0 Hodd.<br/>
+rewrite <a href="power.html#red">red</a>.<br/>
+unfold F.<br/>
+case (<a href="http://coq.inria.fr/library/Coq.Arith.Compare_dec.html#zerop">zerop</a> n).<br/>
+intros H; rewrite H in H0; inversion H0.<br/>
+intros H0'.<br/>
+case (<a href="http://coq.inria.fr/library/Coq.Arith.Even.html#even_odd_dec">even_odd_dec</a> n).<br/>
+intros Heven.<br/>
+cut <a href="http://coq.inria.fr/library/Coq.Init.Logic.html#False">False</a> ; [intros h; elim h| idtac].<br/>
+apply (<a href="http://coq.inria.fr/library/Coq.Arith.Even.html#not_even_and_odd">not_even_and_odd</a> n Heven Hodd).<br/>
+intros Hodd'.<br/>
+trivial.<br/>
+<code class="keyword">Qed</code>.<br/>
+
+<br/>
+</code>
+
+<table width="100%"><tr class="doc"><td>
+properties of power 
+</td></tr></table>
+<code>
+
+<br/>
+</code>
+
+<table width="100%"><tr class="doc"><td>
+"evaluation" 
+</td></tr></table>
+<code>
+<code class="keyword">Lemma</code> <a name="reduction_1"></a>reduction_1 : forall a:<a href="http://coq.inria.fr/library/Coq.ZArith.BinInt.html#Z">Z</a>, (<a href="power.html#power">power</a> a 1)=a.<br/>
+intros a.<br/>
+rewrite <a href="power.html#real_red3">real_red3</a>.<br/>
+simpl.<br/>
+rewrite <a href="power.html#real_red1">real_red1</a>.<br/>
+auto with zarith.<br/>
+auto with arith.<br/>
+apply <a href="http://coq.inria.fr/library/Coq.Arith.Even.html#odd_S">odd_S</a>.<br/>
+apply <a href="http://coq.inria.fr/library/Coq.Arith.Even.html#even_O">even_O</a>.<br/>
+<code class="keyword">Qed</code>.<br/>
+
+<br/>
+<code class="keyword">Lemma</code> <a name="reduction_2"></a>reduction_2 : forall a:<a href="http://coq.inria.fr/library/Coq.ZArith.BinInt.html#Z">Z</a>, ((<a href="power.html#power">power</a> a 2) =a*a)%Z.<br/>
+intros a.<br/>
+rewrite <a href="power.html#real_red2">real_red2</a>.<br/>
+simpl.<br/>
+rewrite <a href="power.html#reduction_1">reduction_1</a>.<br/>
+trivial.<br/>
+omega.<br/>
+apply <a href="http://coq.inria.fr/library/Coq.Arith.Even.html#even_S">even_S</a>.<br/>
+apply <a href="http://coq.inria.fr/library/Coq.Arith.Even.html#odd_S">odd_S</a>.<br/>
+apply <a href="http://coq.inria.fr/library/Coq.Arith.Even.html#even_O">even_O</a>.<br/>
+<code class="keyword">Qed</code>.<br/>
+
+<br/>
+<code class="keyword">Lemma</code> <a name="reduction_5"></a>reduction_5 : forall a:<a href="http://coq.inria.fr/library/Coq.ZArith.BinInt.html#Z">Z</a>, ((<a href="power.html#power">power</a> a 5) =a*a*a*a*a)%Z.<br/>
+intros a.<br/>
+rewrite <a href="power.html#real_red3">real_red3</a>; [simpl|omega|idtac].<br/>
+rewrite <a href="power.html#real_red2">real_red2</a>; [simpl|omega|idtac].<br/>
+rewrite <a href="power.html#reduction_2">reduction_2</a>.<br/>
+ring.<br/>
+repeat (apply <a href="http://coq.inria.fr/library/Coq.Arith.Even.html#even_S">even_S</a> ;apply <a href="http://coq.inria.fr/library/Coq.Arith.Even.html#odd_S">odd_S</a>); apply <a href="http://coq.inria.fr/library/Coq.Arith.Even.html#even_O">even_O</a>. <br/>
+repeat (apply <a href="http://coq.inria.fr/library/Coq.Arith.Even.html#odd_S">odd_S</a> ;apply <a href="http://coq.inria.fr/library/Coq.Arith.Even.html#even_S">even_S</a>); apply <a href="http://coq.inria.fr/library/Coq.Arith.Even.html#odd_S">odd_S</a>; apply <a href="http://coq.inria.fr/library/Coq.Arith.Even.html#even_O">even_O</a>.<br/>
+<code class="keyword">Qed</code>.<br/>
+
+<br/>
+</code>
+
+<table width="100%"><tr class="doc"><td>
+x^n &lt;&gt; 0 if x&lt;&gt;0 
+</td></tr></table>
+<code>
+<code class="keyword">Lemma</code> <a name="power_not_zero"></a>power_not_zero : <br/>
+&nbsp;&nbsp;forall a:<a href="http://coq.inria.fr/library/Coq.ZArith.BinInt.html#Z">Z</a>,forall n:<a href="http://coq.inria.fr/library/Coq.Init.Datatypes.html#nat">nat</a>,(a&lt;&gt;0)%Z -&gt; ((<a href="power.html#power">power</a> a n)&lt;&gt;0)%Z.<br/>
+intros a n ha.<br/>
+elim n using <a href="power_ind.html#power_ind">power_ind</a>.<br/>
+intros m Hm.<br/>
+rewrite Hm.<br/>
+rewrite <a href="power.html#real_red1">real_red1</a>.<br/>
+omega.<br/>
+intros n' h' heven' hr'.<br/>
+rewrite <a href="power.html#real_red2">real_red2</a>; [idtac|assumption|assumption].<br/>
+simpl.<br/>
+apply <a href="lemmas.html#mult_diff">mult_diff</a>.<br/>
+apply hr'.<br/>
+apply hr'.<br/>
+intros.<br/>
+rewrite (<a href="power.html#real_red3">real_red3</a>).<br/>
+apply <a href="lemmas.html#mult_diff">mult_diff</a>.<br/>
+apply ha.<br/>
+apply H1.<br/>
+apply H.<br/>
+apply H0.<br/>
+<code class="keyword">Qed</code>.<br/>
+
+<br/>
+</code>
+
+<table width="100%"><tr class="doc"><td>
+x^n with x negative and n even is positive 
+</td></tr></table>
+<code>
+<code class="keyword">Lemma</code> <a name="power_neg_even_pos"></a>power_neg_even_pos : <br/>
+&nbsp;&nbsp;forall a:<a href="http://coq.inria.fr/library/Coq.ZArith.BinInt.html#Z">Z</a>, (a&lt;0)%Z -&gt; forall n:<a href="http://coq.inria.fr/library/Coq.Init.Datatypes.html#nat">nat</a>, (<a href="http://coq.inria.fr/library/Coq.Arith.Even.html#even">even</a> n)-&gt;(0&lt;<a href="power.html#power">power</a> a n)%Z.<br/>
+intros a Ha.<br/>
+intros n Hn;generalize Hn; elim n using <a href="power_ind.html#power_ind">power_ind</a>.<br/>
+intros m Hm.<br/>
+rewrite Hm.<br/>
+rewrite <a href="power.html#real_red1">real_red1</a>.<br/>
+auto with zarith.<br/>
+intros m H0m Hem hr.<br/>
+rewrite <a href="power.html#real_red2">real_red2</a>; [idtac | apply H0m | apply Hem].<br/>
+simpl.<br/>
+intros v.<br/>
+apply <a href="lemmas.html#not_zero_implies_square_pos">not_zero_implies_square_pos</a>.<br/>
+apply <a href="power.html#power_not_zero">power_not_zero</a>.<br/>
+omega.<br/>
+intros.<br/>
+rewrite (<a href="power.html#real_red2">real_red2</a>).<br/>
+simpl.<br/>
+apply <a href="lemmas.html#not_zero_implies_square_pos">not_zero_implies_square_pos</a>.<br/>
+apply <a href="power.html#power_not_zero">power_not_zero</a>.<br/>
+omega.<br/>
+apply H.<br/>
+apply Hn0.<br/>
+<code class="keyword">Qed</code>.<br/>
+
+<br/>
+</code>
+
+<table width="100%"><tr class="doc"><td>
+x^n with x positive is positive 
+</td></tr></table>
+<code>
+<code class="keyword">Lemma</code> <a name="power_pos_pos"></a>power_pos_pos : <br/>
+&nbsp;&nbsp;forall a:<a href="http://coq.inria.fr/library/Coq.ZArith.BinInt.html#Z">Z</a>, (0&lt;a)%Z -&gt; forall n:<a href="http://coq.inria.fr/library/Coq.Init.Datatypes.html#nat">nat</a>, (0&lt;<a href="power.html#power">power</a> a n)%Z.<br/>
+intros a Ha n; elim n using <a href="power_ind.html#power_ind">power_ind</a>.<br/>
+intros m Hm.<br/>
+rewrite Hm.<br/>
+rewrite <a href="power.html#real_red1">real_red1</a>.<br/>
+omega.<br/>
+intros n0 H Heven hr.<br/>
+rewrite <a href="power.html#real_red2">real_red2</a>.<br/>
+simpl.<br/>
+apply <a href="lemmas.html#signe2">signe2</a>;assumption.<br/>
+exact H.<br/>
+exact Heven.<br/>
+intros n0 H Heven hr.<br/>
+rewrite <a href="power.html#real_red3">real_red3</a>.<br/>
+apply <a href="lemmas.html#signe2">signe2</a>;assumption.<br/>
+exact H.<br/>
+exact Heven.<br/>
+<code class="keyword">Qed</code>.<br/>
+
+<br/>
+</code>
+
+<table width="100%"><tr class="doc"><td>
+x^n with x negative and n odd is negative 
+</td></tr></table>
+<code>
+<code class="keyword">Lemma</code> <a name="power_neg_odd_neg"></a>power_neg_odd_neg : <br/>
+&nbsp;&nbsp;forall a:<a href="http://coq.inria.fr/library/Coq.ZArith.BinInt.html#Z">Z</a>, (a&lt;0)%Z -&gt; forall n:<a href="http://coq.inria.fr/library/Coq.Init.Datatypes.html#nat">nat</a>, (<a href="http://coq.inria.fr/library/Coq.Arith.Even.html#odd">odd</a> n)-&gt;(0&gt;<a href="power.html#power">power</a> a n)%Z.<br/>
+intros a Ha.<br/>
+intros n ; elim n using <a href="power_ind.html#power_ind">power_ind</a>.<br/>
+intros m Hm.<br/>
+rewrite Hm.<br/>
+rewrite <a href="power.html#real_red1">real_red1</a>.<br/>
+intros h; inversion h.<br/>
+
+<br/>
+intros m H0m Hem hr.<br/>
+
+<br/>
+rewrite <a href="power.html#real_red2">real_red2</a>; [idtac | apply H0m | apply Hem].<br/>
+simpl.<br/>
+intros v.<br/>
+cut <a href="http://coq.inria.fr/library/Coq.Init.Logic.html#False">False</a>.<br/>
+intros Hf; elim Hf.<br/>
+apply (<a href="http://coq.inria.fr/library/Coq.Arith.Even.html#not_even_and_odd">not_even_and_odd</a> m Hem v).<br/>
+
+<br/>
+intros m h1 hodd1 hr hodd3.<br/>
+rewrite <a href="power.html#real_red3">real_red3</a>.<br/>
+clear hr.<br/>
+cut (<a href="http://coq.inria.fr/library/Coq.Arith.Even.html#even">even</a> (m-1)).<br/>
+intros heven.<br/>
+apply <a href="http://coq.inria.fr/library/Coq.ZArith.Zorder.html#Zlt_gt">Zlt_gt</a>.<br/>
+apply <a href="lemmas.html#signe1">signe1</a>.<br/>
+apply Ha.<br/>
+apply (<a href="power.html#power_neg_even_pos">power_neg_even_pos</a> a Ha (m-1) heven).<br/>
+apply <a href="lemmas.html#odd_even_minus">odd_even_minus</a>;assumption.<br/>
+exact h1.<br/>
+exact hodd1.<br/>
+<code class="keyword">Qed</code>.<br/>
+
+<br/>
+</code>
+<hr/><a href="index.html">Index</a><hr/><font size="-1">This page has been generated by <a href="http://www.lri.fr/~filliatr/coqdoc/">coqdoc</a></font>
+</body>
+</html>

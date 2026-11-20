@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+  <head>
+    <title>Nicolas Magaud - Some resources about Coq</title>
+  </head>
+
+  <body <body text="#0000FF" bgcolor="#FFFFFF" link="#009900" vlink="#FF6600" alink="#990000" background="../back-c.gif">
+    <center><h1>Some resources about Coq</h1></center>
+
+<h2>Teaching related to Coq</h2>
+<ul>
+
+<li> Guest Lecture (UNSW Sydney, 2004)
+<ul>
+<li> An introductory lecture: <a href="Coq-unsw2004.pdf">Overview of the Coq Proof Assistant</a>
+<li> some demos (<a href="UNSW/or_commute.v">or_commute.v</a>, <a href="UNSW/tree.v">tree.v</a>, <a href="UNSW/coins.v">coins.v</a>, <a href="UNSW/mod2.v">mod2.v<a/>, <a href="UNSW/dep.v">dep.v</a>) <p>
+</ul>
+<li>Cours <a href="">Ing&eacute;ni&eacute;rie de la preuve</a> / <a href="">Certification du Logiciel </a> (Universit&eacute; de Strasbourg)<p>
+
+<li> Useful links: <a href="http://coq.inria.fr">Coq homepage</a>, <a href="http://www.labri.fr/perso/casteran/CoqArt/index.html">exercices from Coq'Art</a>
+</ul>
+      
+<h2>Changing Data Representation</h2>
+<ul>
+<li><a href="CDR/"> CDR: a tool designed to make changing data representation easier in a type-theory based proof assistant like Coq</a>
+</ul>
+<h2>Programming Styles</h2>
+<ul>
+<li><a href="power/index.html">Programming x^n efficiently in Coq</a> - plain recursive, iterative (tail-recursive) and cps-style programs
+</ul>
+<h2>Dependent Types</h2> 
+<ul>
+<li>
+Dependent lists (vectors): zip, unzip with dependent lists (upgraded from coq V7.2 to coq8.0) 
+<ul>
+<li><a href="zip/definitions.v">definitions.v</a> 
+(<a href="zip/definitions.v8">v8</a>), <a href="zip/lemmas.v">lemmas.v</a> (<a href="zip/lemmas.v8">v8</a>),
+<a href="zip/theorems.v">theorems.v</a> (<a href="zip/theorems.v8">v8</a>)
+</ul><p>
+<li>
+<a href="http://www.cse.unsw.edu.au/~nmagaud/Coq/Matrices/index.html">Programming with Dependent Types in Coq: a Study of Square Matrices</a>
+</ul>
+
+<h2>Other Proofs</h2> 
+<ul>
+<li>An axiom leading to proof irrelevance (<a href="Proof_irrelevance.v">Proof_irrelevance.v</a>)
+<pre style="font-size: 14pt">(forall A B : Prop, (A <-> B) -> A = B) -> forall (A : Prop) (p q : A), p = q
+</pre>
+<li>Proof of Scott Theorem for fixpoint equations (<a href="Scott.v">Scott.v</a>)<p>
+<li><a href="M2ISI_tp.v">Sujet de TP (M2ISI)</a> : propri&eacute;t&eacute;s d'anneau des entiers de Gauss
+</ul> 
+    <hr>
+    <address><a href="mailto:lastname@dpt-info.u-strasbg.fr">Nicolas Magaud</a></address>
+<!-- Created: Wed Oct 26 14:57:01 CEST 2005 -->
+<!-- hhmts start -->
+Last modified: Mon Feb 11 11:50:14 CET 2008
+<!-- hhmts end -->
+  </body>
+</html>

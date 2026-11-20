@@ -1,0 +1,509 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset="><link rel="stylesheet" href="style.css" type="text/css"><title>Nicolas Magaud - Coq - Computing power(x,n) efficiently</title>
+</head>
+
+<body>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset="><link rel="stylesheet" href="style.css" type="text/css">
+<title>Nicolas Magaud - Coq - Computing power(x,n) efficiently</title>
+</head>
+
+<body>
+<center>
+<h2> <FONT color=#0000FF>
+Various Styles of Programming in Coq: computing  power(x,n) efficiently
+</FONT></h2>
+</center>
+<ul>
+<li> A simple program using dichotomy, computing (x^(n/2))^2 (<a href="power.html">power.v</a>)
+<pre style="font-size: 14pt; background-color: LightBlue; color: black;">
+power x 0 = 1
+power x 2n = let v = (power x n) in v*v
+power x 2n+1 = x*(power x 2n)
+</pre>
+<li> Using the property x^n=(x^2)^(n/2)  when n is even (<a href="power2.html">power2.v</a>)
+<pre style="font-size: 14pt; background-color: LightBlue; color: black;">
+power x 0 = 1
+power x 2n = power (sqr x) n
+power x 2n+1 = x*(power x 2n)
+</pre>
+<li> A tail recursive program using dichotomy (<a href="power_iter.html">power_iter.v</a>)
+<pre style="font-size: 14pt; background-color: LightBlue; color: black;">
+power x 0 acc = acc
+power x 2n acc = power (sqr x) n acc
+power x 2n+1 = power x 2n (x*acc)
+</pre>
+<li> A cps-style program (<a href="power_cps.html">power_cps.v</a>)
+<pre style="font-size: 14pt; background-color: LightBlue; color: black;">
+power x 0 f = (f 1)
+power x 2n f = power (sqr x) n (fun r -> f r) 
+power x 2n+1 f = power x 2n (fun r -> f (r*x))
+</pre>
+<li> Comments<br>
+All these definitions require using well-founded recursion.
+To make proving properties about these functions easier, we define a dedicated induction principle on
+natural numbers (<a href="power_ind.html">power_ind.v</a>).  This induction principle follows the structure of the power functions.  <br>
+
+Each file contains a proof of the following example lemma:
+
+<pre style="font-size: 14pt; background-color: LightBlue; color: black;">
+Lemma power_neg_odd_neg : 
+forall a:Z, (a<0) -> forall n:nat, (odd n)->(0>power a n).
+</pre>
+</ul>
+<p>
+<hr>
+
+<table>
+<tr>
+<td>Global Index</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>E</td>
+<td><a href="index.html#global_F">F</a></td>
+<td>G</td>
+<td>H</td>
+<td>I</td>
+<td>J</td>
+<td>K</td>
+<td><a href="index.html#global_L">L</a></td>
+<td><a href="index.html#global_M">M</a></td>
+<td><a href="index.html#global_N">N</a></td>
+<td><a href="index.html#global_O">O</a></td>
+<td><a href="index.html#global_P">P</a></td>
+<td>Q</td>
+<td><a href="index.html#global_R">R</a></td>
+<td><a href="index.html#global_S">S</a></td>
+<td>T</td>
+<td>U</td>
+<td>V</td>
+<td>W</td>
+<td>X</td>
+<td>Y</td>
+<td>Z</td>
+<td>_</td>
+<td>(84 entries)</td>
+</tr>
+<tr>
+<td>Lemma Index</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>E</td>
+<td>F</td>
+<td>G</td>
+<td>H</td>
+<td>I</td>
+<td>J</td>
+<td>K</td>
+<td><a href="index.html#lemma_L">L</a></td>
+<td><a href="index.html#lemma_M">M</a></td>
+<td><a href="index.html#lemma_N">N</a></td>
+<td><a href="index.html#lemma_O">O</a></td>
+<td><a href="index.html#lemma_P">P</a></td>
+<td>Q</td>
+<td><a href="index.html#lemma_R">R</a></td>
+<td><a href="index.html#lemma_S">S</a></td>
+<td>T</td>
+<td>U</td>
+<td>V</td>
+<td>W</td>
+<td>X</td>
+<td>Y</td>
+<td>Z</td>
+<td>_</td>
+<td>(67 entries)</td>
+</tr>
+<tr>
+<td>Definition Index</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>E</td>
+<td><a href="index.html#definition_F">F</a></td>
+<td>G</td>
+<td>H</td>
+<td>I</td>
+<td>J</td>
+<td>K</td>
+<td>L</td>
+<td>M</td>
+<td>N</td>
+<td>O</td>
+<td><a href="index.html#definition_P">P</a></td>
+<td>Q</td>
+<td>R</td>
+<td><a href="index.html#definition_S">S</a></td>
+<td>T</td>
+<td>U</td>
+<td>V</td>
+<td>W</td>
+<td>X</td>
+<td>Y</td>
+<td>Z</td>
+<td>_</td>
+<td>(11 entries)</td>
+</tr>
+<tr>
+<td>Library Index</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>E</td>
+<td>F</td>
+<td>G</td>
+<td>H</td>
+<td>I</td>
+<td>J</td>
+<td>K</td>
+<td><a href="index.html#library_L">L</a></td>
+<td>M</td>
+<td>N</td>
+<td>O</td>
+<td><a href="index.html#library_P">P</a></td>
+<td>Q</td>
+<td>R</td>
+<td>S</td>
+<td>T</td>
+<td>U</td>
+<td>V</td>
+<td>W</td>
+<td>X</td>
+<td>Y</td>
+<td>Z</td>
+<td>_</td>
+<td>(6 entries)</td>
+</tr>
+</table>
+<hr/>
+<h1>Global Index</h1>
+<a name="global_F"></a><h2>F </h2>
+<a href="power_ind.html#F">F</a> [definition, in <a href="power_ind.html">power_ind</a>]<br/>
+<a href="power_iter.html#F">F</a> [definition, in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power_cps.html#F">F</a> [definition, in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power.html#F">F</a> [definition, in <a href="power.html">power</a>]<br/>
+<a href="power2.html#F">F</a> [definition, in <a href="power2.html">power2</a>]<br/>
+<br/><br/><a name="global_L"></a><h2>L </h2>
+<a href="lemmas.html">lemmas</a> [library]<br/>
+<a href="power_cps.html#local_proof_irr">local_proof_irr</a> [lemma, in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power2.html#local_proof_irr">local_proof_irr</a> [lemma, in <a href="power2.html">power2</a>]<br/>
+<a href="power_iter.html#local_proof_irr">local_proof_irr</a> [lemma, in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power.html#local_proof_irr">local_proof_irr</a> [lemma, in <a href="power.html">power</a>]<br/>
+<a href="lemmas.html#lt_minus_1">lt_minus_1</a> [lemma, in <a href="lemmas.html">lemmas</a>]<br/>
+<br/><br/><a name="global_M"></a><h2>M </h2>
+<a href="lemmas.html#mult_diff">mult_diff</a> [lemma, in <a href="lemmas.html">lemmas</a>]<br/>
+<br/><br/><a name="global_N"></a><h2>N </h2>
+<a href="lemmas.html#not_zero_implies_pos_or_neg">not_zero_implies_pos_or_neg</a> [lemma, in <a href="lemmas.html">lemmas</a>]<br/>
+<a href="lemmas.html#not_zero_implies_square_pos">not_zero_implies_square_pos</a> [lemma, in <a href="lemmas.html">lemmas</a>]<br/>
+<br/><br/><a name="global_O"></a><h2>O </h2>
+<a href="lemmas.html#odd_even_minus">odd_even_minus</a> [lemma, in <a href="lemmas.html">lemmas</a>]<br/>
+<br/><br/><a name="global_P"></a><h2>P </h2>
+<a href="power.html#power">power</a> [definition, in <a href="power.html">power</a>]<br/>
+<a href="power_cps.html#power">power</a> [definition, in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power2.html#power">power</a> [definition, in <a href="power2.html">power2</a>]<br/>
+<a href="power_iter.html#power">power</a> [definition, in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power.html">power</a> [library]<br/>
+<a href="power2.html">power2</a> [library]<br/>
+<a href="power_cps.html">power_cps</a> [library]<br/>
+<a href="power_ind.html#power_ind">power_ind</a> [definition, in <a href="power_ind.html">power_ind</a>]<br/>
+<a href="power_ind.html">power_ind</a> [library]<br/>
+<a href="power_iter.html">power_iter</a> [library]<br/>
+<a href="power_iter.html#power_neg_even_pos">power_neg_even_pos</a> [lemma, in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power_cps.html#power_neg_even_pos">power_neg_even_pos</a> [lemma, in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power2.html#power_neg_even_pos">power_neg_even_pos</a> [lemma, in <a href="power2.html">power2</a>]<br/>
+<a href="power.html#power_neg_even_pos">power_neg_even_pos</a> [lemma, in <a href="power.html">power</a>]<br/>
+<a href="power.html#power_neg_odd_neg">power_neg_odd_neg</a> [lemma, in <a href="power.html">power</a>]<br/>
+<a href="power_cps.html#power_neg_odd_neg">power_neg_odd_neg</a> [lemma, in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power_iter.html#power_neg_odd_neg">power_neg_odd_neg</a> [lemma, in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power2.html#power_neg_odd_neg">power_neg_odd_neg</a> [lemma, in <a href="power2.html">power2</a>]<br/>
+<a href="power_iter.html#power_neg_odd_neg_aux1">power_neg_odd_neg_aux1</a> [lemma, in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power_cps.html#power_neg_odd_neg_aux1">power_neg_odd_neg_aux1</a> [lemma, in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power_cps.html#power_neg_odd_neg_aux2">power_neg_odd_neg_aux2</a> [lemma, in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power_iter.html#power_neg_odd_neg_aux2">power_neg_odd_neg_aux2</a> [lemma, in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power_iter.html#power_neg_odd_neg_aux3">power_neg_odd_neg_aux3</a> [lemma, in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power_cps.html#power_neg_odd_neg_aux3">power_neg_odd_neg_aux3</a> [lemma, in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power_iter.html#power_not_zero">power_not_zero</a> [lemma, in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power.html#power_not_zero">power_not_zero</a> [lemma, in <a href="power.html">power</a>]<br/>
+<a href="power_cps.html#power_not_zero">power_not_zero</a> [lemma, in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power2.html#power_not_zero">power_not_zero</a> [lemma, in <a href="power2.html">power2</a>]<br/>
+<a href="power_cps.html#power_not_zero_aux">power_not_zero_aux</a> [lemma, in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power_iter.html#power_not_zero_aux">power_not_zero_aux</a> [lemma, in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power.html#power_pos_pos">power_pos_pos</a> [lemma, in <a href="power.html">power</a>]<br/>
+<a href="power2.html#power_pos_pos">power_pos_pos</a> [lemma, in <a href="power2.html">power2</a>]<br/>
+<a href="power_iter.html#power_pos_pos">power_pos_pos</a> [lemma, in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power_cps.html#power_pos_pos">power_pos_pos</a> [lemma, in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power_iter.html#power_pos_pos_aux">power_pos_pos_aux</a> [lemma, in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power_cps.html#power_pos_pos_aux">power_pos_pos_aux</a> [lemma, in <a href="power_cps.html">power_cps</a>]<br/>
+<br/><br/><a name="global_R"></a><h2>R </h2>
+<a href="power2.html#real_red1">real_red1</a> [lemma, in <a href="power2.html">power2</a>]<br/>
+<a href="power_cps.html#real_red1">real_red1</a> [lemma, in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power_iter.html#real_red1">real_red1</a> [lemma, in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power.html#real_red1">real_red1</a> [lemma, in <a href="power.html">power</a>]<br/>
+<a href="power_cps.html#real_red2">real_red2</a> [lemma, in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power2.html#real_red2">real_red2</a> [lemma, in <a href="power2.html">power2</a>]<br/>
+<a href="power_iter.html#real_red2">real_red2</a> [lemma, in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power.html#real_red2">real_red2</a> [lemma, in <a href="power.html">power</a>]<br/>
+<a href="power2.html#real_red3">real_red3</a> [lemma, in <a href="power2.html">power2</a>]<br/>
+<a href="power_cps.html#real_red3">real_red3</a> [lemma, in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power.html#real_red3">real_red3</a> [lemma, in <a href="power.html">power</a>]<br/>
+<a href="power_iter.html#real_red3">real_red3</a> [lemma, in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power.html#red">red</a> [lemma, in <a href="power.html">power</a>]<br/>
+<a href="power_iter.html#red">red</a> [lemma, in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power_cps.html#red">red</a> [lemma, in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power2.html#red">red</a> [lemma, in <a href="power2.html">power2</a>]<br/>
+<a href="power.html#reduction_1">reduction_1</a> [lemma, in <a href="power.html">power</a>]<br/>
+<a href="power_iter.html#reduction_1">reduction_1</a> [lemma, in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power_cps.html#reduction_1">reduction_1</a> [lemma, in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power2.html#reduction_1">reduction_1</a> [lemma, in <a href="power2.html">power2</a>]<br/>
+<a href="power.html#reduction_2">reduction_2</a> [lemma, in <a href="power.html">power</a>]<br/>
+<a href="power_cps.html#reduction_2">reduction_2</a> [lemma, in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power2.html#reduction_2">reduction_2</a> [lemma, in <a href="power2.html">power2</a>]<br/>
+<a href="power_iter.html#reduction_2">reduction_2</a> [lemma, in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power_iter.html#reduction_5">reduction_5</a> [lemma, in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power_cps.html#reduction_5">reduction_5</a> [lemma, in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power.html#reduction_5">reduction_5</a> [lemma, in <a href="power.html">power</a>]<br/>
+<a href="power2.html#reduction_5">reduction_5</a> [lemma, in <a href="power2.html">power2</a>]<br/>
+<br/><br/><a name="global_S"></a><h2>S </h2>
+<a href="lemmas.html#signe1">signe1</a> [lemma, in <a href="lemmas.html">lemmas</a>]<br/>
+<a href="lemmas.html#signe2">signe2</a> [lemma, in <a href="lemmas.html">lemmas</a>]<br/>
+<a href="lemmas.html#signe3">signe3</a> [lemma, in <a href="lemmas.html">lemmas</a>]<br/>
+<a href="lemmas.html#signe4">signe4</a> [lemma, in <a href="lemmas.html">lemmas</a>]<br/>
+<a href="lemmas.html#sqr">sqr</a> [definition, in <a href="lemmas.html">lemmas</a>]<br/>
+<br/><br/><hr/>
+<h1>Lemma Index</h1>
+<a name="lemma_L"></a><h2>L </h2>
+<a href="power_cps.html#local_proof_irr">local_proof_irr</a> [in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power2.html#local_proof_irr">local_proof_irr</a> [in <a href="power2.html">power2</a>]<br/>
+<a href="power_iter.html#local_proof_irr">local_proof_irr</a> [in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power.html#local_proof_irr">local_proof_irr</a> [in <a href="power.html">power</a>]<br/>
+<a href="lemmas.html#lt_minus_1">lt_minus_1</a> [in <a href="lemmas.html">lemmas</a>]<br/>
+<br/><br/><a name="lemma_M"></a><h2>M </h2>
+<a href="lemmas.html#mult_diff">mult_diff</a> [in <a href="lemmas.html">lemmas</a>]<br/>
+<br/><br/><a name="lemma_N"></a><h2>N </h2>
+<a href="lemmas.html#not_zero_implies_pos_or_neg">not_zero_implies_pos_or_neg</a> [in <a href="lemmas.html">lemmas</a>]<br/>
+<a href="lemmas.html#not_zero_implies_square_pos">not_zero_implies_square_pos</a> [in <a href="lemmas.html">lemmas</a>]<br/>
+<br/><br/><a name="lemma_O"></a><h2>O </h2>
+<a href="lemmas.html#odd_even_minus">odd_even_minus</a> [in <a href="lemmas.html">lemmas</a>]<br/>
+<br/><br/><a name="lemma_P"></a><h2>P </h2>
+<a href="power_iter.html#power_neg_even_pos">power_neg_even_pos</a> [in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power_cps.html#power_neg_even_pos">power_neg_even_pos</a> [in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power2.html#power_neg_even_pos">power_neg_even_pos</a> [in <a href="power2.html">power2</a>]<br/>
+<a href="power.html#power_neg_even_pos">power_neg_even_pos</a> [in <a href="power.html">power</a>]<br/>
+<a href="power.html#power_neg_odd_neg">power_neg_odd_neg</a> [in <a href="power.html">power</a>]<br/>
+<a href="power_cps.html#power_neg_odd_neg">power_neg_odd_neg</a> [in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power_iter.html#power_neg_odd_neg">power_neg_odd_neg</a> [in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power2.html#power_neg_odd_neg">power_neg_odd_neg</a> [in <a href="power2.html">power2</a>]<br/>
+<a href="power_iter.html#power_neg_odd_neg_aux1">power_neg_odd_neg_aux1</a> [in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power_cps.html#power_neg_odd_neg_aux1">power_neg_odd_neg_aux1</a> [in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power_cps.html#power_neg_odd_neg_aux2">power_neg_odd_neg_aux2</a> [in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power_iter.html#power_neg_odd_neg_aux2">power_neg_odd_neg_aux2</a> [in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power_iter.html#power_neg_odd_neg_aux3">power_neg_odd_neg_aux3</a> [in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power_cps.html#power_neg_odd_neg_aux3">power_neg_odd_neg_aux3</a> [in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power_iter.html#power_not_zero">power_not_zero</a> [in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power.html#power_not_zero">power_not_zero</a> [in <a href="power.html">power</a>]<br/>
+<a href="power_cps.html#power_not_zero">power_not_zero</a> [in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power2.html#power_not_zero">power_not_zero</a> [in <a href="power2.html">power2</a>]<br/>
+<a href="power_cps.html#power_not_zero_aux">power_not_zero_aux</a> [in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power_iter.html#power_not_zero_aux">power_not_zero_aux</a> [in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power.html#power_pos_pos">power_pos_pos</a> [in <a href="power.html">power</a>]<br/>
+<a href="power2.html#power_pos_pos">power_pos_pos</a> [in <a href="power2.html">power2</a>]<br/>
+<a href="power_iter.html#power_pos_pos">power_pos_pos</a> [in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power_cps.html#power_pos_pos">power_pos_pos</a> [in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power_iter.html#power_pos_pos_aux">power_pos_pos_aux</a> [in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power_cps.html#power_pos_pos_aux">power_pos_pos_aux</a> [in <a href="power_cps.html">power_cps</a>]<br/>
+<br/><br/><a name="lemma_R"></a><h2>R </h2>
+<a href="power2.html#real_red1">real_red1</a> [in <a href="power2.html">power2</a>]<br/>
+<a href="power_cps.html#real_red1">real_red1</a> [in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power_iter.html#real_red1">real_red1</a> [in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power.html#real_red1">real_red1</a> [in <a href="power.html">power</a>]<br/>
+<a href="power_cps.html#real_red2">real_red2</a> [in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power2.html#real_red2">real_red2</a> [in <a href="power2.html">power2</a>]<br/>
+<a href="power_iter.html#real_red2">real_red2</a> [in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power.html#real_red2">real_red2</a> [in <a href="power.html">power</a>]<br/>
+<a href="power2.html#real_red3">real_red3</a> [in <a href="power2.html">power2</a>]<br/>
+<a href="power_cps.html#real_red3">real_red3</a> [in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power.html#real_red3">real_red3</a> [in <a href="power.html">power</a>]<br/>
+<a href="power_iter.html#real_red3">real_red3</a> [in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power.html#red">red</a> [in <a href="power.html">power</a>]<br/>
+<a href="power_iter.html#red">red</a> [in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power_cps.html#red">red</a> [in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power2.html#red">red</a> [in <a href="power2.html">power2</a>]<br/>
+<a href="power.html#reduction_1">reduction_1</a> [in <a href="power.html">power</a>]<br/>
+<a href="power_iter.html#reduction_1">reduction_1</a> [in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power_cps.html#reduction_1">reduction_1</a> [in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power2.html#reduction_1">reduction_1</a> [in <a href="power2.html">power2</a>]<br/>
+<a href="power.html#reduction_2">reduction_2</a> [in <a href="power.html">power</a>]<br/>
+<a href="power_cps.html#reduction_2">reduction_2</a> [in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power2.html#reduction_2">reduction_2</a> [in <a href="power2.html">power2</a>]<br/>
+<a href="power_iter.html#reduction_2">reduction_2</a> [in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power_iter.html#reduction_5">reduction_5</a> [in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power_cps.html#reduction_5">reduction_5</a> [in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power.html#reduction_5">reduction_5</a> [in <a href="power.html">power</a>]<br/>
+<a href="power2.html#reduction_5">reduction_5</a> [in <a href="power2.html">power2</a>]<br/>
+<br/><br/><a name="lemma_S"></a><h2>S </h2>
+<a href="lemmas.html#signe1">signe1</a> [in <a href="lemmas.html">lemmas</a>]<br/>
+<a href="lemmas.html#signe2">signe2</a> [in <a href="lemmas.html">lemmas</a>]<br/>
+<a href="lemmas.html#signe3">signe3</a> [in <a href="lemmas.html">lemmas</a>]<br/>
+<a href="lemmas.html#signe4">signe4</a> [in <a href="lemmas.html">lemmas</a>]<br/>
+<br/><br/><hr/>
+<h1>Definition Index</h1>
+<a name="definition_F"></a><h2>F </h2>
+<a href="power_ind.html#F">F</a> [in <a href="power_ind.html">power_ind</a>]<br/>
+<a href="power_iter.html#F">F</a> [in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power_cps.html#F">F</a> [in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power.html#F">F</a> [in <a href="power.html">power</a>]<br/>
+<a href="power2.html#F">F</a> [in <a href="power2.html">power2</a>]<br/>
+<br/><br/><a name="definition_P"></a><h2>P </h2>
+<a href="power.html#power">power</a> [in <a href="power.html">power</a>]<br/>
+<a href="power_cps.html#power">power</a> [in <a href="power_cps.html">power_cps</a>]<br/>
+<a href="power2.html#power">power</a> [in <a href="power2.html">power2</a>]<br/>
+<a href="power_iter.html#power">power</a> [in <a href="power_iter.html">power_iter</a>]<br/>
+<a href="power_ind.html#power_ind">power_ind</a> [in <a href="power_ind.html">power_ind</a>]<br/>
+<br/><br/><a name="definition_S"></a><h2>S </h2>
+<a href="lemmas.html#sqr">sqr</a> [in <a href="lemmas.html">lemmas</a>]<br/>
+<br/><br/><hr/>
+<h1>Library Index</h1>
+<a name="library_L"></a><h2>L </h2>
+<a href="lemmas.html">lemmas</a> <br/>
+<br/><br/><a name="library_P"></a><h2>P </h2>
+<a href="power.html">power</a> <br/>
+<a href="power2.html">power2</a> <br/>
+<a href="power_cps.html">power_cps</a> <br/>
+<a href="power_ind.html">power_ind</a> <br/>
+<a href="power_iter.html">power_iter</a> <br/>
+<br/><br/><hr/><table>
+<tr>
+<td>Global Index</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>E</td>
+<td><a href="index.html#global_F">F</a></td>
+<td>G</td>
+<td>H</td>
+<td>I</td>
+<td>J</td>
+<td>K</td>
+<td><a href="index.html#global_L">L</a></td>
+<td><a href="index.html#global_M">M</a></td>
+<td><a href="index.html#global_N">N</a></td>
+<td><a href="index.html#global_O">O</a></td>
+<td><a href="index.html#global_P">P</a></td>
+<td>Q</td>
+<td><a href="index.html#global_R">R</a></td>
+<td><a href="index.html#global_S">S</a></td>
+<td>T</td>
+<td>U</td>
+<td>V</td>
+<td>W</td>
+<td>X</td>
+<td>Y</td>
+<td>Z</td>
+<td>_</td>
+<td>(84 entries)</td>
+</tr>
+<tr>
+<td>Lemma Index</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>E</td>
+<td>F</td>
+<td>G</td>
+<td>H</td>
+<td>I</td>
+<td>J</td>
+<td>K</td>
+<td><a href="index.html#lemma_L">L</a></td>
+<td><a href="index.html#lemma_M">M</a></td>
+<td><a href="index.html#lemma_N">N</a></td>
+<td><a href="index.html#lemma_O">O</a></td>
+<td><a href="index.html#lemma_P">P</a></td>
+<td>Q</td>
+<td><a href="index.html#lemma_R">R</a></td>
+<td><a href="index.html#lemma_S">S</a></td>
+<td>T</td>
+<td>U</td>
+<td>V</td>
+<td>W</td>
+<td>X</td>
+<td>Y</td>
+<td>Z</td>
+<td>_</td>
+<td>(67 entries)</td>
+</tr>
+<tr>
+<td>Definition Index</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>E</td>
+<td><a href="index.html#definition_F">F</a></td>
+<td>G</td>
+<td>H</td>
+<td>I</td>
+<td>J</td>
+<td>K</td>
+<td>L</td>
+<td>M</td>
+<td>N</td>
+<td>O</td>
+<td><a href="index.html#definition_P">P</a></td>
+<td>Q</td>
+<td>R</td>
+<td><a href="index.html#definition_S">S</a></td>
+<td>T</td>
+<td>U</td>
+<td>V</td>
+<td>W</td>
+<td>X</td>
+<td>Y</td>
+<td>Z</td>
+<td>_</td>
+<td>(11 entries)</td>
+</tr>
+<tr>
+<td>Library Index</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>E</td>
+<td>F</td>
+<td>G</td>
+<td>H</td>
+<td>I</td>
+<td>J</td>
+<td>K</td>
+<td><a href="index.html#library_L">L</a></td>
+<td>M</td>
+<td>N</td>
+<td>O</td>
+<td><a href="index.html#library_P">P</a></td>
+<td>Q</td>
+<td>R</td>
+<td>S</td>
+<td>T</td>
+<td>U</td>
+<td>V</td>
+<td>W</td>
+<td>X</td>
+<td>Y</td>
+<td>Z</td>
+<td>_</td>
+<td>(6 entries)</td>
+</tr>
+</table>
+<hr/><font size="-1">This page has been generated by <a href="http://www.lri.fr/~filliatr/coqdoc/">coqdoc</a></font>
+</body>
+</html>

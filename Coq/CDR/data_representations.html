@@ -1,0 +1,120 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+  <head>
+    <title>Nicolas Magaud - CDR: Changing Data Representation in Type Theory</title>
+  </head>
+
+  <body><body text="#0000FF" bgcolor="#FFFFFF" link="#009900" vlink="#FF6600" alink="#990000" background="../../back-c.gif">
+<center><h1>Changing Data Representation in Type Theory</h1></center>
+
+<!--<h2> Prototype implementation for changing data representation in Coq</h2>-->
+<b><font color="red">CDR</font></b> is a tool designed to make <b><font color="red">C</font></b>hanging <b><font color="red">D</font></b>ata 
+<b><font color="red">R</font></b>epresentation easier in a type-theory based proof assistant like Coq.
+
+<h3>Downloading the tool, getting it up and running</h3>
+<ul>
+<li>
+The prototype consists in some <a href="http://caml.inria.fr">Ocaml</a> files
+to be linked with <a href="http://coq.inria.fr">Coq</a> existing code 
+in order to build a new toplevel.<br> 
+It can be downloaded here: <a href="CDR.tar.gz">CDR.tar.gz</a> 
+(version compatible with coq-8.0pl2 and 
+<a href="http://coq.inria.fr/distrib-eng.html">coq-8.0pl3</a>). 
+<!--Please note it does not work with the CVS version of Coq.  <br>-->
+
+<p>
+<li>Compiling and generating a new toplevel (mytop.out)
+<ul>
+<li>untar CDR.tar.gz (<i>tar -zxvf CDR.tar.gz</i>)
+<li>go into the new directory <i>CDR</i> and run <i>make init COQTOP=&lt;YOUR_COQ_DIR&gt;</i>
+<li>You can then run the new toplevel <i>./mytop.out</i> 
+or compile a .v file with it, e.g. <i>coqc -image ./mytop. out example.v</i>
+</ul>
+</ul>
+<h3> New Coq commands (immediately available in the new toplevel mytop.out)</h3>
+<ul>
+<li> <pre style="font-size: 14pt; background-color: LightBlue; color: black;">AddIso t1 t2. </pre>
+Adds an entry connecting <i>t1</i> to <i>t2</i> in the translation table.  
+<li> <pre style="font-size: 14pt; background-color: LightBlue; color: black;">CheckIso t. </pre>
+Shows the name associated to <i>t</i> in the translation table if such an entry exists.  
+<li> <pre style="font-size: 14pt; background-color: LightBlue; color: black;">ShowIso.</pre>
+Prints all entries in the translation table.   
+<li> <pre style="font-size: 14pt; background-color: LightBlue; color: black;">Translate t.</pre>
+Removes case analysis constructs (see RemoveCases below), 
+makes explicit all computational (implicit) steps in the proof term denoted by 
+<i>t</i> and then translates the resulting term using the translation table.  
+The new term name can be specified using <i>Translate t1 into t2.</i> By default, the new name is <i>t'</i>.
+<li> <pre style="font-size: 14pt; background-color: LightBlue; color: black;">RemoveCases t. (debugging tool)</pre>
+Analyses the term denoted by <i>t</i> and replaces all occurences of <i>match ... with</i> by the application of
+the appropriate recursion operator. It does not define a new constant
+for this term but simply prints it out. 
+</ul>
+<h3>A Basic Example (<a href="example.v">example.v</a>)</h3>
+We first specify natural numbers and addition using parameters and axioms.
+We then translate a proof on natural numbers into a corresponding proof
+in the new axiomatization.<br>
+<pre style="font-size: 14pt; background-color: LightBlue; color: black;">
+Parameter NAT:Set.
+Parameter ZERO:NAT.
+Parameter SUCC:NAT->NAT.
+
+AddIso nat NAT.
+AddIso O ZERO.
+AddIso S SUCC.
+Parameter INDUCTION:
+  forall P:NAT->Prop,
+    (P ZERO) -> (forall n:NAT, P n ->P (SUCC n)) -> forall n:NAT, P n.
+
+AddIso nat_ind INDUCTION.
+
+Parameter PLUS: NAT -> NAT -> NAT.
+
+Axiom PLUS_1 : forall n:NAT, (PLUS ZERO n)=n.
+Axiom PLUS_2 : forall n m:NAT, (PLUS (SUCC n) m)=(SUCC (PLUS n m)).
+
+AddIso plus PLUS.
+Hint Rewrite PLUS_1 : simplification.
+Hint Rewrite PLUS_2 : simplification. 
+
+Translate plus_n_O into PLUS_n_O.
+(* translates a proof plus_n_O that forall n:nat, plus n O=n *)
+(* into a proof PLUS_n_O that forall n:NAT, (PLUS n ZERO)=n  *)
+</pre>
+
+</pre>
+
+ 
+<h3>Case studies</h3>
+<ul>
+<li>Coq Arith library: from <i>nat</i> to <i>bin</i> (from unary to binary representation
+of positive integers)
+<li>Coq Arith library: from <i>nat</i> to <i>{x:Z|0<=x}</i>
+<li>Coq Lists library: <i>cons</i> lists to <i>snoc</i> lists
+<li>Changing functions representation (recursive, tail-recursive and cps) and 
+updating proofs accordingly
+</ul>
+<h3>Bug reports, comments</h3>
+Bug reports, comments and improvement suggestions should be directed to <i>magaud @ dpt-info.u-strasbg.fr</i> .
+<h3>Related papers</h3>
+<ul> 
+<li>Nicolas Magaud.
+<a href="http://www.springerlink.com/openurl.asp?genre=article&issn=0302-9743&volume=2758&spage=87">Changing Data Representation within the Coq System</a>.
+ In David A. Basin and Burkhart Wolff, editors, <i>TPHOLs'2003</i>, volume 2758. LNCS, Springer-Verlag, 2003.
+  &#xA9; Springer-Verlag.<p>
+
+<li>Nicolas Magaud and Yves Bertot.
+<a href="http://www.springerlink.com/openurl.asp?genre=article&issn=0302-9743&volume=2277&spage=181">Changing data structures in type theory:a study of natural numbers</a>.
+  In Paul Callaghan, Zhaohui Luo, James McKinna, and Randy Pollack,
+  editors, <i>TYPES'2000</i>, volume 2277. LNCS, Springer-Verlag, 2000.
+  &#xA9; Springer-Verlag.
+<p>
+</ul>
+
+    <hr>
+    <address><a href="mailto:lastname@dpt-info.u-strasbg.fr">Nicolas Magaud</a></address>
+<!-- Created: Sun Jan 22 12:55:53 CET 2006 -->
+<!-- hhmts start -->
+Last modified: Fri Jan 27 12:18:52 CET 2006
+<!-- hhmts end -->
+  </body>
+</html>

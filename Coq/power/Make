@@ -1,0 +1,6 @@
+lemmas.vo: lemmas.v
+power2.vo: power2.v power_ind.vo lemmas.vo
+power_cps.vo: power_cps.v power_ind.vo lemmas.vo
+power_ind.vo: power_ind.v lemmas.vo
+power_iter.vo: power_iter.v power_ind.vo lemmas.vo
+power.vo: power.v power_ind.vo lemmas.vo

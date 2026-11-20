@@ -1,0 +1,138 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+  <head>
+    <title>Nicolas Magaud - Ingenierie de la preuve</title>
+  </head>
+
+  <body text="#0000FF" bgcolor="#FFFFFF" link="#009900" vlink="#FF6600" alink="#990000" background="./back-c.gif">
+    <h1>Ing&eacute;nierie de la preuve</h1>
+Description officielle accessible depuis <a href="http://www-mathinfo.u-strasbg.fr/mod_ens/">http://www-mathinfo.u-strasbg.fr</a> dans la rubrique M1I - S2.  
+<h2>Informations pratiques</h2> 
+<ul>
+<li> Volume horaire (Cours : 9h, TD : 6h, TP : 5h)
+<li> Contr&ocirc;le des connaissances : 
+1ère Session - Contrôle continu / 2ème Session - Examen écrit 
+<li> Organisation du semestre
+
+<table ALIGN=center BORDER=2 cellspacing="20" cellpadding="0" style="border-collapse: collapse; border: solid;">
+<tbody>
+<tr ALIGN=center><td></td><td>Semaine 1</td><td>Semaine 2</td><td>Semaine 3</td>
+<td>Semaine 4</td><td>Semaine 5</td><td>Semaine 6</td></tr>
+<tr ALIGN=center><td>Cours (2h)</td><td>Cours 1</td><td>Cours 2</td><td>Cours 3</td>
+<td>Cours 4</td><td>Cours 5</td><td></td></tr>
+<tr ALIGN=center><td>TD (2h)</td><td></td><td>TD 1</td><td></td>
+<td>TD 2</td><td>TD 3</td><td></td></tr>
+<tr ALIGN=center><td>TP (2h30)</td><td></td><td></td><td>TP 1</td>
+<td></td><td></td><td>TP 2</td></tr>
+</tbody>
+</table>
+
+</ul>
+
+<h2>Programme</h2>
+<ol>
+<li> Isomorphisme de Curry-Howard (Cours 1 + TD 1)
+<ul>
+<li>Logique Constructive (d&eacute;duction naturelle (A->B->C)->(A->B)->A->C, 
+(A/\B)\/C->(A\/C)/\(B\/C) et logique du premier ordre)
+<li> S&eacute;mantique des formules logiques: Tarski, Heyting-Kolmogorov (vision fonctionnelle des preuves)
+<li> Isomorphisme de Curry-Howard 
+<li> Th&eacute;orie des types et CC
+<li> Exercices : &eacute;criture de termes de preuve pour des d&eacute;monstrations simples
+</ul>
+<li> Coq en pratique
+(Cours 2 + TP 1)
+<ul>
+<li>Mise en route et d&eacute;veloppement interactif d'une preuve en Coq
+<li> Interfaces (ProofGeneral, CoqIde, toplevel coqtop)
+<li>Codage impr&eacute;dicatif des connecteurs logiques
+<li>Distinction entre types informatifs (sorte Set) et propri&eacute;t&eacute;s logiques (sorte Prop)
+<li>D&eacute;finitions et d&eacute;pliage de d&eacute;finitions 
+(preuves sur les sous-ensembles, voir tutorial)
+</ul>
+<li> D&eacute;finitions	inductives et calcul dans Coq (cours 3 + TD 2)
+<ul>
+<li> Coq = CC + Inductive Definitions
+<li> "Running example": les entiers naturels (nat)
+<li> D&eacute;finition de structures de donn&eacute;es
+<li> Principes d'induction/de calcul associ&eacute;s (ind, rec, rect)
+<li> D&eacute;finitions par point-fixe et pattern-matching
+<li> Preuves par induction (tactique elim, induction)
+<li> L'&eacute;galit&eacute; comme un type inductif, r&eacute;&eacute;criture
+</ul>
+
+
+<li> Types inductifs suite (cours 4 + TD 3)
+<ul>
+<li> Techniques d'inversion 
+<li> Extraction de programmes vers Ocaml
+
+<li> Propri&eacute;t&eacute;s (relations) inductives et programmation logique
+<li> Exercices (TD 2 et TD 3): 
+<ul>
+<li>construire des principes d'induction, 
+des fonctions r&eacute;cursives
+<li>
+exercices sur les arbres (tree.v), les pi&egrave;ces (coins.v), 
+le modulo 2 (mod.v)
+<li> relation d'ordre le n m = exists p:nat, m=n+p
+
+</ul>
+</ul>
+<li> Sp&eacute;cifications, fonctions partielles vs. totales, pr&eacute;conditions (cours 5)
+<ul>
+<li> Pr&eacute;conditions comme arguments "logiques" de fonctions
+<li> Postconditions avec un type d&eacute;pendant (le r&eacute;sultat, la preuve de correction)
+<li> division euclidienne (pr&eacute;condition b>0 et postcondition 
+liant a,b,q et r) ou calcul de racine carr&eacute;e 
+</ul>
+<li> Non-trait&eacute;
+<ul>
+<li> Quantification universelle et ensemble vide (paradoxe du buveur)
+<li> Paradoxes
+<li> Preuves de pr&eacute;dicats de d&eacute;cidabilit&eacute (le_lt_dec)
+et pattern-matching sur ces pr&eacute;dicats 
+<li> Ordre bien fond&eacute;
+<li> Fonctions r&eacute;cursives g&eacute;n&eacute;rales
+
+<li> Introduction &agrave; la preuve de programme (why, caduceus, krakatoa)
+
+
+</ul>
+</ol>
+
+<h2>Programme officiel</h2>
+<ul> 
+<li>Techniques et systèmes de spécification et de preuve de logiciels. 
+<li>Rôles des mathématiques, de la logique et de la programmation. 
+<li>Définition de types, fonctions, propositions et preuves. 
+<li>Lien entre type et proposition, fonction et preuve. 
+<li>Paramétrage par des données simples, des types ou des propositions. 
+<li>Définitions et preuves par induction. 
+<li>Première approche de l'assistant de preuve Coq. 
+<li>Idée de certification et d'extraction de programmes corrects à partir de preuves. 
+</ul>
+
+
+<h2>R&eacute;f&eacute;rences et liens utiles</h2>
+
+<ul>
+<li>G. Huet, G. Kahn and C. Paulin-Mohring, 
+<a href="http://coq.inria.fr/doc/tutorial.html">The Coq Proof Assistant: A Tutorial</a>, version distribuée avec <a href="http://coq.inria.fr/coq-fra.html">Coq V8</a>, 2004
+<li>The Coq Development Team, <a href="http://coq.inria.fr/doc/">The Coq Proof Assistant Reference Manual</a>, Version 8.0, 2004
+<li> Y. Bertot and P. Cast&eacute;ran, <a href="http://www.labri.fr/perso/casteran/CoqArt/">Interactive Theorem Proving and Program Development, Coq'Art: The Calculus of Inductive Constructions</a>, 2004
+<li> B. Nordström, K. Petersson and J. M. Smith,
+<a href="http://www.cs.chalmers.se/Cs/Research/Logic/book/">Programming in Martin-Löf's Type Theory: An Introduction</a>, 1990
+<li> <a href="http://why.lri.fr">Why</a>, <a href="http://krakatoa.lri.fr">Krakatoa</a> (v&eacute;rification de programmes Java) et <a href="http://caduceus.lri.fr">Caduceus</a> (v&eacute;rification de programmes C).
+
+
+</ul>
+
+    <hr>
+    <address><a href="mailto:lastname@dpt-info.u-strasbg.fr">Nicolas Magaud</a></address>
+<!-- Created: Fri Nov 18 16:54:34 CET 2005 -->
+<!-- hhmts start -->
+Last modified: Tue Dec  6 09:13:43 CET 2005
+<!-- hhmts end -->
+  </body>
+</html>
